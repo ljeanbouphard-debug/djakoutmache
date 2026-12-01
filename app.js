@@ -74,12 +74,11 @@ function renderProduct(){
     : "<strong>Kijan peman w pwoteje:</strong> lè w peye, " + djFmt(grand) + " G yo rete bloke kay Djakout. Vandè a touche sèlman lè w bay kòd livrezon an — apre w fin wè pwodwi a. Si pwodwi a pa rive oswa li pa koresponn, ou pa bay kòd la epi Djakout remèt ou 100% lajan w nan 24–48 è.");
   document.getElementById('p-desc').textContent = djT(P.desc);
   var specs = P.specs.map(function(sp){ return '<li>' + djT(sp) + '</li>'; }).join('');
-  specs += '<li>' + (L==='fr' ? 'Retour : si le produit ne correspond pas à la description, refusez-le à la livraison — vous ne payez rien' : 'Retou: si pwodwi a pa koresponn ak deskripsyon an, ou refize l nan livrezon an — ou pa peye anyen') + '</li>';
+  specs += '<li>' + (L==='fr' ? 'Retour : si le produit ne correspond pas à la description, refusez-le à la livraison — vous êtes intégralement remboursé' : 'Retou: si pwodwi a pa koresponn ak deskripsyon an, ou refize l nan livrezon an — lajan w remèt ou nèt') + '</li>';
   document.getElementById('p-specs').innerHTML = specs;
 }
 function selectMode(m){
   DJ_MODE = m;
-  if (m === 'home' && typeof DJ_PAY !== 'undefined' && DJ_PAY === 'kach') selectPay('moncash');
   renderProduct();
 }
 function chQty(d){
@@ -99,7 +98,7 @@ var DJ_S = {
         okTitle:'Kòmand ou a anrejistre!', okText:'Mèsi! Ekip Djakout Mache ap kontakte w sou nimewo w la pou konfime peman MonCash la ak livrezon an. Kenbe kòd kòmand ou a:',
         acctTitle:'Kont mwen', acctText:'Ou pa bezwen kont pou w achte sou Djakout Mache: ou kòmande, ou peye pa MonCash, epi w resevwa yon kòd livrezon pa SMS — vandè a touche sèlman lè w bay kòd la apre w fin wè pwodwi a.',
         acctSeller:'M vle vann sou Djakout', acctMail:'Ekri nou: kontak@djakoutmache.com', close:'Fèmen',
-        buyTitle:'Rezime kòmand ou a', qty:'Kantite', pay:'Peman', moncash:'MonCash', kach:'Kach (nan boutik)',
+        buyTitle:'Rezime kòmand ou a', qty:'Kantite', pay:'Peman', moncash:'MonCash',
         confirm:'Konfime kòmand la', added:'Ajoute nan panye a ✓' },
   fr: { cart:'Mon panier', empty:'Votre panier est vide.', emptySub:'Ajoutez des produits depuis leur page, vous les retrouverez ici.',
         total:'TOTAL', orderBtn:'Envoyer la commande', contBtn:'Continuer mes achats', delivHome:'Livraison à domicile', pickup:'Retrait en boutique',
@@ -108,7 +107,7 @@ var DJ_S = {
         okTitle:'Votre commande est enregistrée !', okText:"Merci ! L'équipe Djakout vous contactera sur votre numéro pour confirmer le paiement MonCash et la livraison. Gardez votre code de commande :",
         acctTitle:'Mon compte', acctText:"Vous n'avez pas besoin de compte pour acheter sur Djakout Mache : vous commandez, vous payez par MonCash, et vous recevez un code de livraison par SMS — le vendeur n'est payé que lorsque vous donnez le code après avoir vu le produit.",
         acctSeller:'Je veux vendre sur Djakout', acctMail:'Écrivez-nous : kontak@djakoutmache.com', close:'Fermer',
-        buyTitle:'Résumé de votre commande', qty:'Quantité', pay:'Paiement', moncash:'MonCash', kach:'Espèces (en boutique)',
+        buyTitle:'Résumé de votre commande', qty:'Quantité', pay:'Paiement', moncash:'MonCash',
         confirm:'Confirmer la commande', added:'Ajouté au panier ✓' }
 };
 function djStr(k){ var L = DJ_S[window.DJ_LANG] || DJ_S.kr; return L[k] || k; }
@@ -192,18 +191,16 @@ function openAccount(){
 // Paj pwodwi: peman + achte
 var DJ_PAY = 'moncash';
 function selectPay(p){
-  DJ_PAY = p;
-  var m = document.getElementById('pay-moncash'), k = document.getElementById('pay-kach');
-  if (m) m.classList.toggle('sel', p === 'moncash');
-  if (k) k.classList.toggle('sel', p === 'kach');
-  if (p === 'kach' && DJ_MODE === 'home') selectMode('pickup');
+  DJ_PAY = 'moncash';
+  var m = document.getElementById('pay-moncash');
+  if (m) m.classList.add('sel');
 }
 function buyNow(){
   if (!DJ_P) return;
   var P = DJ_P, tot = lineTotal({ slug: djSlug(), qty: DJ_QTY, mode: DJ_MODE });
   var h = djHead(djStr('buyTitle')) +
     '<div class="dj-item"><img src="' + P.img + '" alt=""><div><div class="nm">' + (P.name[window.DJ_LANG] || P.name.kr) + '</div>' +
-    '<div class="md">' + (DJ_MODE === 'home' ? djStr('delivHome') : djStr('pickup')) + ' · ' + djStr('qty') + ' ' + DJ_QTY + ' · ' + djStr('pay') + ': ' + (DJ_PAY === 'kach' ? djStr('kach') : djStr('moncash')) + '</div></div>' +
+    '<div class="md">' + (DJ_MODE === 'home' ? djStr('delivHome') : djStr('pickup')) + ' · ' + djStr('qty') + ' ' + DJ_QTY + ' · ' + djStr('pay') + ': ' + djStr('moncash') + '</div></div>' +
     '<div class="pr">' + djFmt(tot) + ' G</div></div>' +
     '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
     '<input class="dj-phone" id="dj-phone" inputmode="tel" placeholder="Eg: 34 00 00 00">' +
