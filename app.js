@@ -56,7 +56,7 @@ function renderProduct(){
   document.getElementById('p-stock').textContent = '✓ ' + P.stock + (L==='fr' ? ' en stock — ' : ' an stock — ') + djT(P.loc);
   document.getElementById('p-av').textContent = P.seller.charAt(0);
   document.getElementById('p-seller').textContent = P.seller;
-  document.getElementById('p-seller-line').textContent = (L==='fr' ? 'Vendeur à ' : 'Vandè nan ') + djT(P.loc) + (L==='fr' ? ' · vérifié en personne par Djakout' : ' · verifye an pèsòn pa Djakout');
+  document.getElementById('p-seller-line').textContent = (L==='fr' ? 'Vendeur à ' : 'Vandè nan ') + djT(P.loc) + (L==='fr' ? ' · vérifié en ligne par Djakout Mache' : ' · verifye sou entènèt pa Djakout Mache');
   document.getElementById('opt-home-label').textContent = (L==='fr' ? 'Livraison à domicile (' + (P.veh==='machin' ? 'voiture' : 'moto') + ') — ' : 'Livrezon lakay ou (' + P.veh + ') — ') + djT(P.time);
   document.getElementById('opt-home-fee').textContent = djFmt(P.fee) + ' G';
   document.getElementById('opt-pick-label').textContent = (L==='fr' ? 'Retrait en boutique — ' : 'Vin pran l nan boutik — ') + djT(P.point);
@@ -235,34 +235,47 @@ function resetFilters(){
   applyFilters();
 }
 // Enskripsyon vandè / kourye
+function djWelcome(kind, name, L){
+  var first = name.split(' ')[0];
+  if (kind === 'seller') {
+    return (L === 'fr')
+      ? "Bienvenue chez Djakout Mache, " + first + " ! 🎉<br>Votre compte vendeur est créé — vous faites partie des premiers vendeurs du Marché d'Haïti dans le Grand Sud.<br>Nous avons reçu la photo de votre pièce d'identité et celle de votre boutique — notre équipe les valide en ligne sous 48 h ; dès la validation, vous recevez le badge Vérifié et vous pouvez commencer à lister vos produits.<br>Vos avantages : vous gardez 90 % de chaque vente · commission de 10 % sur le prix du produit seulement · zéro frais de mise en vente · zéro frais mensuel.<br>Une question ? kontak@djakoutmache.com<br>— L'équipe Djakout Mache"
+      : "Byenveni nan Djakout Mache, " + first + "! 🎉<br>Kont vandè ou a kreye — ou fè pati premye vandè Mache Ayiti a nan Gran Sid la.<br>Nou resevwa foto pyès idantite w ak foto boutik ou a — ekip nou an ap valide yo sou entènèt nan 48 è; depi w valide, ou resevwa badj Verifye a epi w ka kòmanse liste pwodwi w yo.<br>Avantaj ou yo: ou kenbe 90% sou chak vant · komisyon 10% sou pri pwodwi a sèlman · zewo frè pou liste · zewo frè chak mwa.<br>Kesyon? kontak@djakoutmache.com<br>— Ekip Djakout Mache";
+  }
+  return (L === 'fr')
+    ? "Bienvenue chez Djakout Mache, " + first + " ! 🎉<br>Votre compte coursier est créé.<br>Nous avons reçu la photo de votre pièce d'identité et celle de votre véhicule — notre équipe les valide en ligne sous 48 h ; dès la validation, vous commencez à recevoir des livraisons dans votre zone.<br>Vos avantages : vous recevez l'intégralité des frais de livraison (200–350 G par livraison) · paiement par MonCash chaque semaine · bonnes notes = plus de livraisons.<br>Une question ? kontak@djakoutmache.com<br>— L'équipe Djakout Mache"
+    : "Byenveni nan Djakout Mache, " + first + "! 🎉<br>Kont kourye ou a kreye.<br>Nou resevwa foto pyès idantite w ak foto veyikil ou a — ekip nou an ap valide yo sou entènèt nan 48 è; depi w valide, w ap kòmanse resevwa livrezon nan zòn ou a.<br>Avantaj ou yo: ou resevwa frè livrezon an antye (200–350 G pa livrezon) · peman pa MonCash chak semèn · bon nòt = plis livrezon.<br>Kesyon? kontak@djakoutmache.com<br>— Ekip Djakout Mache";
+}
 function submitSignup(kind){
   var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
   function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function hasFile(id){ var e = document.getElementById(id); return !!(e && e.files && e.files.length > 0); }
   var name = val(pre + 'name'), phone = val(pre + 'phone'), agree = document.getElementById(pre + 'agree');
   var extra = (kind === 'seller') ? val('f-s-sells') : val('f-c-plate');
+  var f1 = pre + 'idphoto', f2 = (kind === 'seller') ? 'f-s-shopphoto' : 'f-c-vehphoto';
   var bad = [];
   if (!name) bad.push(pre + 'name');
   if (!validPhone(phone)) bad.push(pre + 'phone');
   if (!extra) bad.push((kind === 'seller') ? 'f-s-sells' : 'f-c-plate');
-  ['name','phone','sells','plate'].forEach(function(x){ var e = document.getElementById(pre + x); if (e) e.classList.remove('bad'); });
+  if (!hasFile(f1)) bad.push(f1);
+  if (!hasFile(f2)) bad.push(f2);
+  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
   bad.forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add('bad'); });
   var err = document.getElementById(pre + 'err');
   var L = window.DJ_LANG;
   if (bad.length || !(agree && agree.checked)) {
     if (err) { err.style.display = 'block'; err.textContent = (L === 'fr')
-      ? "Veuillez remplir les champs entourés en rouge" + ((agree && agree.checked) ? "." : " et cocher la case d'accord pour la vérification en personne.")
-      : "Tanpri ranpli chan ki antoure an wouj yo" + ((agree && agree.checked) ? "." : " epi koche kaz akò pou verifikasyon an pèsòn nan."); }
+      ? "Veuillez remplir les champs entourés en rouge et joindre les deux photos demandées" + ((agree && agree.checked) ? "." : " et cocher la case d'accord pour la vérification en ligne.")
+      : "Tanpri ranpli chan ki antoure an wouj yo epi mete de foto yo mande yo" + ((agree && agree.checked) ? "." : " epi koche kaz akò pou verifikasyon sou entènèt la."); }
     return;
   }
   var list = djGet('djakout-signups', []); list.push({ kind: kind, name: name, phone: phone, when: Date.now() }); djSet('djakout-signups', list);
   var box = document.getElementById(pre + 'form');
-  var first = name.split(' ')[0];
-  box.innerHTML = '<div class="success-box"><div class="big">✅</div><h2 style="color:var(--blue-dark);margin:8px 0">' +
-    ((L === 'fr') ? ('Merci, ' + first + ' !') : ('Mèsi, ' + first + ' !')) + '</h2><p style="font-size:15.5px;line-height:1.55">' +
-    ((L === 'fr')
-      ? "Votre inscription est enregistrée. Un agent Djakout vous appellera sous 48 h au " + phone + " pour le rendez-vous de vérification en personne."
-      : "Enskripsyon w anrejistre. Yon ajan Djakout ap rele w nan 48 è sou " + phone + " pou randevou verifikasyon an pèsòn nan.") +
-    '</p><a class="dj-sec" style="display:inline-block;text-decoration:none;margin-top:14px" href="index.html">' + ((L === 'fr') ? '← Retour au marché' : '← Retounen nan mache a') + '</a></div>';
+  box.innerHTML = '<div class="success-box"><div class="big">🎉</div>' +
+    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + djWelcome(kind, name, 'kr') + '</div>' +
+    '<hr style="border:none;border-top:1.5px solid var(--line);margin:18px auto;max-width:520px">' +
+    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + djWelcome(kind, name, 'fr') + '</div>' +
+    '<a class="dj-sec" style="display:inline-block;text-decoration:none;margin-top:16px" href="index.html">' + ((L === 'fr') ? '← Retour au marché' : '← Retounen nan mache a') + '</a></div>';
 }
 // Inisyalizasyon paj
 (function(){

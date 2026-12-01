@@ -97,8 +97,8 @@ var PRODUCTS = {
    "fr": "Boutik Solèy, Centre-ville, Les Cayes"
   },
   "desc": {
-   "kr": "Telefòn Samsung Galaxy A15, nèf, nan bwat li ak tout akseswa li yo. Vandè a verifye an pèsòn pa Djakout.",
-   "fr": "Téléphone Samsung Galaxy A15, neuf, dans sa boîte avec tous ses accessoires. Vendeur vérifié en personne par Djakout."
+   "kr": "Telefòn Samsung Galaxy A15, nèf, nan bwat li ak tout akseswa li yo. Vandè a verifye sou entènèt pa Djakout Mache.",
+   "fr": "Téléphone Samsung Galaxy A15, neuf, dans sa boîte avec tous ses accessoires. Vendeur vérifié en ligne par Djakout Mache."
   },
   "specs": [
    {

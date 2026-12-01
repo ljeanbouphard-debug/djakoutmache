@@ -23,8 +23,8 @@ PRODUCTS = {
     cond=L("NÈF", "NEUF"), seller="TechKay", loc=L("Okay", "Les Cayes"),
     time=L("menm jou, anvan 3è PM", "jour même, avant 15h"),
     point=L("Boutik Solèy, Santvil Okay", "Boutik Solèy, Centre-ville, Les Cayes"),
-    desc=L("Telefòn Samsung Galaxy A15, nèf, nan bwat li ak tout akseswa li yo. Vandè a verifye an pèsòn pa Djakout.",
-           "Téléphone Samsung Galaxy A15, neuf, dans sa boîte avec tous ses accessoires. Vendeur vérifié en personne par Djakout."),
+    desc=L("Telefòn Samsung Galaxy A15, nèf, nan bwat li ak tout akseswa li yo. Vandè a verifye sou entènèt pa Djakout Mache.",
+           "Téléphone Samsung Galaxy A15, neuf, dans sa boîte avec tous ses accessoires. Vendeur vérifié en ligne par Djakout Mache."),
     specs=[L("Mak: Samsung Galaxy A15", "Marque : Samsung Galaxy A15"),
            L("Kondisyon: nèf, nan bwat", "État : neuf, dans sa boîte")]),
   "pafen": dict(img="assets/prod-perfume.jpg", price=3200, usd="$24", stars="5.0", sales=12, stock=10, fee=200, veh="moto", mode="pickup",
@@ -175,7 +175,7 @@ def page(slug, P):
         <div class="av" id="p-av">{P['seller'][0]}</div>
         <div>
           <div style="font-weight:800;color:#081F4D"><span id="p-seller">{P['seller']}</span> <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
-          <div style="font-size:13.5px;color:#47597A" id="p-seller-line" data-kr="Vandè nan {P['loc']['kr']} · verifye an pèsòn pa Djakout" data-fr="Vendeur à {P['loc']['fr']} · vérifié en personne par Djakout">Vandè nan {P['loc']['kr']} · verifye an pèsòn pa Djakout</div>
+          <div style="font-size:13.5px;color:#47597A" id="p-seller-line" data-kr="Vandè nan {P['loc']['kr']} · verifye sou entènèt pa Djakout Mache" data-fr="Vendeur à {P['loc']['fr']} · vérifié en ligne par Djakout Mache">Vandè nan {P['loc']['kr']} · verifye sou entènèt pa Djakout Mache</div>
         </div>
       </div>
 
