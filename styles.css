@@ -237,3 +237,35 @@ input, select { width:100%; border:2px solid #D5DEF2; border-radius:10px; paddin
 .vision .wait { margin-top:14px; font-weight:700; color:#FFD9DE; }
 
 .wait-note { margin-top:16px; text-align:center; font-weight:700; font-size:16px; line-height:1.5; color:var(--blue-dark); background:#EAF0FE; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+
+/* Entèaktif: panèl, panye, fòm */
+.dj-overlay { position:fixed; inset:0; background:rgba(8,31,77,.55); z-index:60; display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:18px 10px; }
+.dj-panel { background:#fff; border-radius:16px; max-width:520px; width:100%; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); }
+.dj-panel h3 { color:var(--blue-dark); font-size:20px; margin-bottom:10px; }
+.dj-panel .x { float:right; background:none; border:none; font-size:22px; cursor:pointer; color:var(--muted); line-height:1; }
+.dj-item { display:flex; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+.dj-item img { width:52px; height:52px; object-fit:cover; border-radius:8px; }
+.dj-item .nm { font-weight:700; color:var(--blue-dark); font-size:14.5px; }
+.dj-item .md { font-size:12.5px; color:var(--muted); }
+.dj-item .pr { margin-left:auto; font-weight:800; white-space:nowrap; }
+.dj-item .rm { background:none; border:none; color:var(--red); font-size:17px; cursor:pointer; }
+.dj-qty button { width:24px; height:24px; border:1.5px solid var(--blue); background:#fff; color:var(--blue); border-radius:6px; font-weight:800; cursor:pointer; }
+.dj-total { display:flex; justify-content:space-between; font-weight:900; font-size:17px; color:var(--blue-dark); padding:12px 0 4px; }
+.dj-note { font-size:13px; color:var(--muted); margin:6px 0 12px; }
+.dj-act { width:100%; background:var(--red); color:#fff; border:none; border-radius:11px; padding:13px; font-size:16px; font-weight:800; cursor:pointer; margin-top:8px; }
+.dj-act:disabled { background:#B9C4DC; cursor:not-allowed; }
+.dj-sec { width:100%; background:#fff; color:var(--blue); border:2px solid var(--blue); border-radius:11px; padding:11px; font-size:15px; font-weight:800; cursor:pointer; margin-top:8px; }
+.dj-phone { width:100%; border:2px solid var(--blue); border-radius:10px; padding:11px 13px; font-size:15px; margin-top:6px; }
+.dj-ok { text-align:center; padding:10px 0; }
+.dj-ok .big { font-size:44px; }
+.dj-code { font-size:22px; font-weight:900; color:var(--blue); letter-spacing:1px; }
+.buy2 { width:100%; background:#fff; color:var(--blue); border:2px solid var(--blue); border-radius:12px; padding:13px; font-size:16px; font-weight:800; cursor:pointer; margin-top:10px; }
+.form-err { display:none; background:#FDECEF; color:var(--red-dark); border:1.5px solid var(--red-soft); border-radius:10px; padding:10px 13px; font-size:14px; font-weight:600; margin-top:12px; }
+input.bad, select.bad { border-color:var(--red) !important; outline:2px solid rgba(210,16,52,.25); }
+.no-result { display:none; text-align:center; padding:34px 16px; color:var(--muted); font-size:16px; }
+.no-result button { margin-top:12px; background:var(--blue); color:#fff; border:none; border-radius:10px; padding:10px 20px; font-weight:700; cursor:pointer; }
+.card a.cardtitle { color:inherit; text-decoration:none; }
+.card .img a { display:block; }
+.cats a { cursor:pointer; }
+.success-box { text-align:center; padding:26px 10px; }
+.success-box .big { font-size:46px; }

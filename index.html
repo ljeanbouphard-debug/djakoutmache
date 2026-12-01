@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -36,31 +36,31 @@
       </div>
     </a>
     <div class="search">
-      <input id="searchbox" data-kr-ph="Chèche telefòn, rad, soulye..." data-fr-ph="Rechercher un téléphone, des vêtements..." placeholder="Chèche telefòn, rad, soulye...">
-      <button data-kr="Chèche" data-fr="Rechercher">Chèche</button>
+      <input id="searchbox" oninput="doSearch()" onkeydown="if(event.key==='Enter'){doSearch();document.getElementById('pwodwi').scrollIntoView()}" data-kr-ph="Chèche telefòn, rad, soulye..." data-fr-ph="Rechercher un téléphone, des vêtements..." placeholder="Chèche telefòn, rad, soulye...">
+      <button onclick="doSearch();document.getElementById('pwodwi').scrollIntoView()" data-kr="Chèche" data-fr="Rechercher">Chèche</button>
     </div>
     <div class="hactions">
       <a class="btn btn-red" href="enskri.html" data-kr="Vann sou Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
-      <button class="btn btn-ghost" data-kr="Kont mwen" data-fr="Mon compte">Kont mwen</button>
-      <button class="btn btn-ghost" data-kr="Panyen (0)" data-fr="Panier (0)">Panyen (0)</button>
+      <button class="btn btn-ghost" onclick="openAccount()" data-kr="Kont mwen" data-fr="Mon compte">Kont mwen</button>
+      <button class="btn btn-ghost" id="cart-btn" onclick="openCart()">Panyen (0)</button>
     </div>
   </div>
 </header>
 
 <nav class="cats">
   <div class="wrap">
-    <a href="#" class="on" data-kr="Tout" data-fr="Tous">Tout</a>
-    <a href="#" data-kr="Telefòn &amp; Elektwonik" data-fr="Téléphones &amp; Électronique">Telefòn &amp; Elektwonik</a>
-    <a href="#" data-kr="Rad Fanm" data-fr="Femmes">Rad Fanm</a>
-    <a href="#" data-kr="Rad Gason" data-fr="Hommes">Rad Gason</a>
-    <a href="#" data-kr="Soulye" data-fr="Chaussures">Soulye</a>
-    <a href="#" data-kr="Bote &amp; Swen" data-fr="Beauté &amp; Soins">Bote &amp; Swen</a>
-    <a href="#" data-kr="Kay &amp; Kwizin" data-fr="Maison &amp; Cuisine">Kay &amp; Kwizin</a>
-    <a href="#" data-kr="Zouti" data-fr="Outils">Zouti</a>
-    <a href="#" data-kr="Manje &amp; Epis" data-fr="Alimentation">Manje &amp; Epis</a>
-    <a href="#" data-kr="Atizana" data-fr="Artisanat">Atizana</a>
-    <a href="#" data-kr="Timoun" data-fr="Enfants">Timoun</a>
-    <a href="#" data-kr="Espò" data-fr="Sport">Espò</a>
+    <a href="#" data-catkey="tout" onclick="return filterCat(this,'tout')" class="on" data-kr="Tout" data-fr="Tous">Tout</a>
+    <a href="#" data-catkey="telefon" onclick="return filterCat(this,'telefon')" data-kr="Telefòn &amp; Elektwonik" data-fr="Téléphones &amp; Électronique">Telefòn &amp; Elektwonik</a>
+    <a href="#" data-catkey="rad-fanm" onclick="return filterCat(this,'rad-fanm')" data-kr="Rad Fanm" data-fr="Femmes">Rad Fanm</a>
+    <a href="#" data-catkey="rad-gason" onclick="return filterCat(this,'rad-gason')" data-kr="Rad Gason" data-fr="Hommes">Rad Gason</a>
+    <a href="#" data-catkey="soulye" onclick="return filterCat(this,'soulye')" data-kr="Soulye" data-fr="Chaussures">Soulye</a>
+    <a href="#" data-catkey="bote" onclick="return filterCat(this,'bote')" data-kr="Bote &amp; Swen" data-fr="Beauté &amp; Soins">Bote &amp; Swen</a>
+    <a href="#" data-catkey="kay" onclick="return filterCat(this,'kay')" data-kr="Kay &amp; Kwizin" data-fr="Maison &amp; Cuisine">Kay &amp; Kwizin</a>
+    <a href="#" data-catkey="zouti" onclick="return filterCat(this,'zouti')" data-kr="Zouti" data-fr="Outils">Zouti</a>
+    <a href="#" data-catkey="manje" onclick="return filterCat(this,'manje')" data-kr="Manje &amp; Epis" data-fr="Alimentation">Manje &amp; Epis</a>
+    <a href="#" data-catkey="atizana" onclick="return filterCat(this,'atizana')" data-kr="Atizana" data-fr="Artisanat">Atizana</a>
+    <a href="#" data-catkey="timoun" onclick="return filterCat(this,'timoun')" data-kr="Timoun" data-fr="Enfants">Timoun</a>
+    <a href="#" data-catkey="espo" onclick="return filterCat(this,'espo')" data-kr="Espò" data-fr="Sport">Espò</a>
   </div>
 </nav>
 
@@ -108,7 +108,7 @@
 </div>
 
 
-<section class="vision">
+<section class="vision" id="konsenan">
   <div class="wrap">
     <h2 data-kr="Mache Ayiti a nan telefòn ou" data-fr="Le marché haïtien dans votre téléphone">Mache Ayiti a nan telefòn ou</h2>
     <p data-kr="Nou kòmanse nan Gran Sid la — Okay, Tobèk ak tout zòn otou yo. Apre, n ap rive nan tout peyi a: Pòtoprens, Okap, Gonayiv, Jakmèl — tout kote." data-fr="Nous commençons dans le Grand Sud — Les Cayes, Torbeck et tous les environs. Ensuite, nous arriverons dans tout le pays : Port-au-Prince, Cap-Haïtien, Gonaïves, Jacmel — partout.">Nou kòmanse nan Gran Sid la — Okay, Tobèk ak tout zòn otou yo. Apre, n ap rive nan tout peyi a: Pòtoprens, Okap, Gonayiv, Jakmèl — tout kote.</p>
@@ -162,9 +162,9 @@
     <div class="secbar"></div>
     <p class="secsub" data-kr="Egzanp pwodwi nan men vandè Okay ak Tobèk. Pri an goud (HTG) — anba chak pri, valè a an dola ameriken pou referans (1 dola ≈ 132 goud)." data-fr="Exemples de produits de vendeurs des Cayes et de Torbeck. Prix en gourdes (HTG) — sous chaque prix, la valeur en dollars américains à titre de référence (1 dollar ≈ 132 gourdes).">Egzanp pwodwi nan men vandè Okay ak Tobèk. Pri an goud (HTG) — anba chak pri, valè a an dola ameriken pou referans (1 dola ≈ 132 goud).</p>
     <div class="grid">
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="cover" src="assets/prod-phone.jpg" alt="Telefòn"></div>
-        <div class="body"><h3 data-kr="Telefòn Samsung Galaxy A15" data-fr="Téléphone Samsung Galaxy A15">Telefòn Samsung Galaxy A15</h3>
+      <div class="card" data-cat="telefon" data-search="telefon samsung galaxy a15 telephone techkay elektronik">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-telefon.html"></a><img class="cover" src="assets/prod-phone.jpg" alt="Telefòn"></div>
+        <div class="body"><h3 data-kr="Telefòn Samsung Galaxy A15" data-fr="Téléphone Samsung Galaxy A15"><a class="cardtitle" href="produit-telefon.html">Telefòn Samsung Galaxy A15</a></h3>
         <div class="price">24 500 G <span class="usd">≈ $185</span></div>
         <div class="seller">TechKay — Okay <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.9 <span class="n" data-kr="(31 vant)" data-fr="(31 ventes)">(31 vant)</span></div>
@@ -172,9 +172,9 @@
         <div class="ship" data-kr="Livrezon lakay ou: 200 G · menm jou" data-fr="Livraison à domicile : 200 G · jour même">Livrezon lakay ou: 200 G · menm jou</div>
         <a class="detail" href="produit-telefon.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="contain" src="assets/prod-shoe.jpg" alt="Soulye espò"></div>
-        <div class="body"><h3 data-kr="Soulye espò gason" data-fr="Chaussures de sport homme">Soulye espò gason</h3>
+      <div class="card" data-cat="soulye" data-search="soulye espo gason chaussures sport stil ak gou">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-soulye.html"></a><img class="contain" src="assets/prod-shoe.jpg" alt="Soulye espò"></div>
+        <div class="body"><h3 data-kr="Soulye espò gason" data-fr="Chaussures de sport homme"><a class="cardtitle" href="produit-soulye.html">Soulye espò gason</a></h3>
         <div class="price">4 750 G <span class="usd">≈ $36</span></div>
         <div class="seller">Stil Ak Gou — Tobèk <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.8 <span class="n" data-kr="(23 vant)" data-fr="(23 ventes)">(23 vant)</span></div>
@@ -182,9 +182,9 @@
         <div class="ship" data-kr="Livrezon lakay ou: 200 G · menm jou" data-fr="Livraison à domicile : 200 G · jour même">Livrezon lakay ou: 200 G · menm jou</div>
         <a class="detail" href="produit-soulye.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="contain" src="assets/prod-perfume.jpg" alt="Pafen"></div>
-        <div class="body"><h3 data-kr="Pafen Nuit d'Or — 100 ml" data-fr="Parfum Nuit d'Or — 100 ml">Pafen Nuit d'Or — 100 ml</h3>
+      <div class="card" data-cat="bote" data-search="pafen nuit or parfum bote lakay beaute">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-pafen.html"></a><img class="contain" src="assets/prod-perfume.jpg" alt="Pafen"></div>
+        <div class="body"><h3 data-kr="Pafen Nuit d'Or — 100 ml" data-fr="Parfum Nuit d'Or — 100 ml"><a class="cardtitle" href="produit-pafen.html">Pafen Nuit d'Or — 100 ml</a></h3>
         <div class="price">3 200 G <span class="usd">≈ $24</span></div>
         <div class="seller">Bote Lakay — Okay <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 5.0 <span class="n" data-kr="(12 vant)" data-fr="(12 ventes)">(12 vant)</span></div>
@@ -192,9 +192,9 @@
         <div class="ship" data-kr="Vin pran l gratis · Okay" data-fr="Retrait gratuit · Les Cayes">Vin pran l gratis · Okay</div>
         <a class="detail" href="produit-pafen.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="cover" src="assets/prod-dress.jpg" alt="Wòb ete"></div>
-        <div class="body"><h3 data-kr="Wòb ete fanm" data-fr="Robe d'été femme">Wòb ete fanm</h3>
+      <div class="card" data-cat="rad-fanm" data-search="wob ete fanm robe modern boutique rad">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-wob.html"></a><img class="cover" src="assets/prod-dress.jpg" alt="Wòb ete"></div>
+        <div class="body"><h3 data-kr="Wòb ete fanm" data-fr="Robe d'été femme"><a class="cardtitle" href="produit-wob.html">Wòb ete fanm</a></h3>
         <div class="price">2 400 G <span class="usd">≈ $18</span></div>
         <div class="seller">Modèn Boutique — Okay <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.7 <span class="n" data-kr="(9 vant)" data-fr="(9 ventes)">(9 vant)</span></div>
@@ -202,9 +202,9 @@
         <div class="ship" data-kr="Livrezon lakay ou: 200 G · menm jou" data-fr="Livraison à domicile : 200 G · jour même">Livrezon lakay ou: 200 G · menm jou</div>
         <a class="detail" href="produit-wob.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="cover" src="assets/prod-watch.jpg" alt="Mont entelijan"></div>
-        <div class="body"><h3 data-kr="Mont entelijan" data-fr="Montre connectée">Mont entelijan</h3>
+      <div class="card" data-cat="telefon" data-search="mont entelijan montre intelligente techkay elektronik">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-mont.html"></a><img class="cover" src="assets/prod-watch.jpg" alt="Mont entelijan"></div>
+        <div class="body"><h3 data-kr="Mont entelijan" data-fr="Montre connectée"><a class="cardtitle" href="produit-mont.html">Mont entelijan</a></h3>
         <div class="price">5 900 G <span class="usd">≈ $45</span></div>
         <div class="seller">TechKay — Okay <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.9 <span class="n" data-kr="(31 vant)" data-fr="(31 ventes)">(31 vant)</span></div>
@@ -212,9 +212,9 @@
         <div class="ship" data-kr="Livrezon lakay ou: 200 G · menm jou" data-fr="Livraison à domicile : 200 G · jour même">Livrezon lakay ou: 200 G · menm jou</div>
         <a class="detail" href="produit-mont.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="cover" src="assets/prod-rice.jpg" alt="Sak diri"></div>
-        <div class="body"><h3 data-kr="Sak diri lokal — 25 lb" data-fr="Sac de riz local — 25 lb">Sak diri lokal — 25 lb</h3>
+      <div class="card" data-cat="manje" data-search="sak diri lokal riz sac mache lakay manje">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-diri.html"></a><img class="cover" src="assets/prod-rice.jpg" alt="Sak diri"></div>
+        <div class="body"><h3 data-kr="Sak diri lokal — 25 lb" data-fr="Sac de riz local — 25 lb"><a class="cardtitle" href="produit-diri.html">Sak diri lokal — 25 lb</a></h3>
         <div class="price">1 850 G <span class="usd">≈ $14</span></div>
         <div class="seller">Mache Lakay — Tobèk <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.8 <span class="n" data-kr="(40 vant)" data-fr="(40 ventes)">(40 vant)</span></div>
@@ -222,9 +222,9 @@
         <div class="ship" data-kr="Vin pran l gratis · Tobèk" data-fr="Retrait gratuit · Torbeck">Vin pran l gratis · Tobèk</div>
         <a class="detail" href="produit-diri.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond used" data-kr="OKAZYON" data-fr="OCCASION">OKAZYON</span><img class="cover" src="assets/prod-drill.jpg" alt="Pèsèz elektrik"></div>
-        <div class="body"><h3 data-kr="Pèsèz elektrik" data-fr="Perceuse électrique">Pèsèz elektrik</h3>
+      <div class="card" data-cat="zouti" data-search="pesez elektrik perceuse zouti pro outils">
+        <div class="img"><span class="cond used" data-kr="OKAZYON" data-fr="OCCASION">OKAZYON</span><a href="produit-pesez.html"></a><img class="cover" src="assets/prod-drill.jpg" alt="Pèsèz elektrik"></div>
+        <div class="body"><h3 data-kr="Pèsèz elektrik" data-fr="Perceuse électrique"><a class="cardtitle" href="produit-pesez.html">Pèsèz elektrik</a></h3>
         <div class="price">6 300 G <span class="usd">≈ $48</span></div>
         <div class="seller">Zouti Pro — Okay <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.6 <span class="n" data-kr="(7 vant)" data-fr="(7 ventes)">(7 vant)</span></div>
@@ -232,9 +232,9 @@
         <div class="ship" data-kr="Livrezon lakay ou: 350 G · 24 è" data-fr="Livraison à domicile : 350 G · 24 h">Livrezon lakay ou: 350 G · 24 è</div>
         <a class="detail" href="produit-pesez.html" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div>
       </div>
-      <div class="card">
-        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><img class="cover" src="assets/prod-tv.jpg" alt="Televizyon"></div>
-        <div class="body"><h3 data-kr="Televizyon 32 pous" data-fr="Télévision 32 pouces">Televizyon 32 pous</h3>
+      <div class="card" data-cat="telefon" data-search="televizyon 32 pous television elektwo kay elektronik">
+        <div class="img"><span class="cond" data-kr="NÈF" data-fr="NEUF">NÈF</span><a href="produit-televizyon.html"></a><img class="cover" src="assets/prod-tv.jpg" alt="Televizyon"></div>
+        <div class="body"><h3 data-kr="Televizyon 32 pous" data-fr="Télévision 32 pouces"><a class="cardtitle" href="produit-televizyon.html">Televizyon 32 pous</a></h3>
         <div class="price">21 000 G <span class="usd">≈ $159</span></div>
         <div class="seller">Elektwo Kay — Okay <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>
         <div class="stars">★ 4.9 <span class="n" data-kr="(15 vant)" data-fr="(15 ventes)">(15 vant)</span></div>
@@ -244,7 +244,8 @@
       </div>
     </div>
   </div>
-</section>
+<div class="no-result" id="no-result"><div data-kr="Nou pa jwenn pwodwi konsa kounya a." data-fr="Aucun produit trouvé pour le moment.">Nou pa jwenn pwodwi konsa kounya a.</div><button onclick="resetFilters()" data-kr="Wè tout pwodwi yo" data-fr="Voir tous les produits">Wè tout pwodwi yo</button></div>
+  </section>
 
 <section class="block">
   <div class="wrap">
@@ -273,7 +274,7 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="faq">
   <div class="wrap">
     <h2 class="sec" data-kr="Kesyon yo poze souvan" data-fr="Questions fréquentes">Kesyon yo poze souvan</h2>
     <div class="secbar"></div>
@@ -295,7 +296,7 @@
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="kontak">
   <div class="wrap">
     <div class="ctas2">
       <div class="panel seller">
@@ -328,15 +329,17 @@
       <span style="font-size:12.5px" data-kr="Mache Ayiti a — djakoutmache.com — Baz: Okay, Sid — n ap grandi nan tout Ayiti" data-fr="Le marché d'Haïti — djakoutmache.com — Base : Les Cayes, Sud — en expansion dans toute Haïti">Mache Ayiti a — djakoutmache.com — Baz: Okay, Sid — n ap grandi nan tout Ayiti</span></div>
     </div>
     <div>
-      <a href="#" data-kr="Konsènan" data-fr="À propos">Konsènan</a>
-      <a href="#" data-kr="Kondisyon" data-fr="Conditions">Kondisyon</a>
-      <a href="#" data-kr="Èd" data-fr="Aide">Èd</a>
-      <a href="#" data-kr="Kontak" data-fr="Contact">Kontak</a>
+      <a href="#konsenan" data-kr="Konsènan" data-fr="À propos">Konsènan</a>
+      <a href="kondisyon.html" data-kr="Kondisyon" data-fr="Conditions">Kondisyon</a>
+      <a href="#faq" data-kr="Èd" data-fr="Aide">Èd</a>
+      <a href="#kontak" data-kr="Kontak" data-fr="Contact">Kontak</a>
     </div>
     <div style="font-size:13px">© 2026 Djakout</div>
   </div>
 </footer>
 
-<script src="app.js?v=3"></script>
+<div class="dj-overlay" id="dj-overlay" style="display:none" onclick="if(event.target===this)closeOverlay()"><div class="dj-panel" id="dj-panel"></div></div>
+<script src="products.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

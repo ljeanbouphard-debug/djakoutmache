@@ -13,6 +13,7 @@ function setLang(l){
   document.documentElement.lang = (l==='fr') ? 'fr' : 'ht';
   window.DJ_LANG = l;
   if (typeof renderProduct === 'function') renderProduct();
+  if (typeof refreshCartUI === 'function') refreshCartUI();
   try { localStorage.setItem('djakout-lang', l); } catch(e) {}
 }
 (function(){
@@ -76,10 +77,203 @@ function renderProduct(){
   specs += '<li>' + (L==='fr' ? 'Retour : si le produit ne correspond pas à la description, refusez-le à la livraison — vous ne payez rien' : 'Retou: si pwodwi a pa koresponn ak deskripsyon an, ou refize l nan livrezon an — ou pa peye anyen') + '</li>';
   document.getElementById('p-specs').innerHTML = specs;
 }
-function selectMode(m){ DJ_MODE = m; renderProduct(); }
+function selectMode(m){
+  DJ_MODE = m;
+  if (m === 'home' && typeof DJ_PAY !== 'undefined' && DJ_PAY === 'kach') selectPay('moncash');
+  renderProduct();
+}
 function chQty(d){
   if (!DJ_P) return;
   DJ_QTY = Math.min(DJ_P.stock, Math.max(1, DJ_QTY + d));
   renderProduct();
 }
 if (document.getElementById('p-name')) renderProduct();
+
+
+// ---------- Entèaktif: panye, kòmand, kont, rechèch, enskripsyon ----------
+var DJ_S = {
+  kr: { cart:'Panye mwen', empty:'Panye w vid kounya a.', emptySub:'Ajoute pwodwi nan paj pwodwi a, epi w ap jwenn yo isit la.',
+        total:'TOTAL', orderBtn:'Voye kòmand la', contBtn:'Kontinye achte', delivHome:'Livrezon lakay ou', pickup:'Vin pran l nan boutik',
+        phoneLab:'Nimewo telefòn ou (pou kòd livrezon an pa SMS):', phoneBad:'Tanpri antre yon nimewo telefòn ki valab (8 chif pou pi piti).',
+        okTitle:'Kòmand ou a anrejistre!', okText:'Mèsi! Ekip Djakout ap kontakte w sou nimewo w la pou konfime peman MonCash la ak livrezon an. Kenbe kòd kòmand ou a:',
+        acctTitle:'Kont mwen', acctText:'Ou pa bezwen kont pou w achte sou Djakout: ou kòmande, ou peye pa MonCash, epi w resevwa yon kòd livrezon pa SMS — vandè a touche sèlman lè w bay kòd la apre w fin wè pwodwi a.',
+        acctSeller:'M vle vann sou Djakout', acctMail:'Ekri nou: kontak@djakoutmache.com', close:'Fèmen',
+        buyTitle:'Rezime kòmand ou a', qty:'Kantite', pay:'Peman', moncash:'MonCash', kach:'Kach (nan boutik)',
+        confirm:'Konfime kòmand la', added:'Ajoute nan panye a ✓' },
+  fr: { cart:'Mon panier', empty:'Votre panier est vide.', emptySub:'Ajoutez des produits depuis leur page, vous les retrouverez ici.',
+        total:'TOTAL', orderBtn:'Envoyer la commande', contBtn:'Continuer mes achats', delivHome:'Livraison à domicile', pickup:'Retrait en boutique',
+        phoneLab:'Votre numéro de téléphone (pour le code de livraison par SMS) :', phoneBad:'Veuillez entrer un numéro de téléphone valide (8 chiffres minimum).',
+        okTitle:'Votre commande est enregistrée !', okText:"Merci ! L'équipe Djakout vous contactera sur votre numéro pour confirmer le paiement MonCash et la livraison. Gardez votre code de commande :",
+        acctTitle:'Mon compte', acctText:"Vous n'avez pas besoin de compte pour acheter sur Djakout : vous commandez, vous payez par MonCash, et vous recevez un code de livraison par SMS — le vendeur n'est payé que lorsque vous donnez le code après avoir vu le produit.",
+        acctSeller:'Je veux vendre sur Djakout', acctMail:'Écrivez-nous : kontak@djakoutmache.com', close:'Fermer',
+        buyTitle:'Résumé de votre commande', qty:'Quantité', pay:'Paiement', moncash:'MonCash', kach:'Espèces (en boutique)',
+        confirm:'Confirmer la commande', added:'Ajouté au panier ✓' }
+};
+function djStr(k){ var L = DJ_S[window.DJ_LANG] || DJ_S.kr; return L[k] || k; }
+function djGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function djSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function getCart(){ return djGet('djakout-cart', []); }
+function setCart(c){ djSet('djakout-cart', c); refreshCartUI(); }
+function cartQty(){ return getCart().reduce(function(a,i){ return a + i.qty; }, 0); }
+function lineTotal(i){ var P = PRODUCTS[i.slug]; return P.price * i.qty + (i.mode === 'home' ? P.fee : 0); }
+function refreshCartUI(){
+  var b = document.getElementById('cart-btn');
+  if (b) b.textContent = (window.DJ_LANG === 'fr' ? 'Panier' : 'Panyen') + ' (' + cartQty() + ')';
+}
+function openOverlay(html){
+  var o = document.getElementById('dj-overlay'); if (!o) return;
+  document.getElementById('dj-panel').innerHTML = html;
+  o.style.display = 'flex';
+}
+function closeOverlay(){ var o = document.getElementById('dj-overlay'); if (o) o.style.display = 'none'; }
+function djHead(t){ return '<button class="x" onclick="closeOverlay()" aria-label="×">×</button><h3>' + t + '</h3>'; }
+function openCart(){
+  var c = getCart(), h = djHead(djStr('cart'));
+  if (!c.length) {
+    h += '<p style="font-size:16px">' + djStr('empty') + '</p><p class="dj-note">' + djStr('emptySub') + '</p>' +
+         '<button class="dj-sec" onclick="closeOverlay()">' + djStr('contBtn') + '</button>';
+  } else {
+    var tot = 0;
+    c.forEach(function(i, idx){
+      var P = PRODUCTS[i.slug], lt = lineTotal(i); tot += lt;
+      h += '<div class="dj-item"><img src="' + P.img + '" alt="">' +
+        '<div><div class="nm">' + (P.card[window.DJ_LANG] || P.card.kr) + '</div>' +
+        '<div class="md">' + (i.mode === 'home' ? djStr('delivHome') : djStr('pickup')) + ' · ' + djStr('qty') + ' ' + i.qty + '</div></div>' +
+        '<div class="pr">' + djFmt(lt) + ' G</div>' +
+        '<button class="rm" onclick="cartRemove(' + idx + ')" aria-label="×">✕</button></div>';
+    });
+    h += '<div class="dj-total"><span>' + djStr('total') + '</span><span>' + djFmt(tot) + ' G</span></div>' +
+      '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
+      '<input class="dj-phone" id="dj-phone" inputmode="tel" placeholder="Eg: 34 00 00 00">' +
+      '<p class="form-err" id="dj-err"></p>' +
+      '<button class="dj-act" onclick="confirmOrder(\'cart\')">' + djStr('orderBtn') + ' — ' + djFmt(tot) + ' G</button>' +
+      '<button class="dj-sec" onclick="closeOverlay()">' + djStr('contBtn') + '</button>';
+  }
+  openOverlay(h);
+}
+function cartRemove(idx){ var c = getCart(); c.splice(idx, 1); setCart(c); openCart(); }
+function addToCart(slug, qty, mode){
+  var c = getCart(), found = false;
+  c.forEach(function(i){ if (i.slug === slug && i.mode === mode) { i.qty = Math.min(PRODUCTS[slug].stock, i.qty + qty); found = true; } });
+  if (!found) c.push({ slug: slug, qty: qty, mode: mode });
+  setCart(c);
+}
+function orderCode(){ return 'DJK-' + Math.floor(100000 + Math.random() * 900000); }
+function validPhone(v){ return (v || '').replace(/\D/g, '').length >= 8; }
+function confirmOrder(src){
+  var ph = document.getElementById('dj-phone'), err = document.getElementById('dj-err');
+  if (!ph || !validPhone(ph.value)) { if (err) { err.textContent = djStr('phoneBad'); err.style.display = 'block'; } if (ph) ph.classList.add('bad'); return; }
+  var items = [], tot = 0;
+  if (src === 'cart') { items = getCart(); items.forEach(function(i){ tot += lineTotal(i); }); }
+  else { items = [{ slug: DJ_P ? djSlug() : 'soulye', qty: DJ_QTY, mode: DJ_MODE }]; tot = lineTotal(items[0]); }
+  var code = orderCode();
+  var orders = djGet('djakout-orders', []); orders.push({ code: code, items: items, total: tot, phone: ph.value, when: Date.now() });
+  djSet('djakout-orders', orders);
+  if (src === 'cart') setCart([]);
+  openOverlay(djHead(djStr('okTitle')) + '<div class="dj-ok"><div class="big">✅</div>' +
+    '<p style="font-size:15.5px;margin:8px 0">' + djStr('okText') + '</p><div class="dj-code">' + code + '</div>' +
+    '<div class="dj-total"><span>' + djStr('total') + '</span><span>' + djFmt(tot) + ' G</span></div>' +
+    '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button></div>');
+}
+function openAccount(){
+  openOverlay(djHead(djStr('acctTitle')) + '<p style="font-size:15.5px;line-height:1.55">' + djStr('acctText') + '</p>' +
+    '<a class="dj-act" style="display:block;text-align:center;text-decoration:none" href="enskri.html">' + djStr('acctSeller') + '</a>' +
+    '<a class="dj-sec" style="display:block;text-align:center;text-decoration:none" href="mailto:kontak@djakoutmache.com">' + djStr('acctMail') + '</a>');
+}
+// Paj pwodwi: peman + achte
+var DJ_PAY = 'moncash';
+function selectPay(p){
+  DJ_PAY = p;
+  var m = document.getElementById('pay-moncash'), k = document.getElementById('pay-kach');
+  if (m) m.classList.toggle('sel', p === 'moncash');
+  if (k) k.classList.toggle('sel', p === 'kach');
+  if (p === 'kach' && DJ_MODE === 'home') selectMode('pickup');
+}
+function buyNow(){
+  if (!DJ_P) return;
+  var P = DJ_P, tot = lineTotal({ slug: djSlug(), qty: DJ_QTY, mode: DJ_MODE });
+  var h = djHead(djStr('buyTitle')) +
+    '<div class="dj-item"><img src="' + P.img + '" alt=""><div><div class="nm">' + (P.name[window.DJ_LANG] || P.name.kr) + '</div>' +
+    '<div class="md">' + (DJ_MODE === 'home' ? djStr('delivHome') : djStr('pickup')) + ' · ' + djStr('qty') + ' ' + DJ_QTY + ' · ' + djStr('pay') + ': ' + (DJ_PAY === 'kach' ? djStr('kach') : djStr('moncash')) + '</div></div>' +
+    '<div class="pr">' + djFmt(tot) + ' G</div></div>' +
+    '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
+    '<input class="dj-phone" id="dj-phone" inputmode="tel" placeholder="Eg: 34 00 00 00">' +
+    '<p class="form-err" id="dj-err"></p>' +
+    '<button class="dj-act" onclick="confirmOrder(\'buy\')">' + djStr('confirm') + ' — ' + djFmt(tot) + ' G</button>';
+  openOverlay(h);
+}
+function addToCartBtn(){ addToCart(djSlug(), DJ_QTY, DJ_MODE); openCart(); }
+// Akèy: rechèch + kategori
+var DJ_CAT = 'tout', DJ_Q = '';
+function djNorm(t){ return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function applyFilters(){
+  var n = 0;
+  document.querySelectorAll('.card[data-cat]').forEach(function(card){
+    var okCat = (DJ_CAT === 'tout' || card.getAttribute('data-cat') === DJ_CAT);
+    var okQ = (!DJ_Q || djNorm(card.getAttribute('data-search')).indexOf(DJ_Q) !== -1);
+    var show = okCat && okQ;
+    card.style.display = show ? '' : 'none';
+    if (show) n++;
+  });
+  var nr = document.getElementById('no-result'); if (nr) nr.style.display = n ? 'none' : 'block';
+}
+function filterCat(el, key){
+  DJ_CAT = key;
+  document.querySelectorAll('.cats a').forEach(function(a){ a.classList.toggle('on', a === el); });
+  applyFilters();
+  return false;
+}
+function doSearch(){
+  var b = document.getElementById('searchbox');
+  DJ_Q = djNorm(b ? b.value : '').trim();
+  applyFilters();
+}
+function resetFilters(){
+  DJ_CAT = 'tout'; DJ_Q = '';
+  var b = document.getElementById('searchbox'); if (b) b.value = '';
+  document.querySelectorAll('.cats a').forEach(function(a, i){ a.classList.toggle('on', i === 0); });
+  applyFilters();
+}
+// Enskripsyon vandè / kourye
+function submitSignup(kind){
+  var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  var name = val(pre + 'name'), phone = val(pre + 'phone'), agree = document.getElementById(pre + 'agree');
+  var extra = (kind === 'seller') ? val('f-s-sells') : val('f-c-plate');
+  var bad = [];
+  if (!name) bad.push(pre + 'name');
+  if (!validPhone(phone)) bad.push(pre + 'phone');
+  if (!extra) bad.push((kind === 'seller') ? 'f-s-sells' : 'f-c-plate');
+  ['name','phone','sells','plate'].forEach(function(x){ var e = document.getElementById(pre + x); if (e) e.classList.remove('bad'); });
+  bad.forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add('bad'); });
+  var err = document.getElementById(pre + 'err');
+  var L = window.DJ_LANG;
+  if (bad.length || !(agree && agree.checked)) {
+    if (err) { err.style.display = 'block'; err.textContent = (L === 'fr')
+      ? "Veuillez remplir les champs entourés en rouge" + ((agree && agree.checked) ? "." : " et cocher la case d'accord pour la vérification en personne.")
+      : "Tanpri ranpli chan ki antoure an wouj yo" + ((agree && agree.checked) ? "." : " epi koche kaz akò pou verifikasyon an pèsòn nan."); }
+    return;
+  }
+  var list = djGet('djakout-signups', []); list.push({ kind: kind, name: name, phone: phone, when: Date.now() }); djSet('djakout-signups', list);
+  var box = document.getElementById(pre + 'form');
+  var first = name.split(' ')[0];
+  box.innerHTML = '<div class="success-box"><div class="big">✅</div><h2 style="color:var(--blue-dark);margin:8px 0">' +
+    ((L === 'fr') ? ('Merci, ' + first + ' !') : ('Mèsi, ' + first + ' !')) + '</h2><p style="font-size:15.5px;line-height:1.55">' +
+    ((L === 'fr')
+      ? "Votre inscription est enregistrée. Un agent Djakout vous appellera sous 48 h au " + phone + " pour le rendez-vous de vérification en personne."
+      : "Enskripsyon w anrejistre. Yon ajan Djakout ap rele w nan 48 è sou " + phone + " pou randevou verifikasyon an pèsòn nan.") +
+    '</p><a class="dj-sec" style="display:inline-block;text-decoration:none;margin-top:14px" href="index.html">' + ((L === 'fr') ? '← Retour au marché' : '← Retounen nan mache a') + '</a></div>';
+}
+// Inisyalizasyon paj
+(function(){
+  refreshCartUI();
+  var params = new URLSearchParams(location.search);
+  var cat = params.get('cat'), q = params.get('q');
+  if (q) { var b = document.getElementById('searchbox'); if (b) { b.value = q; DJ_Q = djNorm(q).trim(); } }
+  if (cat) {
+    DJ_CAT = cat;
+    document.querySelectorAll('.cats a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-catkey') === cat); });
+  }
+  if (document.querySelector('.card[data-cat]')) applyFilters();
+  if (location.hash === '#panye' && typeof openCart === 'function') openCart();
+})();

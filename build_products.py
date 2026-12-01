@@ -131,7 +131,7 @@ def page(slug, P):
 <meta property="og:image" content="https://djakoutmache.com/{P['img']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body data-slug="{slug}">
 
@@ -184,8 +184,8 @@ def page(slug, P):
       <div class="opt{'' if home else ' sel'}" id="opt-pick" onclick="selectMode('pickup')"><span class="dot"></span><span id="opt-pick-label">{pick_kr}</span><span class="p">GRATIS</span></div>
 
       <h3 class="lab" data-kr="Peman" data-fr="Paiement">Peman</h3>
-      <div class="opt sel"><span class="dot"></span><span data-kr="MonCash — lajan an bloke jiskaske w konfime" data-fr="MonCash — l'argent est bloqué jusqu'à votre confirmation">MonCash — lajan an bloke jiskaske w konfime</span></div>
-      <div class="opt"><span class="dot"></span><span data-kr="Kach — sèlman si w vin pran l nan boutik, ou peye lè w wè pwodwi a" data-fr="Espèces — retrait en boutique seulement, vous payez en voyant le produit">Kach — sèlman si w vin pran l nan boutik, ou peye lè w wè pwodwi a</span></div>
+      <div class="opt sel" id="pay-moncash" onclick="selectPay('moncash')"><span class="dot"></span><span data-kr="MonCash — lajan an bloke jiskaske w konfime" data-fr="MonCash — l'argent est bloqué jusqu'à votre confirmation">MonCash — lajan an bloke jiskaske w konfime</span></div>
+      <div class="opt" id="pay-kach" onclick="selectPay('kach')"><span class="dot"></span><span data-kr="Kach — sèlman si w vin pran l nan boutik, ou peye lè w wè pwodwi a" data-fr="Espèces — retrait en boutique seulement, vous payez en voyant le produit">Kach — sèlman si w vin pran l nan boutik, ou peye lè w wè pwodwi a</span></div>
 
       <div class="qty" style="margin-top:16px"><span data-kr="Kantite:" data-fr="Quantité :">Kantite:</span><span class="box"><span onclick="chQty(-1)" style="cursor:pointer;padding:0 4px">−</span>&nbsp;&nbsp;<span id="qty-val">1</span>&nbsp;&nbsp;<span onclick="chQty(1)" style="cursor:pointer;padding:0 4px">+</span></span></div>
 
@@ -195,7 +195,8 @@ def page(slug, P):
         <div class="row grand"><span data-kr="TOTAL ou peye" data-fr="TOTAL à payer">TOTAL ou peye</span><span id="row-total">{fmt(grand)} G</span></div>
       </div>
 
-      <button class="buy" id="buy-btn" data-kr="Achte kounya — {fmt(grand)} G" data-fr="Acheter maintenant — {fmt(grand)} G">Achte kounya — {fmt(grand)} G</button>
+      <button class="buy" id="buy-btn" onclick="buyNow()" data-kr="Achte kounya — {fmt(grand)} G" data-fr="Acheter maintenant — {fmt(grand)} G">Achte kounya — {fmt(grand)} G</button>
+      <button class="buy2" onclick="addToCartBtn()" data-kr="Ajoute nan panye a" data-fr="Ajouter au panier">Ajoute nan panye a</button>
 
       <div class="escrow" id="p-escrow" data-kr="{escrow(grand,'kr')}" data-fr="{escrow(grand,'fr')}">{escrow(grand,'kr')}</div>
     </div>
@@ -217,8 +218,9 @@ def page(slug, P):
   </div>
 </footer>
 
-<script src="products.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<div class="dj-overlay" id="dj-overlay" style="display:none" onclick="if(event.target===this)closeOverlay()"><div class="dj-panel" id="dj-panel"></div></div>
+<script src="products.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
 """
