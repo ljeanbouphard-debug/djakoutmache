@@ -131,7 +131,7 @@ def page(slug, P):
 <meta property="og:image" content="https://djakoutmache.com/{P['img']}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body data-slug="{slug}">
 
@@ -219,8 +219,8 @@ def page(slug, P):
 </footer>
 
 <div class="dj-overlay" id="dj-overlay" style="display:none" onclick="if(event.target===this)closeOverlay()"><div class="dj-panel" id="dj-panel"></div></div>
-<script src="products.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="products.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
 """

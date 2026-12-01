@@ -95,6 +95,7 @@ var DJ_S = {
   kr: { cart:'Panye mwen', empty:'Panye w vid kounya a.', emptySub:'Ajoute pwodwi nan paj pwodwi a, epi w ap jwenn yo isit la.',
         total:'TOTAL', orderBtn:'Voye kòmand la', contBtn:'Kontinye achte', delivHome:'Livrezon lakay ou', pickup:'Vin pran l nan boutik',
         phoneLab:'Nimewo telefòn ou (pou kòd livrezon an pa SMS):', phoneBad:'Tanpri antre yon nimewo telefòn ki valab (8 chif pou pi piti).',
+        addrLab:'Adrès livrezon ou (zòn + repè):', addrPh:'Egzanp: Ri Pwovidans, anfas famasi a, Okay', addrBad:'Tanpri ekri adrès livrezon an (zòn ou a + yon repè) — kourye a bezwen l pou l pote pakè a.', addrNote:'Kourye a ap rele w sou telefòn ou lè l rive nan zòn ou a.',
         okTitle:'Kòmand ou a anrejistre!', okText:'Mèsi! Ekip Djakout Mache ap kontakte w sou nimewo w la pou konfime peman MonCash la ak livrezon an. Kenbe kòd kòmand ou a:',
         acctTitle:'Kont mwen', acctText:'Ou pa bezwen kont pou w achte sou Djakout Mache: ou kòmande, ou peye pa MonCash, epi w resevwa yon kòd livrezon pa SMS — vandè a touche sèlman lè w bay kòd la apre w fin wè pwodwi a.',
         acctSeller:'M vle vann sou Djakout', acctMail:'Ekri nou: kontak@djakoutmache.com', close:'Fèmen',
@@ -103,6 +104,7 @@ var DJ_S = {
   fr: { cart:'Mon panier', empty:'Votre panier est vide.', emptySub:'Ajoutez des produits depuis leur page, vous les retrouverez ici.',
         total:'TOTAL', orderBtn:'Envoyer la commande', contBtn:'Continuer mes achats', delivHome:'Livraison à domicile', pickup:'Retrait en boutique',
         phoneLab:'Votre numéro de téléphone (pour le code de livraison par SMS) :', phoneBad:'Veuillez entrer un numéro de téléphone valide (8 chiffres minimum).',
+        addrLab:'Votre adresse de livraison (zone + repère) :', addrPh:'Exemple : Rue Providence, en face de la pharmacie, Les Cayes', addrBad:"Veuillez écrire l'adresse de livraison (votre zone + un repère) — le coursier en a besoin pour livrer le colis.", addrNote:"Le coursier vous appellera sur votre numéro quand il arrivera dans votre zone.",
         okTitle:'Votre commande est enregistrée !', okText:"Merci ! L'équipe Djakout vous contactera sur votre numéro pour confirmer le paiement MonCash et la livraison. Gardez votre code de commande :",
         acctTitle:'Mon compte', acctText:"Vous n'avez pas besoin de compte pour acheter sur Djakout Mache : vous commandez, vous payez par MonCash, et vous recevez un code de livraison par SMS — le vendeur n'est payé que lorsque vous donnez le code après avoir vu le produit.",
         acctSeller:'Je veux vendre sur Djakout', acctMail:'Écrivez-nous : kontak@djakoutmache.com', close:'Fermer',
@@ -142,9 +144,13 @@ function openCart(){
         '<div class="pr">' + djFmt(lt) + ' G</div>' +
         '<button class="rm" onclick="cartRemove(' + idx + ')" aria-label="×">✕</button></div>';
     });
+    var needAddr = c.some(function(i){ return i.mode === 'home'; });
     h += '<div class="dj-total"><span>' + djStr('total') + '</span><span>' + djFmt(tot) + ' G</span></div>' +
       '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
       '<input class="dj-phone" id="dj-phone" inputmode="tel" placeholder="Eg: 34 00 00 00">' +
+      (needAddr ? '<label style="font-weight:700;font-size:14px">' + djStr('addrLab') + '</label>' +
+      '<input class="dj-phone" id="dj-address" placeholder="' + djStr('addrPh') + '">' +
+      '<p class="dj-note">' + djStr('addrNote') + '</p>' : '') +
       '<p class="form-err" id="dj-err"></p>' +
       '<button class="dj-act" onclick="confirmOrder(\'cart\')">' + djStr('orderBtn') + ' — ' + djFmt(tot) + ' G</button>' +
       '<button class="dj-sec" onclick="closeOverlay()">' + djStr('contBtn') + '</button>';
@@ -166,8 +172,11 @@ function confirmOrder(src){
   var items = [], tot = 0;
   if (src === 'cart') { items = getCart(); items.forEach(function(i){ tot += lineTotal(i); }); }
   else { items = [{ slug: DJ_P ? djSlug() : 'soulye', qty: DJ_QTY, mode: DJ_MODE }]; tot = lineTotal(items[0]); }
+  var needAddr = items.some(function(i){ return i.mode === 'home'; });
+  var addrEl = document.getElementById('dj-address'), addr = addrEl ? addrEl.value.trim() : '';
+  if (needAddr && addr.length < 6) { if (err) { err.textContent = djStr('addrBad'); err.style.display = 'block'; } if (addrEl) addrEl.classList.add('bad'); return; }
   var code = orderCode();
-  var orders = djGet('djakout-orders', []); orders.push({ code: code, items: items, total: tot, phone: ph.value, when: Date.now() });
+  var orders = djGet('djakout-orders', []); orders.push({ code: code, items: items, total: tot, phone: ph.value, address: addr, when: Date.now() });
   djSet('djakout-orders', orders);
   if (src === 'cart') setCart([]);
   openOverlay(djHead(djStr('okTitle')) + '<div class="dj-ok"><div class="big">✅</div>' +
@@ -198,6 +207,9 @@ function buyNow(){
     '<div class="pr">' + djFmt(tot) + ' G</div></div>' +
     '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
     '<input class="dj-phone" id="dj-phone" inputmode="tel" placeholder="Eg: 34 00 00 00">' +
+    (DJ_MODE === 'home' ? '<label style="font-weight:700;font-size:14px">' + djStr('addrLab') + '</label>' +
+    '<input class="dj-phone" id="dj-address" placeholder="' + djStr('addrPh') + '">' +
+    '<p class="dj-note">' + djStr('addrNote') + '</p>' : '') +
     '<p class="form-err" id="dj-err"></p>' +
     '<button class="dj-act" onclick="confirmOrder(\'buy\')">' + djStr('confirm') + ' — ' + djFmt(tot) + ' G</button>';
   openOverlay(h);
@@ -252,14 +264,16 @@ function submitSignup(kind){
   function hasFile(id){ var e = document.getElementById(id); return !!(e && e.files && e.files.length > 0); }
   var name = val(pre + 'name'), phone = val(pre + 'phone'), agree = document.getElementById(pre + 'agree');
   var extra = (kind === 'seller') ? val('f-s-sells') : val('f-c-plate');
+  var address = (kind === 'seller') ? val('f-s-address') : '';
   var f1 = pre + 'idphoto', f2 = (kind === 'seller') ? 'f-s-shopphoto' : 'f-c-vehphoto';
   var bad = [];
   if (!name) bad.push(pre + 'name');
   if (!validPhone(phone)) bad.push(pre + 'phone');
   if (!extra) bad.push((kind === 'seller') ? 'f-s-sells' : 'f-c-plate');
+  if (kind === 'seller' && !address) bad.push('f-s-address');
   if (!hasFile(f1)) bad.push(f1);
   if (!hasFile(f2)) bad.push(f2);
-  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
+  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', 'f-s-address', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
   bad.forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add('bad'); });
   var err = document.getElementById(pre + 'err');
   var L = window.DJ_LANG;
@@ -269,7 +283,7 @@ function submitSignup(kind){
       : "Tanpri ranpli chan ki antoure an wouj yo epi mete de foto yo mande yo" + ((agree && agree.checked) ? "." : " epi koche kaz akò pou verifikasyon sou entènèt la."); }
     return;
   }
-  var list = djGet('djakout-signups', []); list.push({ kind: kind, name: name, phone: phone, when: Date.now() }); djSet('djakout-signups', list);
+  var list = djGet('djakout-signups', []); list.push({ kind: kind, name: name, phone: phone, address: address, when: Date.now() }); djSet('djakout-signups', list);
   var box = document.getElementById(pre + 'form');
   box.innerHTML = '<div class="success-box"><div class="big">🎉</div>' +
     '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + djWelcome(kind, name, 'kr') + '</div>' +
