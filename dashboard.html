@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard vandè — Djakout Mache</title>
+<meta name="description" content="Dashboard vandè Djakout Mache: pwodwi w yo, kòmand ou yo, lajan w ak verifikasyon w — tout sou entènèt.">
+<meta property="og:title" content="Dashboard vandè — Djakout Mache">
+<meta property="og:description" content="Dashboard vandè Djakout Mache: pwodwi, kòmand, lajan, verifikasyon — tout sou entènèt.">
+<meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
+<link rel="icon" type="image/png" href="assets/djakout-d-mark.png">
+<link rel="stylesheet" href="styles.css?v=5">
+<style>
+.dash-nav { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+.dash-nav a { background:#fff; border:1.5px solid var(--line); color:var(--blue); font-weight:700; font-size:13.5px; padding:7px 14px; border-radius:20px; text-decoration:none; }
+.dash-nav a:hover { border-color:var(--blue); }
+.dash-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+.stat { background:#fff; border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:12px; padding:14px 16px; }
+.stat.red { border-top-color:var(--red); }
+.stat.green { border-top-color:var(--green); }
+.stat .v { font-size:24px; font-weight:900; color:var(--blue-dark); }
+.stat .l { font-size:13px; color:var(--muted); font-weight:600; margin-top:2px; }
+.stat .s { font-size:12.5px; color:var(--muted); margin-top:4px; }
+.dsec { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin:0 0 18px; }
+.dsec h2 { font-size:19px; color:var(--blue-dark); margin-bottom:12px; }
+.orow, .mrow, .prow { display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.orow:last-child, .mrow:last-child, .prow:last-child { border-bottom:none; }
+.orow .code { font-weight:900; color:var(--blue); white-space:nowrap; }
+.orow .who, .prow .pn { flex:1; min-width:170px; }
+.orow .amt, .mrow .amt { font-weight:800; white-space:nowrap; }
+.chip { font-size:12px; font-weight:800; padding:4px 10px; border-radius:14px; white-space:nowrap; }
+.chip.new { background:#FDE3E9; color:var(--red-dark); }
+.chip.go { background:#E1EBFB; color:var(--blue); }
+.chip.ok { background:#DFF3E4; color:var(--green); }
+.chip.blk { background:#FFF3D6; color:#8A6100; }
+.mini-btn { background:var(--blue); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:13.5px; font-weight:700; cursor:pointer; }
+.mini-btn.red { background:var(--red); }
+.mini-btn.ghost { background:#fff; color:var(--blue); border:1.5px solid var(--line); }
+.prow img, .prow .tile { width:52px; height:52px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+.prow .tile { background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; }
+.bars { display:flex; align-items:flex-end; gap:10px; height:120px; margin-top:10px; }
+.bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+.bar .col { width:100%; max-width:44px; background:linear-gradient(180deg, var(--blue-mid), var(--blue)); border-radius:6px 6px 0 0; }
+.bar .d { font-size:12px; color:var(--muted); font-weight:700; }
+.bar .n { font-size:12px; font-weight:800; color:var(--blue-dark); }
+.chk { list-style:none; }
+.chk li { padding:8px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.chk li:last-child { border-bottom:none; }
+.chk .ok { color:var(--green); font-weight:900; }
+.toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--blue-dark); color:#fff; padding:12px 18px; border-radius:10px; font-size:14.5px; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; max-width:92vw; text-align:center; z-index:60; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.preview-band { background:var(--blue-dark); color:#DCE7FF; text-align:center; font-size:13.5px; padding:8px 14px; }
+@media (max-width:760px){ .dash-stats { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+
+<div class="preview-band" data-kr="APÈSI — Dashboard vandè a ak done egzanp. Vrè kont vandè yo ap louvri ak sistèm kont Djakout Mache la." data-fr="APERÇU — Tableau de bord vendeur avec des données d'exemple. Les vrais comptes vendeurs ouvriront avec le système de comptes Djakout Mache.">APÈSI — Dashboard vandè a ak done egzanp. Vrè kont vandè yo ap louvri ak sistèm kont Djakout Mache la.</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div data-kr="Dashboard vandè — tout biznis ou a, sou telefòn ou" data-fr="Tableau de bord vendeur — toute votre activité, sur votre téléphone">Dashboard vandè — tout biznis ou a, sou telefòn ou</div>
+    <div class="lang">
+      <button data-lang="kr" class="active" onclick="setLang('kr')">Kreyòl</button>
+      <button data-lang="fr" onclick="setLang('fr')">Français</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/djakout-badge.png" alt="Djakout Mache">
+      <span class="name"><span style="color:var(--blue)">DJAKOUT</span><span style="color:var(--red)">MACHE</span></span>
+    </a>
+    <div style="margin-left:auto">
+      <a href="index.html" style="font-weight:700;text-decoration:none" data-kr="← Retounen nan mache a" data-fr="← Retour au marché">← Retounen nan mache a</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:18px;padding-bottom:26px">
+
+  <h1 style="font-size:24px;color:var(--blue-dark)" data-kr="Bonjou, Stil Ak Gou 👋" data-fr="Bonjour, Stil Ak Gou 👋">Bonjou, Stil Ak Gou 👋</h1>
+  <p style="color:var(--muted);margin-top:4px"><span data-kr="Boutik ou a · Tobèk ·" data-fr="Votre boutique · Torbeck ·">Boutik ou a · Tobèk ·</span> <span style="color:var(--green);font-weight:800" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></p>
+
+  <nav class="dash-nav">
+    <a href="#apesi" data-kr="Apèsi" data-fr="Aperçu">Apèsi</a>
+    <a href="#komand" data-kr="Kòmand" data-fr="Commandes">Kòmand</a>
+    <a href="#lajan" data-kr="Lajan mwen" data-fr="Mon argent">Lajan mwen</a>
+    <a href="#pwodwi" data-kr="Pwodwi m yo" data-fr="Mes produits">Pwodwi m yo</a>
+    <a href="#verifikasyon" data-kr="Verifikasyon" data-fr="Vérification">Verifikasyon</a>
+  </nav>
+
+  <section class="dash-stats" id="apesi">
+    <div class="stat"><div class="v">14 650 G</div><div class="l" data-kr="Vant mwa sa a" data-fr="Ventes ce mois-ci">Vant mwa sa a</div><div class="s" data-kr="3 kòmand" data-fr="3 commandes">3 kòmand</div></div>
+    <div class="stat red"><div class="v">3</div><div class="l" data-kr="Kòmand an kou" data-fr="Commandes en cours">Kòmand an kou</div><div class="s" data-kr="1 nouvo k ap tann ou" data-fr="1 nouvelle vous attend">1 nouvo k ap tann ou</div></div>
+    <div class="stat"><div class="v">5 130 G</div><div class="l" data-kr="Lajan bloke nan eskwò" data-fr="Argent bloqué en séquestre">Lajan bloke nan eskwò</div><div class="s" data-kr="Libere lè livrezon an konfime" data-fr="Libéré à la confirmation de livraison">Libere lè livrezon an konfime</div></div>
+    <div class="stat green"><div class="v">6 200 G</div><div class="l" data-kr="Lajan disponib" data-fr="Argent disponible">Lajan disponib</div><div class="s" data-kr="Pare pou retrè MonCash" data-fr="Prêt pour le retrait MonCash">Pare pou retrè MonCash</div></div>
+  </section>
+
+  <section class="dsec" id="komand">
+    <h2 data-kr="Kòmand m yo" data-fr="Mes commandes">Kòmand m yo</h2>
+    <div class="orow">
+      <span class="code">DJK-8412</span>
+      <span class="who"><strong>Soulye espò gason × 1</strong><br><span style="color:var(--muted);font-size:13.5px" data-kr="Achtè: Nadège · Okay · Livrezon lakay" data-fr="Acheteuse : Nadège · Les Cayes · Livraison à domicile">Achtè: Nadège · Okay · Livrezon lakay</span></span>
+      <span class="amt">4 750 G</span>
+      <span class="chip new" data-kr="NOUVO" data-fr="NOUVEAU">NOUVO</span>
+      <button class="mini-btn red" onclick="djSoon()" data-kr="Make pare" data-fr="Marquer prêt">Make pare</button>
+    </div>
+    <div class="orow">
+      <span class="code">DJK-8397</span>
+      <span class="who"><strong>Sandal kwi × 2</strong><br><span style="color:var(--muted);font-size:13.5px" data-kr="Achtè: Jean-Marc · Tobèk · Kourye a an wout" data-fr="Acheteur : Jean-Marc · Torbeck · Coursier en route">Achtè: Jean-Marc · Tobèk · Kourye a an wout</span></span>
+      <span class="amt">5 700 G</span>
+      <span class="chip go" data-kr="AN LIVREZON" data-fr="EN LIVRAISON">AN LIVREZON</span>
+    </div>
+    <div class="orow">
+      <span class="code">DJK-8350</span>
+      <span class="who"><strong>Soulye espò fanm × 1</strong><br><span style="color:var(--muted);font-size:13.5px" data-kr="Achtè: Sandra · Kanperen · Kòd la konfime" data-fr="Acheteuse : Sandra · Camp-Perrin · Code confirmé">Achtè: Sandra · Kanperen · Kòd la konfime</span></span>
+      <span class="amt">4 200 G</span>
+      <span class="chip ok" data-kr="KONFIME ✓" data-fr="CONFIRMÉ ✓">KONFIME ✓</span>
+    </div>
+  </section>
+
+  <section class="dsec" id="lajan">
+    <h2 data-kr="Lajan mwen" data-fr="Mon argent">Lajan mwen</h2>
+    <div class="mrow">
+      <span class="who" style="flex:1;min-width:170px"><strong data-kr="Vant DJK-8397" data-fr="Vente DJK-8397">Vant DJK-8397</strong><br><span style="color:var(--muted);font-size:13.5px" data-kr="Sandal kwi × 2 — pati pa w la (90%)" data-fr="Sandales en cuir × 2 — votre part (90 %)">Sandal kwi × 2 — pati pa w la (90%)</span></span>
+      <span class="amt">5 130 G</span>
+      <span class="chip blk" data-kr="BLOKE" data-fr="BLOQUÉ">BLOKE</span>
+    </div>
+    <div class="mrow">
+      <span class="who" style="flex:1;min-width:170px"><strong data-kr="Vant DJK-8350" data-fr="Vente DJK-8350">Vant DJK-8350</strong><br><span style="color:var(--muted);font-size:13.5px" data-kr="Soulye espò fanm — komisyon 10% (420 G) deja dedui" data-fr="Chaussures de sport femme — commission de 10 % (420 G) déjà déduite">Soulye espò fanm — komisyon 10% (420 G) deja dedui</span></span>
+      <span class="amt">3 780 G</span>
+      <span class="chip ok" data-kr="LIBERE ✓" data-fr="LIBÉRÉ ✓">LIBERE ✓</span>
+    </div>
+    <div class="mrow">
+      <span class="who" style="flex:1;min-width:170px"><strong data-kr="Vant DJK-8204" data-fr="Vente DJK-8204">Vant DJK-8204</strong><br><span style="color:var(--muted);font-size:13.5px" data-kr="Soulye espò gason — komisyon 10% deja dedui" data-fr="Chaussures de sport homme — commission de 10 % déjà déduite">Soulye espò gason — komisyon 10% deja dedui</span></span>
+      <span class="amt">2 420 G</span>
+      <span class="chip ok" data-kr="LIBERE ✓" data-fr="LIBÉRÉ ✓">LIBERE ✓</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px">
+      <div style="font-size:15px"><span data-kr="Disponib pou retrè:" data-fr="Disponible pour retrait :">Disponib pou retrè:</span> <strong style="font-size:19px;color:var(--green)">6 200 G</strong></div>
+      <button class="mini-btn" onclick="djSoon()" data-kr="Retire sou MonCash mwen" data-fr="Retirer vers mon MonCash">Retire sou MonCash mwen</button>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:12px" data-kr="Komisyon Djakout Mache: 10% sou pri pwodwi a sèlman — li parèt sou chak vant, san sipriz. Lajan yon vant rete bloke jiskaske achtè a konfime livrezon an ak kòd li a." data-fr="Commission Djakout Mache : 10 % sur le prix du produit seulement — elle apparaît sur chaque vente, sans surprise. L'argent d'une vente reste bloqué jusqu'à ce que l'acheteur confirme la livraison avec son code.">Komisyon Djakout Mache: 10% sou pri pwodwi a sèlman — li parèt sou chak vant, san sipriz. Lajan yon vant rete bloke jiskaske achtè a konfime livrezon an ak kòd li a.</p>
+  </section>
+
+  <section class="dsec" id="pwodwi">
+    <h2 data-kr="Pwodwi m yo" data-fr="Mes produits">Pwodwi m yo</h2>
+    <div class="prow">
+      <img src="assets/prod-shoe.jpg" alt="Soulye espò gason">
+      <span class="pn"><strong>Soulye espò gason</strong><br><span style="color:var(--muted);font-size:13.5px">4 750 G · <span data-kr="Stok: 5" data-fr="Stock : 5">Stok: 5</span> · <span data-kr="312 moun wè l" data-fr="312 vues">312 moun wè l</span> · <span data-kr="23 vant" data-fr="23 ventes">23 vant</span></span></span>
+      <button class="mini-btn ghost" onclick="djSoon()" data-kr="Modifye" data-fr="Modifier">Modifye</button>
+    </div>
+    <div class="prow">
+      <span class="tile">S</span>
+      <span class="pn"><strong>Soulye espò fanm</strong><br><span style="color:var(--muted);font-size:13.5px">4 200 G · <span data-kr="Stok: 7" data-fr="Stock : 7">Stok: 7</span> · <span data-kr="198 moun wè l" data-fr="198 vues">198 moun wè l</span> · <span data-kr="11 vant" data-fr="11 ventes">11 vant</span></span></span>
+      <button class="mini-btn ghost" onclick="djSoon()" data-kr="Modifye" data-fr="Modifier">Modifye</button>
+    </div>
+    <div class="prow">
+      <span class="tile" style="background:var(--red)">S</span>
+      <span class="pn"><strong>Sandal kwi</strong><br><span style="color:var(--muted);font-size:13.5px">2 850 G · <span data-kr="Stok: 0 — epwize" data-fr="Stock : 0 — épuisé">Stok: 0 — epwize</span> · <span data-kr="154 moun wè l" data-fr="154 vues">154 moun wè l</span> · <span data-kr="9 vant" data-fr="9 ventes">9 vant</span></span></span>
+      <button class="mini-btn ghost" onclick="djSoon()" data-kr="Modifye" data-fr="Modifier">Modifye</button>
+    </div>
+    <button class="mini-btn" style="margin-top:14px" onclick="djSoon()" data-kr="+ Ajoute yon pwodwi" data-fr="+ Ajouter un produit">+ Ajoute yon pwodwi</button>
+  </section>
+
+  <section class="dsec" id="verifikasyon">
+    <h2 data-kr="Verifikasyon m" data-fr="Ma vérification">Verifikasyon m</h2>
+    <ul class="chk">
+      <li><span class="ok">✓</span> <span data-kr="Foto pyès idantite — valide" data-fr="Photo de la pièce d'identité — validée">Foto pyès idantite — valide</span></li>
+      <li><span class="ok">✓</span> <span data-kr="Foto boutik la — valide" data-fr="Photo de la boutique — validée">Foto boutik la — valide</span></li>
+      <li><span class="ok">✓</span> <span data-kr="Nimewo MonCash — konfime" data-fr="Numéro MonCash — confirmé">Nimewo MonCash — konfime</span></li>
+    </ul>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:10px" data-kr="Badj Verifye a parèt sou tout pwodwi w yo. Se li ki fè achtè yo fè w konfyans." data-fr="Le badge Vérifié apparaît sur tous vos produits. C'est lui qui inspire confiance aux acheteurs.">Badj Verifye a parèt sou tout pwodwi w yo. Se li ki fè achtè yo fè w konfyans.</p>
+  </section>
+
+  <section class="dsec">
+    <h2 data-kr="Estatistik" data-fr="Statistiques">Estatistik</h2>
+    <div style="font-size:16px"><span style="color:#E8A33D;font-size:19px">★</span> <strong>4.8</strong> <span style="color:var(--muted)" data-kr="sou 23 vant · Konbyen moun ki wè pwodwi w yo, 7 dènye jou yo:" data-fr="sur 23 ventes · Vues de vos produits, 7 derniers jours :">sou 23 vant · Konbyen moun ki wè pwodwi w yo, 7 dènye jou yo:</span></div>
+    <div class="bars">
+      <div class="bar"><span class="n">42</span><div class="col" style="height:42%"></div><span class="d">L</span></div>
+      <div class="bar"><span class="n">55</span><div class="col" style="height:55%"></div><span class="d">M</span></div>
+      <div class="bar"><span class="n">38</span><div class="col" style="height:38%"></div><span class="d">M</span></div>
+      <div class="bar"><span class="n">61</span><div class="col" style="height:61%"></div><span class="d">J</span></div>
+      <div class="bar"><span class="n">74</span><div class="col" style="height:74%"></div><span class="d">V</span></div>
+      <div class="bar"><span class="n">90</span><div class="col" style="height:90%"></div><span class="d">S</span></div>
+      <div class="bar"><span class="n">66</span><div class="col" style="height:66%"></div><span class="d">D</span></div>
+    </div>
+  </section>
+
+  <p style="text-align:center;color:var(--muted);font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com — Dashboard vandè (apèsi)" data-fr="© 2026 Djakout Mache — djakoutmache.com — Tableau de bord vendeur (aperçu)">© 2026 Djakout Mache — djakoutmache.com — Dashboard vandè (apèsi)</p>
+</main>
+
+<div class="toast" id="dj-toast"></div>
+<script>
+function djSoon(){
+  var fr = (localStorage.getItem('djakout-lang') === 'fr');
+  var t = document.getElementById('dj-toast');
+  t.textContent = fr ? "Cette fonction ouvrira quand le tableau de bord sera relié au système Djakout Mache." : "Fonksyon sa a ap louvri lè dashboard la konekte ak sistèm Djakout Mache la.";
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+</script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
