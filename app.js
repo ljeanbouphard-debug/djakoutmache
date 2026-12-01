@@ -29,8 +29,9 @@ function setLang(l){
 // ---------- Katalòg pwodwi yo + paj pwodwi dinamik ----------
 window.DJ_LANG = window.DJ_LANG || 'kr';
 function djFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-var DJ_P = null, DJ_MODE = 'home', DJ_QTY = 1;
+var DJ_P = null, DJ_MODE = 'home', DJ_QTY = 1, DJ_SLUG_OVERRIDE = null;
 function djSlug(){
+  if (DJ_SLUG_OVERRIDE && PRODUCTS[DJ_SLUG_OVERRIDE]) return DJ_SLUG_OVERRIDE;
   var b = document.body && document.body.getAttribute('data-slug');
   if (b && PRODUCTS[b]) return b;
   var p = new URLSearchParams(location.search).get('p');
@@ -44,7 +45,7 @@ function renderProduct(){
   var P = DJ_P, L = window.DJ_LANG;
   document.title = djT(P.card) + ' — Djakout';
   var ogT = document.querySelector('meta[property="og:title"]'); if (ogT) ogT.setAttribute('content', djT(P.card) + ' — Djakout');
-  var ogI = document.querySelector('meta[property="og:image"]'); if (ogI) ogI.setAttribute('content', 'https://djakoutmache.com/' + P.img);
+  var ogI = document.querySelector('meta[property="og:image"]'); if (ogI) ogI.setAttribute('content', P.img.indexOf('http') === 0 ? P.img : 'https://djakoutmache.com/' + P.img);
   document.getElementById('p-crumb').innerHTML = (L==='fr' ? 'Accueil' : 'Akèy') + ' › ' + djT(P.cat) + ' › <b>' + djT(P.card) + '</b>';
   var img = document.getElementById('p-img'); img.src = P.img; img.alt = djT(P.card);
   document.getElementById('p-cond').textContent = (L==='fr' ? 'ÉTAT : ' : 'KONDISYON: ') + djT(P.cond);
@@ -116,7 +117,7 @@ function djSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(
 function getCart(){ return djGet('djakout-cart', []); }
 function setCart(c){ djSet('djakout-cart', c); refreshCartUI(); }
 function cartQty(){ return getCart().reduce(function(a,i){ return a + i.qty; }, 0); }
-function lineTotal(i){ var P = PRODUCTS[i.slug]; return P.price * i.qty + (i.mode === 'home' ? P.fee : 0); }
+function lineTotal(i){ var P = PRODUCTS[i.slug]; if (!P) return 0; return P.price * i.qty + (i.mode === 'home' ? P.fee : 0); }
 function refreshCartUI(){
   var b = document.getElementById('cart-btn');
   if (b) b.textContent = (window.DJ_LANG === 'fr' ? 'Panier' : 'Panyen') + ' (' + cartQty() + ')';
@@ -137,6 +138,11 @@ function openCart(){
     var tot = 0;
     c.forEach(function(i, idx){
       var P = PRODUCTS[i.slug], lt = lineTotal(i); tot += lt;
+      if (!P) {
+        h += '<div class="dj-item"><div><div class="nm">' + (window.DJ_LANG === 'fr' ? 'Produit indisponible' : 'Pwodwi a pa disponib') + '</div></div>' +
+          '<button class="rm" onclick="cartRemove(' + idx + ')" aria-label="×">✕</button></div>';
+        return;
+      }
       h += '<div class="dj-item"><img src="' + P.img + '" alt="">' +
         '<div><div class="nm">' + (P.card[window.DJ_LANG] || P.card.kr) + '</div>' +
         '<div class="md">' + (i.mode === 'home' ? djStr('delivHome') : djStr('pickup')) + ' · ' + djStr('qty') + ' ' + i.qty + '</div></div>' +
@@ -280,13 +286,213 @@ function submitSignup(kind){
       : "Tanpri ranpli chan ki antoure an wouj yo epi mete de foto yo mande yo" + ((agree && agree.checked) ? "." : " epi koche kaz akò pou verifikasyon sou entènèt la."); }
     return;
   }
-  var list = djGet('djakout-signups', []); list.push({ kind: kind, name: name, phone: phone, address: address, when: Date.now() }); djSet('djakout-signups', list);
+  djSignupStart(kind, { name: name, phone: phone, address: address });
+}
+function djSignupDone(kind, name, welcome){
+  var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
+  var L = window.DJ_LANG;
+  var wKr = (welcome && welcome.kr) ? welcome.kr.replace(/\n/g, '<br>') : djWelcome(kind, name, 'kr');
+  var wFr = (welcome && welcome.fr) ? welcome.fr.replace(/\n/g, '<br>') : djWelcome(kind, name, 'fr');
   var box = document.getElementById(pre + 'form');
   box.innerHTML = '<div class="success-box"><div class="big">🎉</div>' +
-    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + djWelcome(kind, name, 'kr') + '</div>' +
+    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + wKr + '</div>' +
     '<hr style="border:none;border-top:1.5px solid var(--line);margin:18px auto;max-width:520px">' +
-    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + djWelcome(kind, name, 'fr') + '</div>' +
+    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + wFr + '</div>' +
     '<a class="dj-sec" style="display:inline-block;text-decoration:none;margin-top:16px" href="index.html">' + ((L === 'fr') ? '← Retour au marché' : '← Retounen nan mache a') + '</a></div>';
+}
+// ---------- Koneksyon ak backend la (API Djakout Mache) ----------
+var DJ_API = 'https://djakout-backend.onrender.com';
+var DJ_ZONES = null;
+var DJ_ZONE_FEE = { 'okay-torbek': 200, 'kanperen-chantal': 350 };
+var DJ_ZONE_TIME = {
+  'okay-torbek': { kr: 'menm jou, anvan 3è PM', fr: 'jour même, avant 15h' },
+  'kanperen-chantal': { kr: '24 è', fr: '24 h' }
+};
+function djApi(path, opts){
+  opts = opts || {};
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var to = setTimeout(function(){ if (ctrl) ctrl.abort(); }, opts.timeout || 20000);
+  var headers = {};
+  if (!opts.form) headers['Content-Type'] = 'application/json';
+  var tok = djGet('djakout-token', null);
+  if (tok) headers['Authorization'] = 'Bearer ' + tok;
+  return fetch(DJ_API + path, {
+    method: opts.method || 'GET', headers: headers,
+    body: opts.form ? opts.form : (opts.body ? JSON.stringify(opts.body) : undefined),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function(r){
+    clearTimeout(to);
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      return j;
+    });
+  }).catch(function(e){ clearTimeout(to); throw e; });
+}
+function djLoadZones(){
+  if (DJ_ZONES) return Promise.resolve(DJ_ZONES);
+  return djApi('/api/zones', { timeout: 15000 }).then(function(zs){
+    DJ_ZONES = {};
+    zs.forEach(function(z){ DJ_ZONES[z.key] = z; DJ_ZONE_FEE[z.key] = z.fee; });
+    return DJ_ZONES;
+  }).catch(function(){ DJ_ZONES = {}; return DJ_ZONES; });
+}
+function djCatKey(cat){
+  var t = djNorm(cat || '');
+  if (/telefon|elektwonik|elektronik|televizyon|mont/.test(t)) return 'telefon';
+  if (/soulye/.test(t)) return 'soulye';
+  if (/bote|parfen|pafen|swen|cheve/.test(t)) return 'bote';
+  if (/manje|diri|epis|agro/.test(t)) return 'manje';
+  if (/zouti|materyo|pesez/.test(t)) return 'zouti';
+  if (/wob|fanm/.test(t)) return 'rad-fanm';
+  if (/gason/.test(t)) return 'rad-gason';
+  if (/kay|kwizin|meb/.test(t)) return 'kay';
+  if (/atizana/.test(t)) return 'atizana';
+  if (/timoun|bebe/.test(t)) return 'timoun';
+  if (/espo|sport/.test(t)) return 'espo';
+  return 'lot';
+}
+function djMapApiProduct(p){
+  var key = 'api-' + p.id;
+  var fee = (DJ_ZONES && DJ_ZONES[p.zone] && DJ_ZONES[p.zone].fee) || DJ_ZONE_FEE[p.zone] || 200;
+  var tm = DJ_ZONE_TIME[p.zone] || { kr: '24 è', fr: '24 h' };
+  var prod = {
+    img: p.photo_url ? (DJ_API + p.photo_url) : 'assets/djakout-badge.png',
+    price: p.price_g,
+    usd: '$' + Math.max(1, Math.round(p.price_g / 132)),
+    stars: p.seller_rating ? String(p.seller_rating) : '—',
+    sales: 0,
+    stock: p.stock,
+    fee: fee,
+    veh: 'moto',
+    mode: 'home',
+    name: { kr: p.name, fr: p.name },
+    card: { kr: p.name, fr: p.name },
+    cat: { kr: p.category || 'Lòt', fr: p.category || 'Autre' },
+    cond: p.condition === 'okazyon' ? { kr: 'OKAZYON', fr: 'OCCASION' } : { kr: 'NÈF', fr: 'NEUF' },
+    seller: p.shop_name,
+    loc: { kr: p.city, fr: p.city },
+    time: tm,
+    point: { kr: 'Boutik ' + p.shop_name + ' — ' + p.city, fr: 'Boutique ' + p.shop_name + ' — ' + p.city },
+    desc: { kr: p.description || p.name, fr: p.description || p.name },
+    specs: []
+  };
+  PRODUCTS[key] = prod;
+  return prod;
+}
+function djRenderLive(products){
+  var sec = document.getElementById('dj-live-sec'), grid = document.getElementById('dj-live-grid');
+  if (!sec || !grid) return;
+  grid.innerHTML = products.map(function(p){
+    var P = djMapApiProduct(p), L = window.DJ_LANG;
+    var href = 'produit.html?id=' + p.id;
+    var stars = p.seller_rating
+      ? '★ ' + p.seller_rating + ' <span class="n">(' + (p.seller_rating_count || 0) + ')</span>'
+      : '★ <span class="n" data-kr="Nouvo vandè" data-fr="Nouveau vendeur">Nouvo vandè</span>';
+    return '<div class="card" data-cat="' + djCatKey(p.category) + '" data-search="' + djNorm(p.name + ' ' + (p.category || '') + ' ' + p.shop_name).replace(/"/g, '') + '">' +
+      '<div class="img"><span class="cond" data-kr="' + P.cond.kr + '" data-fr="' + P.cond.fr + '">' + P.cond.kr + '</span><a href="' + href + '"></a><img class="cover" src="' + P.img + '" alt=""></div>' +
+      '<div class="body"><h3><a class="cardtitle" href="' + href + '">' + p.name + '</a></h3>' +
+      '<div class="price">' + djFmt(p.price_g) + ' G <span class="usd">≈ ' + P.usd + '</span></div>' +
+      '<div class="seller">' + p.shop_name + ' — ' + p.city + ' <span class="badge" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></div>' +
+      '<div class="stars">' + stars + '</div>' +
+      '<div class="stock" data-kr="' + p.stock + ' an stock" data-fr="' + p.stock + ' en stock">' + p.stock + ' an stock</div>' +
+      '<div class="ship" data-kr="Livrezon lakay ou: ' + djFmt(P.fee) + ' G" data-fr="Livraison à domicile : ' + djFmt(P.fee) + ' G">Livrezon lakay ou: ' + djFmt(P.fee) + ' G</div>' +
+      '<a class="detail" href="' + href + '" data-kr="Wè detay →" data-fr="Voir le détail →">Wè detay →</a></div></div>';
+  }).join('');
+  sec.style.display = '';
+  if (typeof applyFilters === 'function') applyFilters();
+}
+// ---------- Enskripsyon reyèl (API): kòd SMS, apre kont la kreye ----------
+var DJ_PENDING_SIGNUP = null;
+function djSignupErr(pre, msg){
+  var err = document.getElementById(pre + 'err');
+  if (err) { err.style.display = 'block'; err.textContent = msg; }
+}
+function djCourierZoneKey(){
+  var sel = document.getElementById('f-c-zone');
+  if (!sel) return null;
+  var t = djNorm(sel.options[sel.selectedIndex].text).trim();
+  if (t.indexOf('kanperen') === 0) return 'kanperen-chantal';
+  if (t.indexOf('okay') === 0 || t.indexOf('tobek') === 0) return 'okay-torbek';
+  return null;
+}
+function djSignupStart(kind, info){
+  var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
+  var L = window.DJ_LANG;
+  var box = document.getElementById(pre + 'codebox');
+  if (kind === 'seller') {
+    var shop = document.getElementById('f-s-shop');
+    if (!shop || !shop.value.trim()) {
+      if (shop) shop.classList.add('bad');
+      djSignupErr(pre, L === 'fr' ? "Veuillez écrire le nom de votre boutique." : "Tanpri ekri non boutik ou a.");
+      return;
+    }
+  }
+  if (kind === 'courier' && !djCourierZoneKey()) {
+    var list = djGet('djakout-signups', []);
+    list.push({ kind: kind, name: info.name, phone: info.phone, address: info.address, waitlist: true, when: Date.now() });
+    djSet('djakout-signups', list);
+    if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + ((L === 'fr')
+      ? "Votre zone n'est pas encore desservie — votre inscription est sur la liste d'attente. Djakout Mache vous contactera dès l'ouverture de votre zone."
+      : "Zòn ou a poko nan sèvis la — enskripsyon w sou lis datant la. Djakout Mache ap kontakte w depi zòn ou a louvri.") + '</p>';
+    return;
+  }
+  DJ_PENDING_SIGNUP = { kind: kind, info: info };
+  if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + ((L === 'fr') ? "Envoi du code par SMS…" : "Nap voye kòd la pa SMS…") + '</p>';
+  djApi('/api/auth/request-code', { method: 'POST', timeout: 45000, body: { phone: info.phone, name: info.name } })
+    .then(function(r){
+      if (!box) return;
+      box.innerHTML = '<div style="margin-top:14px"><label style="font-weight:700;font-size:14px">' +
+        ((L === 'fr') ? "Code reçu par SMS :" : "Kòd ou resevwa pa SMS la:") + '</label>' +
+        '<input class="dj-phone" id="' + pre + 'code" inputmode="numeric" placeholder="Eg: 123456" style="margin-top:6px">' +
+        (r.devCode ? '<p class="dj-note">' + ((L === 'fr') ? "Version test — votre code : " : "Vèsyon tès — kòd ou a: ") + '<strong>' + r.devCode + '</strong></p>' : '') +
+        '<button class="submit ' + (kind === 'seller' ? 'red' : 'blue') + '" style="margin-top:10px" onclick="djSignupConfirm()">' +
+        ((L === 'fr') ? "Confirmer et créer mon compte" : "Konfime epi kreye kont mwen") + '</button></div>';
+    })
+    .catch(function(e){
+      if (box) box.innerHTML = '';
+      djSignupErr(pre, (L === 'fr') ? ("La connexion a échoué (" + e.message + "). Vérifiez votre connexion et réessayez.") : ("Koneksyon an echwe (" + e.message + "). Verifye koneksyon w epi reeseye."));
+    });
+}
+function djSignupConfirm(){
+  if (!DJ_PENDING_SIGNUP) return;
+  var kind = DJ_PENDING_SIGNUP.kind, info = DJ_PENDING_SIGNUP.info;
+  var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
+  var L = window.DJ_LANG;
+  var codeEl = document.getElementById(pre + 'code');
+  var code = codeEl ? codeEl.value.trim() : '';
+  if (!code) { djSignupErr(pre, L === 'fr' ? "Entrez le code reçu par SMS." : "Antre kòd ou resevwa pa SMS la."); return; }
+  djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: info.phone, code: code } })
+    .then(function(v){
+      djSet('djakout-token', v.token);
+      var fd = new FormData();
+      function file(id, field){ var e = document.getElementById(id); if (e && e.files && e.files[0]) fd.append(field, e.files[0]); }
+      function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+      if (kind === 'seller') {
+        fd.append('shopName', val('f-s-shop'));
+        fd.append('city', val('f-s-city'));
+        fd.append('shopAddress', val('f-s-address'));
+        if (val('f-s-email')) fd.append('email', val('f-s-email'));
+        file('f-s-idphoto', 'idPhoto'); file('f-s-shopphoto', 'shopPhoto');
+        return djApi('/api/sellers/signup', { method: 'POST', timeout: 60000, form: fd });
+      }
+      var veh = document.getElementById('f-c-veh');
+      fd.append('vehicleType', veh ? veh.options[veh.selectedIndex].text.toLowerCase() : 'moto');
+      fd.append('plate', val('f-c-plate'));
+      fd.append('zone', djCourierZoneKey());
+      if (val('f-c-email')) fd.append('email', val('f-c-email'));
+      file('f-c-idphoto', 'idPhoto'); file('f-c-vehphoto', 'vehiclePhoto');
+      return djApi('/api/couriers/signup', { method: 'POST', timeout: 60000, form: fd });
+    })
+    .then(function(r){
+      var list = djGet('djakout-signups', []);
+      list.push({ kind: kind, name: info.name, phone: info.phone, address: info.address, when: Date.now() });
+      djSet('djakout-signups', list);
+      DJ_PENDING_SIGNUP = null;
+      djSignupDone(kind, info.name, r.welcome);
+    })
+    .catch(function(e){
+      djSignupErr(pre, e.message || (L === 'fr' ? "Une erreur est survenue. Réessayez." : "Gen yon erè. Reeseye."));
+    });
 }
 // Inisyalizasyon paj
 (function(){
@@ -300,4 +506,20 @@ function submitSignup(kind){
   }
   if (document.querySelector('.card[data-cat]')) applyFilters();
   if (location.hash === '#panye' && typeof openCart === 'function') openCart();
+  // Katalòg reyèl la: si backend la gen pwodwi vandè verifye, yo parèt nan seksyon pa yo
+  if (document.getElementById('dj-live-grid')) {
+    djLoadZones().then(function(){ return djApi('/api/products', { timeout: 25000 }); })
+      .then(function(ps){ if (ps && ps.length) djRenderLive(ps); })
+      .catch(function(){});
+  }
+  // Paj pwodwi dinamik pou pwodwi API yo (produit.html?id=...)
+  var djId = params.get('id');
+  if (djId && document.getElementById('p-name')) {
+    djLoadZones().then(function(){ return djApi('/api/products/' + encodeURIComponent(djId), { timeout: 30000 }); })
+      .then(function(p){
+        DJ_P = djMapApiProduct(p); DJ_SLUG_OVERRIDE = 'api-' + p.id; DJ_MODE = 'home'; DJ_QTY = 1;
+        renderProduct();
+      })
+      .catch(function(){});
+  }
 })();

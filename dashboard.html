@@ -9,7 +9,7 @@
 <meta property="og:description" content="Dashboard vandè Djakout Mache: pwodwi, kòmand, lajan, verifikasyon — tout sou entènèt.">
 <meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
 <link rel="icon" type="image/png" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <style>
 .dash-nav { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
 .dash-nav a { background:#fff; border:1.5px solid var(--line); color:var(--blue); font-weight:700; font-size:13.5px; padding:7px 14px; border-radius:20px; text-decoration:none; }
@@ -49,13 +49,14 @@
 .chk .ok { color:var(--green); font-weight:900; }
 .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--blue-dark); color:#fff; padding:12px 18px; border-radius:10px; font-size:14.5px; font-weight:600; opacity:0; pointer-events:none; transition:all .25s; max-width:92vw; text-align:center; z-index:60; }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.dash-input { width:100%; max-width:340px; padding:11px 12px; border:1.5px solid var(--line); border-radius:9px; font-size:15.5px; margin:8px 8px 8px 0; }
 .preview-band { background:var(--blue-dark); color:#DCE7FF; text-align:center; font-size:13.5px; padding:8px 14px; }
 @media (max-width:760px){ .dash-stats { grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body>
 
-<div class="preview-band" data-kr="APÈSI — Dashboard vandè a ak done egzanp. Vrè kont vandè yo ap louvri ak sistèm kont Djakout Mache la." data-fr="APERÇU — Tableau de bord vendeur avec des données d'exemple. Les vrais comptes vendeurs ouvriront avec le système de comptes Djakout Mache.">APÈSI — Dashboard vandè a ak done egzanp. Vrè kont vandè yo ap louvri ak sistèm kont Djakout Mache la.</div>
+<div class="preview-band" id="dj-band" data-kr="APÈSI — Dashboard vandè a ak done egzanp. Konekte ak nimewo telefòn ou anba a pou w wè done reyèl kont ou a." data-fr="APERÇU — Tableau de bord vendeur avec des données d'exemple. Connectez-vous avec votre numéro ci-dessous pour voir les données réelles de votre compte.">APÈSI — Dashboard vandè a ak done egzanp. Konekte ak nimewo telefòn ou anba a pou w wè done reyèl kont ou a.</div>
 
 <div class="topbar">
   <div class="wrap">
@@ -81,6 +82,23 @@
 
 <main class="wrap" style="padding-top:18px;padding-bottom:26px">
 
+  <section class="dsec" id="dj-login-sec">
+    <h2 data-kr="Konekte ak kont vandè ou a" data-fr="Connectez-vous à votre compte vendeur">Konekte ak kont vandè ou a</h2>
+    <p style="color:var(--muted);font-size:14.5px" data-kr="Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a." data-fr="Entrez votre numéro de téléphone — nous vous enverrons un code par SMS. Entrez le code et votre tableau de bord se chargera avec les données réelles de votre compte.">Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a.</p>
+    <div id="dj-login-step1">
+      <input class="dash-input" id="dj-dash-phone" inputmode="tel" placeholder="Eg: 34 00 00 00">
+      <button class="mini-btn" onclick="djDashLogin()" data-kr="Voye kòd la" data-fr="Envoyer le code">Voye kòd la</button>
+    </div>
+    <div id="dj-login-step2" style="display:none">
+      <input class="dash-input" id="dj-dash-code" inputmode="numeric" placeholder="Eg: 123456">
+      <button class="mini-btn" onclick="djDashVerify()" data-kr="Konekte" data-fr="Se connecter">Konekte</button>
+      <p class="dj-note" id="dj-dash-devcode"></p>
+    </div>
+    <p class="form-err" id="dj-dash-err"></p>
+    <div id="dj-dash-who" style="display:none"></div>
+  </section>
+
+  <div id="dash-sample">
   <h1 style="font-size:24px;color:var(--blue-dark)" data-kr="Bonjou, Stil Ak Gou 👋" data-fr="Bonjour, Stil Ak Gou 👋">Bonjou, Stil Ak Gou 👋</h1>
   <p style="color:var(--muted);margin-top:4px"><span data-kr="Boutik ou a · Tobèk ·" data-fr="Votre boutique · Torbeck ·">Boutik ou a · Tobèk ·</span> <span style="color:var(--green);font-weight:800" data-kr="✓ Verifye" data-fr="✓ Vérifié">✓ Verifye</span></p>
 
@@ -190,6 +208,9 @@
     </div>
   </section>
 
+  </div><!-- /dash-sample -->
+  <div id="dash-live" style="display:none"></div>
+
   <p style="text-align:center;color:var(--muted);font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com — Dashboard vandè (apèsi)" data-fr="© 2026 Djakout Mache — djakoutmache.com — Tableau de bord vendeur (aperçu)">© 2026 Djakout Mache — djakoutmache.com — Dashboard vandè (apèsi)</p>
 </main>
 
@@ -203,6 +224,156 @@ function djSoon(){
   setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
 </script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script>
+// ---------- Dashboard reyèl: koneksyon telefòn + kòd, done ki soti nan API a ----------
+var DJ_DASH = null;
+function djDashT(kr, fr){ return (window.DJ_LANG === 'fr') ? fr : kr; }
+function djDashErr(msg){
+  var e = document.getElementById('dj-dash-err');
+  if (e) { e.style.display = msg ? 'block' : 'none'; e.textContent = msg || ''; }
+}
+function djDashLogin(){
+  var ph = document.getElementById('dj-dash-phone');
+  var phone = ph ? ph.value.trim() : '';
+  if (!validPhone(phone)) { djDashErr(djDashT('Tanpri antre yon nimewo telefòn ki valab (8 chif pou pi piti).', 'Veuillez entrer un numéro de téléphone valide (8 chiffres minimum).')); return; }
+  djDashErr('');
+  djApi('/api/auth/request-code', { method: 'POST', timeout: 45000, body: { phone: phone } })
+    .then(function(r){
+      document.getElementById('dj-login-step1').style.display = 'none';
+      document.getElementById('dj-login-step2').style.display = '';
+      var d = document.getElementById('dj-dash-devcode');
+      if (d) d.textContent = r.devCode ? djDashT('Vèsyon tès — kòd ou a: ', 'Version test — votre code : ') + r.devCode : '';
+    })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djDashVerify(){
+  var ph = document.getElementById('dj-dash-phone');
+  var cd = document.getElementById('dj-dash-code');
+  var phone = ph ? ph.value.trim() : '', code = cd ? cd.value.trim() : '';
+  if (!code) { djDashErr(djDashT('Antre kòd ou resevwa pa SMS la.', 'Entrez le code reçu par SMS.')); return; }
+  djDashErr('');
+  djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: phone, code: code } })
+    .then(function(v){
+      djSet('djakout-token', v.token);
+      if (!v.seller) {
+        djDashErr(v.courier
+          ? djDashT('Ou konekte kòm kourye. Dashboard kourye a ap vini byento — pou kounya ekip la ap kontakte w pa telefòn pou livrezon yo.', 'Vous êtes connecté comme coursier. Le tableau de bord coursier arrive bientôt — pour le moment, l\u2019équipe vous contactera par téléphone pour les livraisons.')
+          : djDashT('Kont sa a poko gen boutik vandè. Enskri kòm vandè anvan: enskri.html', 'Ce compte n\u2019a pas encore de boutique vendeur. Inscrivez-vous comme vendeur d\u2019abord : enskri.html'));
+        return;
+      }
+      djDashLoad();
+    })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djDashLoad(){
+  djApi('/api/seller/dashboard', { timeout: 45000 })
+    .then(function(d){ DJ_DASH = d; djDashRender(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djChipFor(status){
+  var map = {
+    created: ['new', 'NOUVO — ap tann peman', 'NOUVEAU — en attente de paiement'],
+    paid: ['new', 'PEYE — make pare', 'PAYÉ — à préparer'],
+    ready: ['go', 'PARE', 'PRÊT'],
+    assigned: ['go', 'AN LIVREZON', 'EN LIVRAISON'],
+    picked_up: ['go', 'AN LIVREZON', 'EN LIVRAISON'],
+    released: ['ok', 'KONFIME ✓', 'CONFIRMÉ ✓'],
+    refunded: ['blk', 'RANBOUSE', 'REMBOURSÉ'],
+    cancelled: ['blk', 'ANILE', 'ANNULÉ']
+  };
+  var m = map[status] || ['blk', status, status];
+  return '<span class="chip ' + m[0] + '">' + djDashT(m[1], m[2]) + '</span>';
+}
+function djDashRender(){
+  if (!DJ_DASH) return;
+  var d = DJ_DASH, s = d.seller, st = d.stats;
+  var band = document.getElementById('dj-band');
+  if (band) {
+    var bKr = 'KONEKTE — Dashboard vandè a ap montre done reyèl kont ou a.', bFr = 'CONNECTÉ — Le tableau de bord affiche les données réelles de votre compte.';
+    band.setAttribute('data-kr', bKr); band.setAttribute('data-fr', bFr);
+    band.textContent = djDashT(bKr, bFr);
+  }
+  document.getElementById('dj-login-step1').style.display = 'none';
+  document.getElementById('dj-login-step2').style.display = 'none';
+  var who = document.getElementById('dj-dash-who');
+  who.style.display = '';
+  who.innerHTML = '<span style="font-size:15px">' + djDashT('Konekte kòm ', 'Connecté comme ') + '<strong>' + s.shopName + '</strong> · ' + s.city + '</span> ' +
+    '<button class="mini-btn ghost" onclick="djDashLogout()">' + djDashT('Dekonekte', 'Se déconnecter') + '</button>';
+  var statusLine = s.status === 'verified'
+    ? '<span style="color:var(--green);font-weight:800">✓ ' + djDashT('Verifye', 'Vérifié') + '</span>'
+    : (s.status === 'rejected'
+      ? '<span style="color:var(--red);font-weight:800">' + djDashT('Verifikasyon an refize — kontakte ekip la: kontak@djakoutmache.com', 'Vérification refusée — contactez l\u2019équipe : kontak@djakoutmache.com') + '</span>'
+      : '<span style="color:#8A6100;font-weight:800">⏳ ' + djDashT('An atant — ekip la ap valide dokiman ou yo (48 è)', 'En attente — l\u2019équipe valide vos documents (48 h)') + '</span>');
+  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djDashT('Bonjou, ', 'Bonjour, ') + s.shopName + ' 👋</h1>' +
+    '<p style="color:var(--muted);margin-top:4px">' + djDashT('Boutik ou a · ', 'Votre boutique · ') + s.city + ' · ' + statusLine + '</p>';
+  h += '<section class="dash-stats">' +
+    '<div class="stat"><div class="v">' + djFmt(st.monthSalesG) + ' G</div><div class="l">' + djDashT('Vant mwa sa a', 'Ventes ce mois-ci') + '</div></div>' +
+    '<div class="stat red"><div class="v">' + st.ordersInProgress + '</div><div class="l">' + djDashT('Kòmand an kou', 'Commandes en cours') + '</div></div>' +
+    '<div class="stat"><div class="v">' + djFmt(st.escrowBlockedG) + ' G</div><div class="l">' + djDashT('Lajan bloke nan eskwò', 'Argent bloqué en séquestre') + '</div><div class="s">' + djDashT('Libere lè livrezon an konfime', 'Libéré à la confirmation de livraison') + '</div></div>' +
+    '<div class="stat green"><div class="v">' + djFmt(st.availableG) + ' G</div><div class="l">' + djDashT('Lajan disponib', 'Argent disponible') + '</div></div></section>';
+  h += '<section class="dsec"><h2>' + djDashT('Kòmand m yo', 'Mes commandes') + '</h2>';
+  if (!d.orders.length) h += '<p style="color:var(--muted)">' + djDashT('Poko gen kòmand. Depi yon achtè kòmande yon pwodwi w, l ap parèt isit la.', 'Aucune commande pour le moment. Dès qu\u2019un acheteur commande un de vos produits, elle apparaîtra ici.') + '</p>';
+  d.orders.forEach(function(o){
+    h += '<div class="orow"><span class="code">' + o.code + '</span>' +
+      '<span class="who"><strong>' + djFmt(o.total_g) + ' G</strong><br><span style="color:var(--muted);font-size:13.5px">' +
+      (o.mode === 'ranmasaj' ? djDashT('Ranmasaj nan boutik', 'Retrait en boutique') : djDashT('Livrezon lakay', 'Livraison à domicile')) +
+      ' · ' + String(o.created_at || '').slice(0, 10) + '</span></span>' +
+      djChipFor(o.status) +
+      (o.status === 'paid' ? '<button class="mini-btn red" onclick="djDashReady(' + o.id + ')">' + djDashT('Make pare', 'Marquer prêt') + '</button>' : '') +
+      '</div>';
+  });
+  h += '</section>';
+  h += '<section class="dsec"><h2>' + djDashT('Lajan mwen', 'Mon argent') + '</h2>' +
+    '<div class="mrow"><span class="who" style="flex:1;min-width:170px"><strong>' + djDashT('Bloke nan eskwò', 'Bloqué en séquestre') + '</strong><br><span style="color:var(--muted);font-size:13.5px">' + djDashT('Libere lè achtè a bay kòd livrezon an', 'Libéré quand l\u2019acheteur donne le code de livraison') + '</span></span><span class="amt">' + djFmt(st.escrowBlockedG) + ' G</span><span class="chip blk">' + djDashT('BLOKE', 'BLOQUÉ') + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px"><div style="font-size:15px">' + djDashT('Disponib pou retrè:', 'Disponible pour retrait :') + ' <strong style="font-size:19px;color:var(--green)">' + djFmt(st.availableG) + ' G</strong></div>' +
+    '<button class="mini-btn" onclick="djDashPayout()" ' + (st.availableG > 0 ? '' : 'disabled style="opacity:.5"') + '>' + djDashT('Retire sou MonCash mwen', 'Retirer vers mon MonCash') + '</button></div>' +
+    '<p style="color:var(--muted);font-size:13.5px;margin-top:12px">' + djDashT('Komisyon Djakout Mache: 10% sou pri pwodwi a sèlman — li parèt sou chak vant, san sipriz.', 'Commission Djakout Mache : 10 % sur le prix du produit seulement — elle apparaît sur chaque vente, sans surprise.') + '</p></section>';
+  h += '<section class="dsec"><h2>' + djDashT('Pwodwi m yo', 'Mes produits') + '</h2>';
+  if (!d.products.length) h += '<p style="color:var(--muted)">' + djDashT('Poko gen pwodwi. Depi badj Verifye a aktive, w ap ka ajoute pwodwi w yo.', 'Aucun produit pour le moment. Dès le badge Vérifié activé, vous pourrez ajouter vos produits.') + '</p>';
+  d.products.forEach(function(p){
+    var img = p.photo ? '<img src="' + DJ_API + '/photos/' + String(p.photo).split('/').pop() + '" alt="">' : '<span class="tile">' + (p.name || '?').charAt(0) + '</span>';
+    h += '<div class="prow">' + img + '<span class="pn"><strong>' + p.name + '</strong><br><span style="color:var(--muted);font-size:13.5px">' +
+      djFmt(p.price_g) + ' G · ' + djDashT('Stok:', 'Stock :') + ' ' + p.stock + (p.active ? '' : ' · ' + djDashT('kache', 'masqué')) + '</span></span></div>';
+  });
+  h += '</section>';
+  if (st.rating) h += '<section class="dsec"><div style="font-size:16px"><span style="color:#E8A33D;font-size:19px">★</span> <strong>' + st.rating + '</strong> <span style="color:var(--muted)">(' + st.ratingCount + ' ' + djDashT('evalyasyon', 'évaluations') + ')</span></div></section>';
+  var live = document.getElementById('dash-live');
+  live.innerHTML = h;
+  live.style.display = '';
+  document.getElementById('dash-sample').style.display = 'none';
+}
+function djDashReady(orderId){
+  djApi('/api/orders/' + orderId + '/ready', { method: 'POST', timeout: 45000, body: {} })
+    .then(function(r){
+      djSoon2(djDashT('Kòmand la make pare. Kòd ranmasaj la (pou w montre kourye a oswa achtè a): ', 'Commande marquée prête. Code de retrait (à montrer au coursier ou à l\u2019acheteur) : ') + (r.pickupCode || ''));
+      djDashLoad();
+    })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djDashPayout(){
+  if (!DJ_DASH || !DJ_DASH.stats.availableG) return;
+  djApi('/api/payouts', { method: 'POST', timeout: 45000, body: { amount: DJ_DASH.stats.availableG } })
+    .then(function(){
+      djSoon2(djDashT('Demann retrè a anrejistre. Ekip la ap voye l sou MonCash ou a.', 'Demande de retrait enregistrée. L\u2019équipe l\u2019enverra sur votre MonCash.'));
+      djDashLoad();
+    })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djSoon2(msg){
+  var t = document.getElementById('dj-toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 4200);
+}
+function djDashLogout(){
+  try { localStorage.removeItem('djakout-token'); } catch(e) {}
+  location.reload();
+}
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click', function(){ setTimeout(function(){ if (DJ_DASH) djDashRender(); }, 60); });
+});
+if (djGet('djakout-token', null)) djDashLoad();
+</script>
 </body>
 </html>
