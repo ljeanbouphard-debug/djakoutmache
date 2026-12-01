@@ -228,3 +228,10 @@ input, select { width:100%; border:2px solid #D5DEF2; border-radius:10px; paddin
   .pmain h1 { font-size:25px; }
   .intro h1 { font-size:25px; }
 }
+
+/* Vision — Gran Sid la anvan, apre tout Ayiti */
+.vision { background:var(--blue-dark); color:#fff; }
+.vision .wrap { padding-top:30px; padding-bottom:30px; text-align:center; }
+.vision h2 { font-size:26px; font-weight:900; margin-bottom:10px; }
+.vision p { font-size:16.5px; line-height:1.55; max-width:760px; margin:0 auto; }
+.vision .wait { margin-top:14px; font-weight:700; color:#FFD9DE; }
