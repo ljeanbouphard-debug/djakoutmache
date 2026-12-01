@@ -123,8 +123,8 @@ def page(slug, P):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{P['card']['kr']} — Djakout</title>
-<meta property="og:title" content="{P['card']['kr']} — Djakout">
+<title>{P['card']['kr']} — Djakout Mache</title>
+<meta property="og:title" content="{P['card']['kr']} — Djakout Mache">
 <meta property="og:description" content="{P['card']['kr']} — {fmt(P['price'])} G. Peman MonCash an sekirite: lajan an bloke jiskaske w resevwa pwodwi a.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://djakoutmache.com/produit-{slug}.html">
@@ -213,7 +213,7 @@ def page(slug, P):
 
 <footer>
   <div class="wrap">
-    <div style="font-size:13.5px" data-kr="© 2026 Djakout — djakoutmache.com — Baz: Okay, Sid" data-fr="© 2026 Djakout — djakoutmache.com — Base : Les Cayes, Sud">© 2026 Djakout — djakoutmache.com — Baz: Okay, Sid</div>
+    <div style="font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com — Baz: Okay, Sid" data-fr="© 2026 Djakout Mache — djakoutmache.com — Base : Les Cayes, Sud">© 2026 Djakout Mache — djakoutmache.com — Baz: Okay, Sid</div>
     <div style="font-size:13.5px" data-kr="Èd: kontak@djakoutmache.com" data-fr="Aide : kontak@djakoutmache.com">Èd: kontak@djakoutmache.com</div>
   </div>
 </footer>
