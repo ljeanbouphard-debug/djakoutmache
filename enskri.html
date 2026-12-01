@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enskri — Djakout</title>
+<link rel="icon" href="assets/djakout-d-mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div data-kr="Enskripsyon gratis — verifikasyon an pèsòn anvan w kòmanse" data-fr="Inscription gratuite — vérification en personne avant de commencer">Enskripsyon gratis — verifikasyon an pèsòn anvan w kòmanse</div>
+    <div class="lang">
+      <button id="btn-kr" class="active" onclick="setLang('kr')">Kreyòl</button>
+      <button id="btn-fr" onclick="setLang('fr')">Français</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/djakout-badge.png" alt="Djakout">
+      <div><div class="name"><span class="n1">DJAKOUT</span><span class="n2">MACHE</span></div>
+      <div class="tag">MACHE AYITI A</div></div>
+    </a>
+    <a class="back" href="index.html" data-kr="← Retounen nan mache a" data-fr="← Retour au marché">← Retounen nan mache a</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <h1 data-kr="Antre nan Djakout" data-fr="Rejoindre Djakout">Antre nan Djakout</h1>
+    <p data-kr="De fason pou w antre: vann pwodwi w yo, oswa livre pou Djakout ak moto/machin ou. Ranpli fòm ki konsène w la — yon ajan Djakout ap kontakte w pou verifikasyon an pèsòn nan. Pa gen okenn frè pou enskri." data-fr="Deux façons d'entrer : vendre vos produits, ou livrer pour Djakout avec votre moto/voiture. Remplissez le formulaire qui vous concerne — un agent Djakout vous contactera pour la vérification en personne. Aucun frais d'inscription.">De fason pou w antre: vann pwodwi w yo, oswa livre pou Djakout ak moto/machin ou. Ranpli fòm ki konsène w la — yon ajan Djakout ap kontakte w pou verifikasyon an pèsòn nan. Pa gen okenn frè pou enskri.</p>
+  </div>
+
+  <div class="forms">
+    <div class="form seller">
+      <h2 data-kr="M vle VANN sou Djakout" data-fr="Je veux VENDRE sur Djakout">M vle VANN sou Djakout</h2>
+      <p class="sub" data-kr="Pou moun ki vann deja sou Facebook, WhatsApp oswa nan yon boutik." data-fr="Pour ceux qui vendent déjà sur Facebook, WhatsApp ou en boutique.">Pou moun ki vann deja sou Facebook, WhatsApp oswa nan yon boutik.</p>
+      <div class="fees" data-kr="Komisyon: 10% sèlman lè w vann — ou kenbe 90%. Zewo frè enskripsyon, zewo frè pou liste, zewo frè chak mwa." data-fr="Commission : 10 % seulement à la vente — vous gardez 90 %. Zéro frais d'inscription, zéro frais de listing, zéro frais mensuel.">Komisyon: 10% sèlman lè w vann — ou kenbe 90%. Zewo frè enskripsyon, zewo frè pou liste, zewo frè chak mwa.</div>
+      <label data-kr="Non konplè w" data-fr="Votre nom complet">Non konplè w</label>
+      <input data-kr-ph="Egzanp: Marie Jean" data-fr-ph="Exemple : Marie Jean" placeholder="Egzanp: Marie Jean">
+      <label data-kr="Non boutik ou (si w genyen)" data-fr="Nom de votre boutique (si vous en avez une)">Non boutik ou (si w genyen)</label>
+      <input data-kr-ph="Egzanp: Boutik Marie" data-fr-ph="Exemple : Boutik Marie" placeholder="Egzanp: Boutik Marie">
+      <label data-kr="Nimewo telefòn ou (se li k ap nimewo MonCash ou)" data-fr="Votre numéro de téléphone (ce sera votre numéro MonCash)">Nimewo telefòn ou (se li k ap nimewo MonCash ou)</label>
+      <input data-kr-ph="Egzanp: 34 00 00 00" data-fr-ph="Exemple : 34 00 00 00" placeholder="Egzanp: 34 00 00 00">
+      <label data-kr="Vil ou" data-fr="Votre ville">Vil ou</label>
+      <select><option>Okai</option><option>Tobèk</option><option>Kanperen</option><option data-kr="Lòt vil" data-fr="Autre ville">Lòt vil</option></select>
+      <label data-kr="Kisa w vann?" data-fr="Que vendez-vous ?">Kisa w vann?</label>
+      <input data-kr-ph="Egzanp: rad, soulye, pwodwi bote..." data-fr-ph="Exemple : vêtements, chaussures, produits de beauté..." placeholder="Egzanp: rad, soulye, pwodwi bote...">
+      <div class="check"><input type="checkbox"><span data-kr="Mwen dakò yon ajan Djakout verifye m an pèsòn (pyès idantite + foto boutik mwen) anvan boutik mwen an louvri." data-fr="J'accepte qu'un agent Djakout me vérifie en personne (pièce d'identité + photo de ma boutique) avant l'ouverture de ma boutique.">Mwen dakò yon ajan Djakout verifye m an pèsòn (pyès idantite + foto boutik mwen) anvan boutik mwen an louvri.</span></div>
+      <button class="submit red" data-kr="Enskri gratis kòm vandè" data-fr="S'inscrire gratuitement comme vendeur">Enskri gratis kòm vandè</button>
+      <p class="after" data-kr="Apre w fin enskri: ajan an ap rele w nan 48 è pou randevou verifikasyon an. Lè w verifye, ou resevwa badj Verifye a epi w ka liste pwodwi w yo." data-fr="Après l'inscription : l'agent vous appelle sous 48 h pour le rendez-vous de vérification. Une fois vérifié, vous recevez le badge Vérifié et pouvez lister vos produits.">Apre w fin enskri: ajan an ap rele w nan 48 è pou randevou verifikasyon an. Lè w verifye, ou resevwa badj Verifye a epi w ka liste pwodwi w yo.</p>
+    </div>
+
+    <div class="form courier">
+      <h2 data-kr="M vle vin KOURYE Djakout" data-fr="Je veux devenir COURSIER Djakout">M vle vin KOURYE Djakout</h2>
+      <p class="sub" data-kr="Pou moun ki gen moto oswa machin epi ki vle livre pake nan zòn yo." data-fr="Pour ceux qui ont une moto ou une voiture et veulent livrer des colis dans leur zone.">Pou moun ki gen moto oswa machin epi ki vle livre pake nan zòn yo.</p>
+      <div class="fees" data-kr="Ou resevwa frè livrezon an nèt: 200–350 G pa livrezon, peye via MonCash chak semèn. Bon nòt = plis livrezon." data-fr="Vous recevez le frais de livraison en entier : 200–350 G par livraison, payé par MonCash chaque semaine. Bonnes notes = plus de livraisons.">Ou resevwa frè livrezon an nèt: 200–350 G pa livrezon, peye via MonCash chak semèn. Bon nòt = plis livrezon.</div>
+      <label data-kr="Non konplè w" data-fr="Votre nom complet">Non konplè w</label>
+      <input data-kr-ph="Egzanp: Jean Pierre" data-fr-ph="Exemple : Jean Pierre" placeholder="Egzanp: Jean Pierre">
+      <label data-kr="Nimewo telefòn ou (MonCash)" data-fr="Votre numéro de téléphone (MonCash)">Nimewo telefòn ou (MonCash)</label>
+      <input data-kr-ph="Egzanp: 38 00 00 00" data-fr-ph="Exemple : 38 00 00 00" placeholder="Egzanp: 38 00 00 00">
+      <label data-kr="Veyikil ou" data-fr="Votre véhicule">Veyikil ou</label>
+      <select><option data-kr="Moto" data-fr="Moto">Moto</option><option data-kr="Machin" data-fr="Voiture">Machin</option></select>
+      <label data-kr="Nimewo plak veyikil la" data-fr="Numéro de plaque du véhicule">Nimewo plak veyikil la</label>
+      <input data-kr-ph="Egzanp: AA-00000" data-fr-ph="Exemple : AA-00000" placeholder="Egzanp: AA-00000">
+      <label data-kr="Zòn ou vle travay" data-fr="Zone où vous voulez travailler">Zòn ou vle travay</label>
+      <select><option>Okai</option><option>Tobèk</option><option data-kr="Okai + Tobèk" data-fr="Les Cayes + Torbeck">Okai + Tobèk</option></select>
+      <div class="check"><input type="checkbox"><span data-kr="Mwen dakò yon ajan Djakout verifye m an pèsòn (pyès idantite + foto veyikil mwen + plak li) anvan m kòmanse livre." data-fr="J'accepte qu'un agent Djakout me vérifie en personne (pièce d'identité + photo de mon véhicule + sa plaque) avant de commencer à livrer.">Mwen dakò yon ajan Djakout verifye m an pèsòn (pyès idantite + foto veyikil mwen + plak li) anvan m kòmanse livre.</span></div>
+      <button class="submit blue" data-kr="Aplike kòm kourye" data-fr="Postuler comme coursier">Aplike kòm kourye</button>
+      <p class="after" data-kr="Nouvo kourye yo kòmanse ak ti pake sèlman. Plis nòt ou bon, plis valè pake w yo ap monte." data-fr="Les nouveaux coursiers commencent avec de petits colis seulement. Plus vos notes sont bonnes, plus la valeur de vos colis augmente.">Nouvo kourye yo kòmanse ak ti pake sèlman. Plis nòt ou bon, plis valè pake w yo ap monte.</p>
+    </div>
+  </div>
+
+  <div class="stepsline" data-kr="<strong>Kijan verifikasyon an mache:</strong> 1) Ou ranpli fòm nan. 2) Yon ajan Djakout rele w epi rankontre w an pèsòn. 3) Li verifye pyès ou ak boutik/veyikil ou, li pran foto yo. 4) Kont ou a aktive ak badj Verifye a — ou ka kòmanse." data-fr="<strong>Comment fonctionne la vérification :</strong> 1) Vous remplissez le formulaire. 2) Un agent Djakout vous appelle et vous rencontre en personne. 3) Il vérifie vos pièces et votre boutique/véhicule, et prend les photos. 4) Votre compte est activé avec le badge Vérifié — vous pouvez commencer."><strong>Kijan verifikasyon an mache:</strong> 1) Ou ranpli fòm nan. 2) Yon ajan Djakout rele w epi rankontre w an pèsòn. 3) Li verifye pyès ou ak boutik/veyikil ou, li pran foto yo. 4) Kont ou a aktive ak badj Verifye a — ou ka kòmanse.</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div style="font-size:13.5px" data-kr="© 2026 Djakout — djakoutmache.com — Baz: Okai, Sid" data-fr="© 2026 Djakout — djakoutmache.com — Base : Les Cayes, Sud">© 2026 Djakout — djakoutmache.com — Baz: Okai, Sid</div>
+    <div style="font-size:13.5px" data-kr="Èd: ekri nou sou WhatsApp" data-fr="Aide : écrivez-nous sur WhatsApp">Èd: ekri nou sou WhatsApp</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
