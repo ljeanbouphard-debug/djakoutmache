@@ -228,7 +228,9 @@ function djSoon(){
 <script>
 // ---------- Dashboard reyèl: koneksyon telefòn + kòd, done ki soti nan API a ----------
 var DJ_DASH = null;
+var DJ_VIEW = 'seller', DJ_COUR = null, DJ_AVAIL = [], DJ_MINE = null;
 function djDashT(kr, fr){ return (window.DJ_LANG === 'fr') ? fr : kr; }
+function djEsc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function djDashErr(msg){
   var e = document.getElementById('dj-dash-err');
   if (e) { e.style.display = msg ? 'block' : 'none'; e.textContent = msg || ''; }
@@ -256,17 +258,14 @@ function djDashVerify(){
   djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: phone, code: code } })
     .then(function(v){
       djSet('djakout-token', v.token);
-      if (!v.seller) {
-        djDashErr(v.courier
-          ? djDashT('Ou konekte kòm kourye. Dashboard kourye a ap vini byento — pou kounya ekip la ap kontakte w pa telefòn pou livrezon yo.', 'Vous êtes connecté comme coursier. Le tableau de bord coursier arrive bientôt — pour le moment, l\u2019équipe vous contactera par téléphone pour les livraisons.')
-          : djDashT('Kont sa a poko gen boutik vandè. Enskri kòm vandè anvan: enskri.html', 'Ce compte n\u2019a pas encore de boutique vendeur. Inscrivez-vous comme vendeur d\u2019abord : enskri.html'));
-        return;
-      }
-      djDashLoad();
+      if (v.seller) djDashLoad();
+      else if (v.courier) djCourLoad();
+      else djBuyerLoad();
     })
     .catch(function(e){ djDashErr(e.message); });
 }
 function djDashLoad(){
+  DJ_VIEW = 'seller';
   djApi('/api/seller/dashboard', { timeout: 45000 })
     .then(function(d){ DJ_DASH = d; djDashRender(); })
     .catch(function(e){ djDashErr(e.message); });
@@ -318,7 +317,9 @@ function djDashRender(){
     h += '<div class="orow"><span class="code">' + o.code + '</span>' +
       '<span class="who"><strong>' + djFmt(o.total_g) + ' G</strong><br><span style="color:var(--muted);font-size:13.5px">' +
       (o.mode === 'ranmasaj' ? djDashT('Ranmasaj nan boutik', 'Retrait en boutique') : djDashT('Livrezon lakay', 'Livraison à domicile')) +
-      ' · ' + String(o.created_at || '').slice(0, 10) + '</span></span>' +
+      ' · ' + String(o.created_at || '').slice(0, 10) + '</span>' +
+      (o.buyer_phone ? '<br><span style="font-size:13.5px">' + djDashT('Achtè a: ', 'Acheteur : ') + (o.buyer_name ? djEsc(o.buyer_name) + ' · ' : '') + '<a href="tel:' + o.buyer_phone + '" style="color:var(--blue);font-weight:700">' + o.buyer_phone + '</a></span>' : '') +
+      '</span>' +
       djChipFor(o.status) +
       (o.status === 'paid' ? '<button class="mini-btn red" onclick="djDashReady(' + o.id + ')">' + djDashT('Make pare', 'Marquer prêt') + '</button>' : '') +
       '</div>';
@@ -371,9 +372,163 @@ function djDashLogout(){
   location.reload();
 }
 document.querySelectorAll('.lang button').forEach(function(b){
-  b.addEventListener('click', function(){ setTimeout(function(){ if (DJ_DASH) djDashRender(); }, 60); });
+  b.addEventListener('click', function(){ setTimeout(function(){
+    if (DJ_VIEW === 'courier' && DJ_COUR) djCourRender();
+    else if (DJ_VIEW === 'buyer' && DJ_MINE) djBuyerRender();
+    else if (DJ_DASH) djDashRender();
+  }, 60); });
 });
-if (djGet('djakout-token', null)) djDashLoad();
+// ---------- Dashboard kourye: travay disponib + livrezon m yo ----------
+function djZoneLabel(z){ return z === 'kanperen-chantal' ? 'Kanperen / Chantal' : 'Okay / Tobèk'; }
+function djShowLive(html){
+  document.getElementById('dj-login-step1').style.display = 'none';
+  document.getElementById('dj-login-step2').style.display = 'none';
+  var live = document.getElementById('dash-live');
+  live.innerHTML = html;
+  live.style.display = '';
+  document.getElementById('dash-sample').style.display = 'none';
+}
+function djSetBand2(bKr, bFr){
+  var band = document.getElementById('dj-band');
+  if (band) { band.setAttribute('data-kr', bKr); band.setAttribute('data-fr', bFr); band.textContent = djDashT(bKr, bFr); }
+}
+function djCourLoad(){
+  DJ_VIEW = 'courier';
+  djApi('/api/courier/dashboard', { timeout: 45000 })
+    .then(function(d){
+      DJ_COUR = d;
+      if (d.courier && d.courier.status === 'verified') {
+        return djApi('/api/courier/available', { timeout: 45000 })
+          .then(function(a){ DJ_AVAIL = a || []; djCourRender(); })
+          .catch(function(){ DJ_AVAIL = []; djCourRender(); });
+      }
+      DJ_AVAIL = [];
+      djCourRender();
+    })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djCourRender(){
+  if (!DJ_COUR) return;
+  var d = DJ_COUR, c = d.courier, st = d.stats;
+  djSetBand2('KONEKTE — Dashboard kourye a ap montre done reyèl kont ou a.', 'CONNECTÉ — Le tableau de bord coursier affiche les données réelles de votre compte.');
+  var who = document.getElementById('dj-who');
+  if (who) {
+    who.style.display = '';
+    who.innerHTML = '<span style="font-size:15px">' + djDashT('Konekte kòm kourye ', 'Connecté comme coursier ') + '<strong>' + djEsc(c.plate || '') + '</strong> · ' + djZoneLabel(c.zone) + '</span> ' +
+      '<button class="mini-btn ghost" onclick="djDashLogout()">' + djDashT('Dekonekte', 'Se déconnecter') + '</button>';
+  }
+  var statusLine = c.status === 'verified'
+    ? '<span style="color:var(--green);font-weight:800">✓ ' + djDashT('Verifye', 'Vérifié') + '</span>'
+    : (c.status === 'rejected'
+      ? '<span style="color:var(--red);font-weight:800">' + djDashT('Verifikasyon an refize — kontakte ekip la: kontak@djakoutmache.com', 'Vérification refusée — contactez l\u2019équipe : kontak@djakoutmache.com') + '</span>'
+      : '<span style="color:#8A6100;font-weight:800">⏳ ' + djDashT('An atant — ekip la ap valide dokiman ou yo (48 è)', 'En attente — l\u2019équipe valide vos documents (48 h)') + '</span>');
+  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djDashT('Bonjou, kourye', 'Bonjour, coursier') + ' 👋</h1>' +
+    '<p style="color:var(--muted);margin-top:4px">' + (c.vehicleType === 'machin' ? djDashT('Machin', 'Voiture') : djDashT('Moto', 'Moto')) + ' · ' + djEsc(c.plate || '') + ' · ' + djZoneLabel(c.zone) + ' · ' + statusLine + '</p>';
+  h += '<section class="dash-stats">' +
+    '<div class="stat"><div class="v">' + st.completedDeliveries + '</div><div class="l">' + djDashT('Livrezon konplete', 'Livraisons terminées') + '</div></div>' +
+    '<div class="stat green"><div class="v">' + djFmt(st.availableG) + ' G</div><div class="l">' + djDashT('Lajan disponib', 'Argent disponible') + '</div></div>' +
+    '<div class="stat red"><div class="v">' + djFmt(st.maxOrderValueG) + ' G</div><div class="l">' + djDashT('Valè maksimòm pakè ou ka pran', 'Valeur max d\u2019un colis pour vous') + '</div></div></section>';
+  if (st.availableG > 0) h += '<div style="margin:4px 0 14px"><button class="mini-btn" onclick="djCourPayout()">' + djDashT('Retire sou MonCash mwen', 'Retirer vers mon MonCash') + '</button></div>';
+  h += '<section class="dsec"><h2>' + djDashT('Livrezon disponib nan zòn ou', 'Livraisons disponibles dans votre zone') + '</h2>';
+  if (c.status !== 'verified') h += '<p style="color:var(--muted)">' + djDashT('Depi badj Verifye a aktive, livrezon ki disponib yo ap parèt isit la.', 'Dès que le badge Vérifié sera activé, les livraisons disponibles apparaîtront ici.') + '</p>';
+  else if (!DJ_AVAIL.length) h += '<p style="color:var(--muted)">' + djDashT('Pa gen livrezon disponib kounya. Depi yon vandè make yon kòmand pare nan zòn ou, l ap parèt isit la.', 'Aucune livraison disponible pour le moment. Dès qu\u2019un vendeur marquera une commande prête dans votre zone, elle apparaîtra ici.') + '</p>';
+  DJ_AVAIL.forEach(function(o){
+    h += '<div class="orow"><span class="code">' + o.code + '</span>' +
+      '<span class="who"><strong>' + djEsc(o.shop_name || '') + '</strong><br><span style="color:var(--muted);font-size:13.5px">' + djEsc(o.shop_address || '') + '<br>' +
+      djDashT('Frè livrezon an (pou ou): ', 'Frais de livraison (pour vous) : ') + djFmt(o.delivery_fee_g) + ' G</span></span>' +
+      '<button class="mini-btn red" onclick="djCourAccept(' + o.id + ')">' + djDashT('Aksepte', 'Accepter') + '</button></div>';
+  });
+  h += '</section>';
+  h += '<section class="dsec"><h2>' + djDashT('Livrezon m yo', 'Mes livraisons') + '</h2>';
+  var mine = (d.myDeliveries || []).filter(function(o){ return ['assigned', 'picked_up'].includes(o.status); });
+  var done = (d.myDeliveries || []).filter(function(o){ return o.status === 'released'; });
+  if (!mine.length && !done.length) h += '<p style="color:var(--muted)">' + djDashT('Poko gen livrezon. Aksepte yon livrezon disponib pou kòmanse.', 'Aucune livraison pour le moment. Acceptez une livraison disponible pour commencer.') + '</p>';
+  mine.forEach(function(o){
+    h += '<div class="orow"><span class="code">' + o.code + '</span>' +
+      '<span class="who"><strong>' + djFmt(o.total_g) + ' G</strong>' + djChipFor(o.status) + '<br>' +
+      '<span style="font-size:13.5px">' + djDashT('Pran nan: ', 'À prendre chez : ') + '<strong>' + djEsc(o.shop_name || '') + '</strong> — ' + djEsc(o.shop_address || '') +
+      (o.seller_phone ? ' · <a href="tel:' + o.seller_phone + '" style="color:var(--blue);font-weight:700">' + o.seller_phone + '</a>' : '') + '<br>' +
+      djDashT('Livre bay: ', 'À livrer à : ') + (o.buyer_name ? djEsc(o.buyer_name) + ' — ' : '') + djEsc(o.delivery_address || '') +
+      (o.buyer_phone ? ' · <a href="tel:' + o.buyer_phone + '" style="color:var(--blue);font-weight:700">' + o.buyer_phone + '</a>' : '') + '</span>' +
+      (o.status === 'assigned'
+        ? '<br><span style="display:inline-flex;gap:6px;margin-top:6px"><input id="pk-' + o.id + '" inputmode="numeric" maxlength="4" placeholder="' + djDashT('Kòd ranmasaj', 'Code de retrait') + '" style="width:110px;padding:7px 9px;border:1.5px solid var(--border,#ccc);border-radius:8px"><button class="mini-btn" onclick="djCourPickup(' + o.id + ')">' + djDashT('Mwen pran pakè a', 'Colis récupéré') + '</button></span>'
+        : '<br><span style="display:inline-flex;gap:6px;margin-top:6px"><input id="dv-' + o.id + '" inputmode="numeric" maxlength="4" placeholder="' + djDashT('Kòd livrezon achtè a', 'Code de livraison de l\u2019acheteur') + '" style="width:150px;padding:7px 9px;border:1.5px solid var(--border,#ccc);border-radius:8px"><button class="mini-btn" onclick="djCourDeliver(' + o.id + ')">' + djDashT('Livre', 'Livrer') + '</button></span>') +
+      '</span></div>';
+  });
+  done.slice(0, 5).forEach(function(o){
+    h += '<div class="orow"><span class="code">' + o.code + '</span><span class="who"><strong>' + djFmt(o.total_g) + ' G</strong></span>' + djChipFor(o.status) + '</div>';
+  });
+  h += '</section>';
+  djShowLive(h);
+}
+function djCourAccept(id){
+  djApi('/api/courier/orders/' + id + '/accept', { method: 'POST', timeout: 45000, body: {} })
+    .then(function(){ djSoon2(djDashT('Livrezon an se ou k pran l. W ap jwenn adrès achtè a ak nimewo yo nan "Livrezon m yo".', 'Livraison acceptée. L\u2019adresse et les numéros de l\u2019acheteur sont dans « Mes livraisons ».')); djCourLoad(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djCourPickup(id){
+  var inp = document.getElementById('pk-' + id);
+  var code = inp ? inp.value.trim() : '';
+  if (!code) { djDashErr(djDashT('Antre kòd ranmasaj vandè a bay la.', 'Entrez le code de retrait donné par le vendeur.')); return; }
+  djApi('/api/courier/orders/' + id + '/pickup', { method: 'POST', timeout: 45000, body: { pickupCode: code } })
+    .then(function(){ djSoon2(djDashT('Pakè a nan men w. Livre l bay achtè a epi mande kòd livrezon l.', 'Colis récupéré. Livrez-le à l\u2019acheteur et demandez son code de livraison.')); djCourLoad(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djCourDeliver(id){
+  var inp = document.getElementById('dv-' + id);
+  var code = inp ? inp.value.trim() : '';
+  if (!code) { djDashErr(djDashT('Antre kòd livrezon achtè a bay la.', 'Entrez le code de livraison donné par l\u2019acheteur.')); return; }
+  djApi('/api/courier/orders/' + id + '/deliver', { method: 'POST', timeout: 45000, body: { deliveryCode: code } })
+    .then(function(){ djSoon2(djDashT('Livrezon konfime! Frè livrezon an ajoute sou balans ou.', 'Livraison confirmée ! Les frais de livraison sont ajoutés à votre solde.')); djCourLoad(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djCourPayout(){
+  if (!DJ_COUR || !DJ_COUR.stats.availableG) return;
+  djApi('/api/payouts', { method: 'POST', timeout: 45000, body: { amount: DJ_COUR.stats.availableG } })
+    .then(function(){ djSoon2(djDashT('Demann retrè a anrejistre. Ekip la ap voye l sou MonCash ou a.', 'Demande de retrait enregistrée. L\u2019équipe l\u2019enverra sur votre MonCash.')); djCourLoad(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+// ---------- Espas achtè: kòmand m yo ----------
+function djBuyerLoad(){
+  DJ_VIEW = 'buyer';
+  djApi('/api/orders/mine', { timeout: 45000 })
+    .then(function(rows){ DJ_MINE = rows || []; djBuyerRender(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djBuyerRender(){
+  if (!DJ_MINE) return;
+  djSetBand2('KONEKTE — Men kòmand ou yo ak etap yo.', 'CONNECTÉ — Voici vos commandes et leur état.');
+  var who = document.getElementById('dj-who');
+  if (who) {
+    who.style.display = '';
+    who.innerHTML = '<span style="font-size:15px">' + djDashT('Konekte kòm achtè', 'Connecté comme acheteur') + '</span> ' +
+      '<button class="mini-btn ghost" onclick="djDashLogout()">' + djDashT('Dekonekte', 'Se déconnecter') + '</button>';
+  }
+  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djDashT('Kòmand mwen yo', 'Mes commandes') + ' 🧾</h1>' +
+    '<p style="color:var(--muted);margin-top:4px">' + djDashT('Kòd livrezon w la rive pa SMS. Bay li SÈLMAN lè pwodwi a nan men w — se li k libere lajan an.', 'Votre code de livraison arrive par SMS. Donnez-le UNIQUEMENT quand le produit est entre vos mains — c\u2019est lui qui libère l\u2019argent.') + '</p>';
+  h += '<section class="dsec">';
+  if (!DJ_MINE.length) h += '<p style="color:var(--muted)">' + djDashT('Poko gen kòmand sou kont sa a.', 'Aucune commande sur ce compte pour le moment.') + '</p>';
+  DJ_MINE.forEach(function(o){
+    h += '<div class="orow"><span class="code">' + o.code + '</span>' +
+      '<span class="who"><strong>' + djFmt(o.total_g) + ' G</strong><br><span style="color:var(--muted);font-size:13.5px">' +
+      (o.mode === 'ranmasaj' ? djDashT('Ranmasaj nan boutik', 'Retrait en boutique') : djDashT('Livrezon lakay', 'Livraison à domicile')) +
+      ' · ' + String(o.created_at || '').slice(0, 10) + '</span>' +
+      (o.courier_phone ? '<br><span style="font-size:13.5px">' + djDashT('Kourye w la: ', 'Votre coursier : ') + (o.courier_name ? djEsc(o.courier_name) + ' · ' : '') + '<a href="tel:' + o.courier_phone + '" style="color:var(--blue);font-weight:700">' + o.courier_phone + '</a></span>' : '') +
+      '</span>' + djChipFor(o.status) + '</div>';
+  });
+  h += '</section>';
+  djShowLive(h);
+}
+function djRoute(){
+  djApi('/api/me', { timeout: 45000 })
+    .then(function(m){
+      if (m.seller) djDashLoad();
+      else if (m.courier) djCourLoad();
+      else djBuyerLoad();
+    })
+    .catch(function(e){ djDashErr(e.message); });
+}
+if (djGet('djakout-token', null)) djRoute();
 </script>
 </body>
 </html>
