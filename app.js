@@ -97,7 +97,13 @@ var DJ_S = {
         phoneLab:'Nimewo telefòn ou (pou kòd livrezon an pa SMS):', phoneBad:'Tanpri antre yon nimewo telefòn ki valab (8 chif pou pi piti).',
         addrLab:'Adrès livrezon ou (zòn + repè):', addrPh:'Egzanp: Ri Pwovidans, anfas famasi a, Okay', addrBad:'Tanpri ekri adrès livrezon an (zòn ou a + yon repè) — kourye a bezwen l pou l pote pakè a.', addrNote:'Kourye a ap rele w sou telefòn ou lè l rive nan zòn ou a.',
         okTitle:'Kòmand ou a anrejistre!', okText:'Mèsi! Ekip Djakout Mache ap kontakte w sou nimewo w la pou konfime peman MonCash la ak livrezon an. Kenbe kòd kòmand ou a:',
-        acctTitle:'Kont mwen', acctText:'Ou pa bezwen kont pou w achte sou Djakout Mache: ou kòmande, ou peye pa MonCash, epi w resevwa yon kòd livrezon pa SMS — vandè a touche sèlman lè w bay kòd la apre w fin wè pwodwi a.',
+        okRealTitle:'Kòmand ou yo anrejistre!', okRealText:'Mèsi! Men kòmand ou yo. Apre peman an konfime, w ap resevwa kòd livrezon w la pa SMS — bay li SÈLMAN lè pwodwi a nan men w, se li k libere lajan vandè a.',
+        payBtn:'Peye ak MonCash', payManualNote:'Ekip la ap kontakte w sou nimewo w pou peman MonCash la.', payFailNote:'Peman an poko ka lanse sou entènèt — ekip la ap kontakte w pou finalize l.',
+        exNote:'Pwodwi egzanp sa yo poko ka kòmande sou entènèt — yo rete nan panye w.',
+        loginTitle:'Konekte pou w finalize kòmand la', loginText:'Kòmand ou yo anrejistre sou kont ou ak nimewo telefòn ou — se konsa w resevwa kòd livrezon w la epi w ka swiv kòmand ou yo. Antre nimewo w, n ap voye yon kòd ba ou pa SMS.',
+        sendCodeBtn:'Voye kòd la', codeLab:'Kòd ou resevwa pa SMS la:', codeBtn:'Konfime epi voye kòmand la', waitNote:'Premye koneksyon an ka pran yon ti moman si sèvis la ap dòmi — mèsi pou pasyans ou.',
+        myOrders:'Wè kòmand mwen yo', partFail:'Kèk kòmand pa t pase: ',
+        acctTitle:'Kont mwen', acctText:'Pou w achte, ou konekte ak nimewo telefòn ou + yon kòd SMS — se konsa w resevwa kòd livrezon w la epi w ka swiv kòmand ou yo. Vandè a touche sèlman lè w bay kòd la apre w fin wè pwodwi a.',
         acctSeller:'M vle vann sou Djakout', acctMail:'Ekri nou: kontak@djakoutmache.com', close:'Fèmen',
         buyTitle:'Rezime kòmand ou a', qty:'Kantite', pay:'Peman', moncash:'MonCash',
         confirm:'Konfime kòmand la', added:'Ajoute nan panye a ✓' },
@@ -106,7 +112,13 @@ var DJ_S = {
         phoneLab:'Votre numéro de téléphone (pour le code de livraison par SMS) :', phoneBad:'Veuillez entrer un numéro de téléphone valide (8 chiffres minimum).',
         addrLab:'Votre adresse de livraison (zone + repère) :', addrPh:'Exemple : Rue Providence, en face de la pharmacie, Les Cayes', addrBad:"Veuillez écrire l'adresse de livraison (votre zone + un repère) — le coursier en a besoin pour livrer le colis.", addrNote:"Le coursier vous appellera sur votre numéro quand il arrivera dans votre zone.",
         okTitle:'Votre commande est enregistrée !', okText:"Merci ! L'équipe Djakout vous contactera sur votre numéro pour confirmer le paiement MonCash et la livraison. Gardez votre code de commande :",
-        acctTitle:'Mon compte', acctText:"Vous n'avez pas besoin de compte pour acheter sur Djakout Mache : vous commandez, vous payez par MonCash, et vous recevez un code de livraison par SMS — le vendeur n'est payé que lorsque vous donnez le code après avoir vu le produit.",
+        okRealTitle:'Vos commandes sont enregistrées !', okRealText:'Merci ! Voici vos commandes. Après la confirmation du paiement, vous recevrez votre code de livraison par SMS — donnez-le UNIQUEMENT quand le produit est entre vos mains, c\u2019est lui qui libère l\u2019argent du vendeur.',
+        payBtn:'Payer avec MonCash', payManualNote:'L\u2019équipe vous contactera sur votre numéro pour le paiement MonCash.', payFailNote:'Le paiement ne peut pas encore être lancé en ligne — l\u2019équipe vous contactera pour le finaliser.',
+        exNote:'Ces produits d\u2019exemple ne peuvent pas encore être commandés en ligne — ils restent dans votre panier.',
+        loginTitle:'Connectez-vous pour finaliser la commande', loginText:'Vos commandes sont enregistrées sur votre compte avec votre numéro de téléphone — c\u2019est ainsi que vous recevez votre code de livraison et suivez vos commandes. Entrez votre numéro, nous vous enverrons un code par SMS.',
+        sendCodeBtn:'Envoyer le code', codeLab:'Le code reçu par SMS :', codeBtn:'Confirmer et envoyer la commande', waitNote:'La première connexion peut prendre un moment si le service est en veille — merci de votre patience.',
+        myOrders:'Voir mes commandes', partFail:'Certaines commandes ne sont pas passées : ',
+        acctTitle:'Mon compte', acctText:"Pour acheter, vous vous connectez avec votre numéro de téléphone + un code SMS — c'est ainsi que vous recevez votre code de livraison et suivez vos commandes. Le vendeur n'est payé que lorsque vous donnez le code après avoir vu le produit.",
         acctSeller:'Je veux vendre sur Djakout', acctMail:'Écrivez-nous : kontak@djakoutmache.com', close:'Fermer',
         buyTitle:'Résumé de votre commande', qty:'Quantité', pay:'Paiement', moncash:'MonCash',
         confirm:'Confirmer la commande', added:'Ajouté au panier ✓' }
@@ -180,8 +192,23 @@ function confirmOrder(src){
   var needAddr = items.some(function(i){ return i.mode === 'home'; });
   var addrEl = document.getElementById('dj-address'), addr = addrEl ? addrEl.value.trim() : '';
   if (needAddr && addr.length < 6) { if (err) { err.textContent = djStr('addrBad'); err.style.display = 'block'; } if (addrEl) addrEl.classList.add('bad'); return; }
+  // Pwodwi ki soti nan backend la (vandè verifye) -> kòmand reyèl nan sistèm nan.
+  // Pwodwi egzanp yo rete sou ansyen wout lokal la (ekip la konfime pa telefòn).
+  var apiItems = items.filter(function(i){ var P = PRODUCTS[i.slug]; return P && P.apiId; });
+  if (!apiItems.length) { djLocalOrder(src, items, tot, ph.value, addr); return; }
+  var sampleItems = items.filter(function(i){ var P = PRODUCTS[i.slug]; return !(P && P.apiId); });
+  DJ_PENDING = { src: src, apiItems: apiItems, sampleItems: sampleItems, phone: ph.value, addr: addr };
+  if (djGet('djakout-token', null)) {
+    djApi('/api/me', { timeout: 60000 })
+      .then(function(){ djSubmitApiOrders(); })
+      .catch(function(){ try { localStorage.removeItem('djakout-token'); } catch(e){} djCheckoutLogin(); });
+  } else {
+    djCheckoutLogin();
+  }
+}
+function djLocalOrder(src, items, tot, phone, addr){
   var code = orderCode();
-  var orders = djGet('djakout-orders', []); orders.push({ code: code, items: items, total: tot, phone: ph.value, address: addr, when: Date.now() });
+  var orders = djGet('djakout-orders', []); orders.push({ code: code, items: items, total: tot, phone: phone, address: addr, when: Date.now() });
   djSet('djakout-orders', orders);
   if (src === 'cart') setCart([]);
   openOverlay(djHead(djStr('okTitle')) + '<div class="dj-ok"><div class="big">✅</div>' +
@@ -189,9 +216,125 @@ function confirmOrder(src){
     '<div class="dj-total"><span>' + djStr('total') + '</span><span>' + djFmt(tot) + ' G</span></div>' +
     '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button></div>');
 }
+// ---------- Checkout reyèl: koneksyon achtè a (telefòn + kòd SMS) ----------
+var DJ_PENDING = null;
+function djCheckoutLogin(){
+  var h = djHead(djStr('loginTitle')) +
+    '<p style="font-size:15.5px;line-height:1.55">' + djStr('loginText') + '</p>' +
+    '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
+    '<input class="dj-phone" id="dj-co-phone" inputmode="tel" placeholder="Eg: 34 00 00 00" value="' + (DJ_PENDING ? DJ_PENDING.phone : '') + '">' +
+    '<div id="dj-co-step2" style="display:none">' +
+    '<label style="font-weight:700;font-size:14px">' + djStr('codeLab') + '</label>' +
+    '<input class="dj-phone" id="dj-co-code" inputmode="numeric" placeholder="123456">' +
+    '<p class="dj-note" id="dj-co-dev"></p></div>' +
+    '<p class="dj-note">' + djStr('waitNote') + '</p>' +
+    '<p class="form-err" id="dj-co-err"></p>' +
+    '<button class="dj-act" id="dj-co-send" onclick="djCheckoutSendCode()">' + djStr('sendCodeBtn') + '</button>' +
+    '<button class="dj-act" id="dj-co-go" style="display:none" onclick="djCheckoutVerify()">' + djStr('codeBtn') + '</button>' +
+    '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button>';
+  openOverlay(h);
+}
+function djCoErr(msg){
+  var e = document.getElementById('dj-co-err');
+  if (e) { e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; }
+}
+function djCheckoutSendCode(){
+  var ph = document.getElementById('dj-co-phone');
+  var phone = ph ? ph.value.trim() : '';
+  if (!validPhone(phone)) { djCoErr(djStr('phoneBad')); if (ph) ph.classList.add('bad'); return; }
+  djCoErr('');
+  if (DJ_PENDING) DJ_PENDING.phone = phone;
+  var btn = document.getElementById('dj-co-send');
+  if (btn) btn.disabled = true;
+  djApi('/api/auth/request-code', { method: 'POST', timeout: 60000, body: { phone: phone } })
+    .then(function(r){
+      document.getElementById('dj-co-step2').style.display = '';
+      document.getElementById('dj-co-send').style.display = 'none';
+      document.getElementById('dj-co-go').style.display = '';
+      var d = document.getElementById('dj-co-dev');
+      if (d) d.textContent = r.devCode ? ((window.DJ_LANG === 'fr') ? 'Version test — votre code : ' : 'Vèsyon tès — kòd ou a: ') + r.devCode : '';
+    })
+    .catch(function(e){ if (btn) btn.disabled = false; djCoErr(e.message); });
+}
+function djCheckoutVerify(){
+  var ph = document.getElementById('dj-co-phone'), cd = document.getElementById('dj-co-code');
+  var phone = ph ? ph.value.trim() : '', code = cd ? cd.value.trim() : '';
+  if (!code) { djCoErr(djStr('codeLab')); return; }
+  djCoErr('');
+  var btn = document.getElementById('dj-co-go');
+  if (btn) btn.disabled = true;
+  djApi('/api/auth/verify', { method: 'POST', timeout: 60000, body: { phone: phone, code: code } })
+    .then(function(v){ djSet('djakout-token', v.token); djSubmitApiOrders(); })
+    .catch(function(e){ if (btn) btn.disabled = false; djCoErr(e.message); });
+}
+// ---------- Checkout reyèl: kreye kòmand yo nan backend la ----------
+// Yon kòmand backend = yon vandè + yon mòd (+ yon zòn si livrezon).
+function djOrderGroups(apiItems){
+  var groups = [], byKey = {};
+  apiItems.forEach(function(i){
+    var P = PRODUCTS[i.slug];
+    var mode = (i.mode === 'home') ? 'livrezon' : 'ranmasaj';
+    var key = P.sellerId + '|' + mode + '|' + (mode === 'livrezon' ? (P.zone || '') : '');
+    if (!byKey[key]) { byKey[key] = { sellerId: P.sellerId, mode: mode, zone: P.zone, items: [] }; groups.push(byKey[key]); }
+    byKey[key].items.push({ productId: P.apiId, qty: i.qty, slug: i.slug });
+  });
+  return groups;
+}
+function djSubmitApiOrders(){
+  var P0 = DJ_PENDING;
+  if (!P0) return;
+  openOverlay(djHead(djStr('loginTitle')) + '<p style="font-size:16px;text-align:center;padding:18px 0">⏳ ' +
+    ((window.DJ_LANG === 'fr') ? 'Envoi de vos commandes…' : 'N ap voye kòmand ou yo…') + '</p>');
+  var groups = djOrderGroups(P0.apiItems);
+  var created = [], failed = [], doneKeys = {};
+  var chain = Promise.resolve();
+  groups.forEach(function(g){
+    chain = chain.then(function(){
+      var body = { items: g.items.map(function(x){ return { productId: x.productId, qty: x.qty }; }), mode: g.mode };
+      if (g.mode === 'livrezon') { body.zone = g.zone; body.deliveryAddress = P0.addr; }
+      return djApi('/api/orders', { method: 'POST', timeout: 60000, body: body })
+        .then(function(r){
+          g.items.forEach(function(x){ doneKeys[x.slug + '|' + (g.mode === 'livrezon' ? 'home' : 'pickup')] = true; });
+          var o = r.order;
+          return djApi('/api/orders/' + o.id + '/pay', { method: 'POST', timeout: 60000, body: {} })
+            .then(function(pay){ created.push({ code: o.code, total: o.total_g, redirectUrl: pay.redirectUrl || null, provider: pay.provider || null }); })
+            .catch(function(){ created.push({ code: o.code, total: o.total_g, redirectUrl: null, provider: null, payFailed: true }); });
+        })
+        .catch(function(e){ failed.push(e.message); });
+    });
+  });
+  chain.then(function(){
+    // Retire nan panye a sèlman liy API ki reyisi yo; liy egzanp yo rete.
+    if (P0.src === 'cart') {
+      setCart(getCart().filter(function(i){ return !doneKeys[i.slug + '|' + i.mode]; }));
+    }
+    DJ_PENDING = null;
+    if (!created.length) {
+      openOverlay(djHead(djStr('okRealTitle')) + '<p class="form-err" style="display:block">' + (failed[0] || '') + '</p>' +
+        '<button class="dj-act" onclick="openCart()">' + djStr('cart') + '</button>' +
+        '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button>');
+      return;
+    }
+    var h = djHead(djStr('okRealTitle')) + '<div class="dj-ok"><div class="big">✅</div>' +
+      '<p style="font-size:15.5px;margin:8px 0">' + djStr('okRealText') + '</p>';
+    created.forEach(function(o){
+      h += '<div class="dj-code">' + o.code + '</div>' +
+        '<div class="dj-total"><span>' + djStr('total') + '</span><span>' + djFmt(o.total) + ' G</span></div>' +
+        (o.redirectUrl
+          ? '<a class="dj-act" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="' + o.redirectUrl + '" target="_blank" rel="noopener">' + djStr('payBtn') + ' — ' + djFmt(o.total) + ' G</a>'
+          : '<p class="dj-note">' + (o.payFailed ? djStr('payFailNote') : djStr('payManualNote')) + '</p>');
+    });
+    if (failed.length) h += '<p class="form-err" style="display:block">' + djStr('partFail') + failed.join(' · ') + '</p>';
+    if (P0.src === 'cart' && P0.sampleItems.length) h += '<p class="dj-note">' + djStr('exNote') + '</p>';
+    h += '<a class="dj-sec" style="display:block;text-align:center;text-decoration:none" href="dashboard.html">' + djStr('myOrders') + '</a>' +
+      '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button></div>';
+    openOverlay(h);
+  });
+}
 function openAccount(){
   openOverlay(djHead(djStr('acctTitle')) + '<p style="font-size:15.5px;line-height:1.55">' + djStr('acctText') + '</p>' +
-    '<a class="dj-act" style="display:block;text-align:center;text-decoration:none" href="enskri.html">' + djStr('acctSeller') + '</a>' +
+    '<a class="dj-act" style="display:block;text-align:center;text-decoration:none" href="dashboard.html">' + djStr('myOrders') + '</a>' +
+    '<a class="dj-sec" style="display:block;text-align:center;text-decoration:none" href="enskri.html">' + djStr('acctSeller') + '</a>' +
     '<a class="dj-sec" style="display:block;text-align:center;text-decoration:none" href="mailto:kontak@djakoutmache.com">' + djStr('acctMail') + '</a>');
 }
 // Paj pwodwi: peman + achte
@@ -356,6 +499,7 @@ function djMapApiProduct(p){
   var fee = (DJ_ZONES && DJ_ZONES[p.zone] && DJ_ZONES[p.zone].fee) || DJ_ZONE_FEE[p.zone] || 200;
   var tm = DJ_ZONE_TIME[p.zone] || { kr: '24 è', fr: '24 h' };
   var prod = {
+    apiId: p.id, sellerId: p.seller_id, zone: p.zone,
     img: p.photo_url ? (DJ_API + p.photo_url) : 'assets/djakout-badge.png',
     price: p.price_g,
     usd: '$' + Math.max(1, Math.round(p.price_g / 132)),
