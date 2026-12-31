@@ -477,8 +477,8 @@ function djMapApiProduct(p){
   var prod = {
     apiId: p.id, sellerId: p.seller_id, zone: p.zone,
     img: p.photo_url ? (DJ_API + p.photo_url) : 'assets/djakout-badge.png',
-    price: p.price_g,
-    ship: 0,
+    price: (p.price_cents != null ? p.price_cents / 100 : p.price_g),
+    ship: (p.shipping_cents || 0) / 100,
     stock: p.stock,
     name: { kr: p.name, en: p.name },
     card: { kr: p.name, en: p.name },
@@ -505,7 +505,7 @@ function djRenderLive(products){
     return '<div class="card" data-cat="' + djCatKey(p.category) + '" data-search="' + djNorm(p.name + ' ' + (p.category || '') + ' ' + p.shop_name).replace(/"/g, '') + '">' +
       '<div class="img"><span class="cond" data-kr="' + P.cond.kr + '" data-en="' + P.cond.en + '">' + P.cond.kr + '</span><a href="' + href + '"></a><img class="cover" src="' + P.img + '" alt=""></div>' +
       '<div class="body"><h3><a class="cardtitle" href="' + href + '">' + p.name + '</a></h3>' +
-      '<div class="price">' + djUSD(p.price_g) + '</div>' +
+      '<div class="price">' + djUSD(P.price) + '</div>' +
       '<div class="seller">' + p.shop_name + ' <span class="badge" data-kr="✓ Verifye" data-en="✓ Verified">✓ Verifye</span></div>' +
       '<div class="stars">' + stars + '</div>' +
       '<div class="stock" data-kr="' + p.stock + ' an stock" data-en="' + p.stock + ' in stock">' + p.stock + ' an stock</div>' +
