@@ -1,16 +1,23 @@
-// Djakout — lang: Kreyòl pa defo, English disponib
+// Djakout — lang: Kreyòl pa defo, English ak Français disponib
 function setLang(l){
   document.querySelectorAll('[data-kr]').forEach(function(el){
-    var v = (l==='en') ? el.getAttribute('data-en') : el.getAttribute('data-kr');
-    if(v !== null) el.innerHTML = v;
+    var v = el.getAttribute('data-' + l);
+    if (v === null) v = el.getAttribute('data-kr');
+    if (v === null) return;
+    if (el.tagName === 'META') el.setAttribute('content', v);
+    else if (el.tagName === 'TITLE') el.textContent = v;
+    else el.innerHTML = v;
   });
   document.querySelectorAll('[data-kr-ph]').forEach(function(el){
-    el.placeholder = (l==='en') ? el.getAttribute('data-en-ph') : el.getAttribute('data-kr-ph');
+    var v = el.getAttribute('data-' + l + '-ph');
+    if (v === null) v = el.getAttribute('data-kr-ph');
+    if (v !== null) el.placeholder = v;
   });
-  var bk = document.getElementById('btn-kr'), be = document.getElementById('btn-en');
+  var bk = document.getElementById('btn-kr'), be = document.getElementById('btn-en'), bf = document.getElementById('btn-fr');
   if(bk) bk.classList.toggle('active', l==='kr');
   if(be) be.classList.toggle('active', l==='en');
-  document.documentElement.lang = (l==='en') ? 'en' : 'ht';
+  if(bf) bf.classList.toggle('active', l==='fr');
+  document.documentElement.lang = (l==='en') ? 'en' : (l==='fr') ? 'fr' : 'ht';
   window.DJ_LANG = l;
   if (typeof renderProduct === 'function') renderProduct();
   if (typeof refreshCartUI === 'function') refreshCartUI();
@@ -19,11 +26,12 @@ function setLang(l){
 (function(){
   var p = new URLSearchParams(location.search);
   var l = p.get('lang');
-  if(l !== 'en' && l !== 'kr'){
+  if(l !== 'en' && l !== 'kr' && l !== 'fr'){
     try { l = localStorage.getItem('djakout-lang'); } catch(e) { l = null; }
   }
-  if(l === 'en') setLang('en');
+  if(l === 'en' || l === 'fr') setLang(l);
 })();
+function djL3(kr, en, fr){ var L = window.DJ_LANG; return (L === 'en') ? en : ((L === 'fr') ? fr : kr); }
 
 
 // ---------- Katalòg pwodwi yo + paj pwodwi dinamik ----------
@@ -47,24 +55,25 @@ function renderProduct(){
   document.title = djT(P.card) + ' — Djakout Mache';
   var ogT = document.querySelector('meta[property="og:title"]'); if (ogT) ogT.setAttribute('content', djT(P.card) + ' — Djakout Mache');
   var ogI = document.querySelector('meta[property="og:image"]'); if (ogI) ogI.setAttribute('content', P.img.indexOf('http') === 0 ? P.img : 'https://djakoutmache.com/' + P.img);
-  document.getElementById('p-crumb').innerHTML = (L==='en' ? 'Home' : 'Akèy') + ' › ' + djT(P.cat) + ' › <b>' + djT(P.card) + '</b>';
+  document.getElementById('p-crumb').innerHTML = djL3('Akèy', 'Home', 'Accueil') + ' › ' + djT(P.cat) + ' › <b>' + djT(P.card) + '</b>';
   var img = document.getElementById('p-img'); img.src = P.img; img.alt = djT(P.card);
   nameEl.textContent = djT(P.name);
   document.getElementById('p-price').textContent = djUSD(P.price);
   var ship = P.ship || 0;
-  var shipFeeEl = document.getElementById('opt-ship-fee'); if (shipFeeEl) shipFeeEl.textContent = ship ? djUSD(ship) : (L==='en' ? 'FREE' : 'GRATIS');
+  var shipFeeEl = document.getElementById('opt-ship-fee'); if (shipFeeEl) shipFeeEl.textContent = ship ? djUSD(ship) : djL3('GRATIS', 'FREE', 'GRATUIT');
   var prodTotal = P.price * DJ_QTY, grand = prodTotal + ship;
   document.getElementById('qty-val').textContent = DJ_QTY;
   document.getElementById('row-prod').textContent = djUSD(prodTotal);
-  var rowFee = document.getElementById('row-deliv-fee'); if (rowFee) rowFee.textContent = ship ? djUSD(ship) : (L==='en' ? 'FREE' : 'GRATIS');
+  var rowFee = document.getElementById('row-deliv-fee'); if (rowFee) rowFee.textContent = ship ? djUSD(ship) : djL3('GRATIS', 'FREE', 'GRATUIT');
   document.getElementById('row-total').textContent = djUSD(grand);
-  document.getElementById('buy-btn').textContent = (L==='en' ? 'Buy now — ' : 'Achte kounya — ') + djUSD(grand);
-  document.getElementById('p-escrow').innerHTML = (L==='en'
-    ? "<strong>How your purchase is protected:</strong> you pay by card, securely through Stripe. The seller ships within 1 to 7 business days. If the product does not match its description, or you are not satisfied, you have 30 days to return it and get your money back."
-    : "<strong>Kijan acha w pwoteje:</strong> ou peye ak kat, an sekirite atravè Stripe. Vandè a voye pwodwi a nan 1 a 7 jou ouvrab. Si pwodwi a pa koresponn ak deskripsyon an, oswa w pa satisfè, ou gen 30 jou pou w retounen l epi w resevwa lajan w.");
+  document.getElementById('buy-btn').textContent = djL3('Achte kounya — ', 'Buy now — ', 'Acheter — ') + djUSD(grand);
+  document.getElementById('p-escrow').innerHTML = djL3(
+    "<strong>Kijan acha w pwoteje:</strong> ou peye ak kat, an sekirite atravè Stripe. Vandè a voye pwodwi a nan 1 a 7 jou ouvrab. Si pwodwi a pa koresponn ak deskripsyon an, oswa w pa satisfè, ou gen 30 jou pou w retounen l epi w resevwa lajan w.",
+    "<strong>How your purchase is protected:</strong> you pay by card, securely through Stripe. The seller ships within 1 to 7 business days. If the product does not match its description, or you are not satisfied, you have 30 days to return it and get your money back.",
+    "<strong>Comment votre achat est protégé :</strong> vous payez par carte, en toute sécurité via Stripe. Le vendeur expédie le produit sous 1 à 7 jours ouvrables. Si le produit ne correspond pas à sa description, ou si vous n'êtes pas satisfait, vous avez 30 jours pour le retourner et être remboursé.");
   document.getElementById('p-desc').textContent = djT(P.desc);
   var specs = P.specs.map(function(sp){ return '<li>' + djT(sp) + '</li>'; }).join('');
-  specs += '<li>' + (L==='en' ? 'Returns: you have 30 days after delivery to return the product if you are not satisfied' : 'Retou: ou gen 30 jou apre livrezon an pou w retounen pwodwi a si w pa satisfè') + '</li>';
+  specs += '<li>' + djL3('Retou: ou gen 30 jou apre livrezon an pou w retounen pwodwi a si w pa satisfè', 'Returns: you have 30 days after delivery to return the product if you are not satisfied', 'Retours : vous avez 30 jours après la livraison pour retourner le produit si vous n\u2019êtes pas satisfait') + '</li>';
   document.getElementById('p-specs').innerHTML = specs;
 }
 function selectMode(m){ DJ_MODE = 'home'; }
@@ -109,7 +118,23 @@ var DJ_S = {
         acctTitle:'My account', acctText:'Sign in with your phone number to track your orders. Want to sell Haitian products? Open your shop for free — you keep 90% of every sale, and you connect Stripe to publish.',
         acctSeller:'I want to sell on Djakout', acctMail:'Email us: kontak@djakoutmache.com', close:'Close',
         buyTitle:'Your order summary', qty:'Quantity', pay:'Payment', card:'Credit/debit card (Stripe)',
-        confirm:'Confirm the order', added:'Added to cart ✓' }
+        confirm:'Confirm the order', added:'Added to cart ✓' },
+  fr: { cart:'Mon panier', empty:'Votre panier est vide pour le moment.', emptySub:'Ajoutez des produits depuis leurs pages et vous les retrouverez ici.',
+        total:'TOTAL', orderBtn:'Passer la commande', contBtn:'Continuer mes achats', ship:'Livraison',
+        nameLab:'Votre nom complet :', nameBad:'Veuillez entrer votre nom complet.',
+        phoneLab:'Votre numéro de téléphone :', phoneBad:'Veuillez entrer un numéro de téléphone valide.',
+        addrLab:'Votre adresse de livraison (rue, ville, État/province, code postal) :', addrPh:'Exemple : 123 Main St, Philadelphia, PA 19126', addrBad:'Veuillez écrire votre adresse de livraison complète — le vendeur en a besoin pour envoyer votre colis.', addrNote:'Le vendeur expédie votre commande sous 1 à 7 jours ouvrables. Vous recevrez les détails de suivi par courriel.',
+        exTitle:'Produits d\u2019exemple', exText:'Voici des produits d\u2019exemple qui montrent comment Djakout Mache fonctionnera. Les boutiques des vendeurs haïtiens ouvrent bientôt — écrivez-nous à kontak@djakoutmache.com et nous vous préviendrons dès que vous pourrez commander.',
+        okRealTitle:'Vos commandes sont enregistrées !', okRealText:'Merci ! Voici vos commandes. L\u2019équipe de Djakout vous contactera pour le paiement par carte (Stripe) et pour confirmer la livraison.',
+        payBtn:'Payer maintenant', payManualNote:'L\u2019équipe vous contactera pour finaliser le paiement.', payFailNote:'Le paiement ne peut pas encore être lancé en ligne — l\u2019équipe vous contactera pour le finaliser.',
+        exNote:'Les produits d\u2019exemple restent dans votre panier — ils ne peuvent pas encore être commandés.',
+        loginTitle:'Connectez-vous pour finaliser votre commande', loginText:'Vos commandes sont enregistrées sur votre compte. Entrez votre numéro de téléphone — nous vous enverrons un code de confirmation par SMS.',
+        sendCodeBtn:'Envoyer le code', codeLab:'Le code de confirmation reçu par SMS :', codeBtn:'Confirmer et passer la commande', waitNote:'La première connexion peut prendre un moment si le service est en veille — merci de votre patience.',
+        myOrders:'Voir mes commandes', partFail:'Certaines commandes ne sont pas passées : ',
+        acctTitle:'Mon compte', acctText:'Connectez-vous avec votre numéro de téléphone pour suivre vos commandes. Vous voulez vendre des produits haïtiens ? Ouvrez votre boutique gratuitement — vous gardez 90 % de chaque vente, et vous connectez votre compte Stripe pour publier.',
+        acctSeller:'Je veux vendre sur Djakout', acctMail:'Écrivez-nous : kontak@djakoutmache.com', close:'Fermer',
+        buyTitle:'Le résumé de votre commande', qty:'Quantité', pay:'Paiement', card:'Carte de crédit/débit (Stripe)',
+        confirm:'Confirmer la commande', added:'Ajouté au panier ✓' }
 };
 function djStr(k){ var L = DJ_S[window.DJ_LANG] || DJ_S.kr; return L[k] || k; }
 function djGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
@@ -120,7 +145,7 @@ function cartQty(){ return getCart().reduce(function(a,i){ return a + i.qty; }, 
 function lineTotal(i){ var P = PRODUCTS[i.slug]; if (!P) return 0; return P.price * i.qty + (i.mode === 'home' ? (P.ship || 0) : 0); }
 function refreshCartUI(){
   var b = document.getElementById('cart-btn');
-  if (b) b.textContent = (window.DJ_LANG === 'en' ? 'Cart' : 'Panyen') + ' (' + cartQty() + ')';
+  if (b) b.textContent = djL3('Panyen', 'Cart', 'Panier') + ' (' + cartQty() + ')';
 }
 function openOverlay(html){
   var o = document.getElementById('dj-overlay'); if (!o) return;
@@ -139,7 +164,7 @@ function openCart(){
     c.forEach(function(i, idx){
       var P = PRODUCTS[i.slug], lt = lineTotal(i); tot += lt;
       if (!P) {
-        h += '<div class="dj-item"><div><div class="nm">' + (window.DJ_LANG === 'en' ? 'Product unavailable' : 'Pwodwi a pa disponib') + '</div></div>' +
+        h += '<div class="dj-item"><div><div class="nm">' + djL3('Pwodwi a pa disponib', 'Product unavailable', 'Produit indisponible') + '</div></div>' +
           '<button class="rm" onclick="cartRemove(' + idx + ')" aria-label="×">✕</button></div>';
         return;
       }
@@ -239,7 +264,7 @@ function djCheckoutSendCode(){
       document.getElementById('dj-co-send').style.display = 'none';
       document.getElementById('dj-co-go').style.display = '';
       var d = document.getElementById('dj-co-dev');
-      if (d) d.textContent = r.devCode ? ((window.DJ_LANG === 'en') ? 'Test version — your code: ' : 'Vèsyon tès — kòd ou a: ') + r.devCode : '';
+      if (d) d.textContent = r.devCode ? djL3('Vèsyon tès — kòd ou a: ', 'Test version — your code: ', 'Version de test — votre code : ') + r.devCode : '';
     })
     .catch(function(e){ if (btn) btn.disabled = false; djCoErr(e.message); });
 }
@@ -271,7 +296,7 @@ function djSubmitApiOrders(){
   var P0 = DJ_PENDING;
   if (!P0) return;
   openOverlay(djHead(djStr('loginTitle')) + '<p style="font-size:16px;text-align:center;padding:18px 0">⏳ ' +
-    ((window.DJ_LANG === 'en') ? 'Sending your orders…' : 'N ap voye kòmand ou yo…') + '</p>');
+    djL3('N ap voye kòmand ou yo…', 'Sending your orders…', 'Envoi de vos commandes…') + '</p>');
   var groups = djOrderGroups(P0.apiItems);
   var created = [], failed = [], doneKeys = {};
   var chain = Promise.resolve();
@@ -382,6 +407,7 @@ function resetFilters(){
 // Enskripsyon vandè / kourye
 function djWelcome(kind, name, L){
   var first = name.split(' ')[0];
+  if (L === 'fr') return "Bienvenue sur Djakout Mache, " + first + " ! 🎉<br>Votre compte vendeur est créé — vous faites partie des premières entreprises haïtiennes sur la place de marché conçue pour les produits haïtiens, pour la diaspora aux États-Unis et au Canada.<br>Nous avons reçu la photo de votre pièce d\u2019identité et la photo de votre boutique — notre équipe les vérifie en ligne sous 48 heures ; une fois approuvées, vous recevez le badge Vérifié.<br>Prochaine étape pour publier vos produits : connectez votre compte Stripe (gratuitement) — c\u2019est ainsi que vous serez payé. Vos avantages : vous gardez 90 % de chaque vente · commission de 10 % sur le prix du produit seulement · zéro frais de mise en vente · zéro frais mensuels.<br>Une question ? kontak@djakoutmache.com<br>— L\u2019équipe Djakout Mache";
   return (L === 'en')
     ? "Welcome to Djakout Mache, " + first + " ! 🎉<br>Your seller account is created — you are among the first Haitian businesses on the marketplace made for Haitian products, for the diaspora in the United States and Canada.<br>We received your ID photo and your shop photo — our team checks them online within 48 hours; once approved, you receive the Verified badge.<br>Next step to publish your products: connect your Stripe account (free) — that is how you get paid. Your advantages: you keep 90% of every sale · 10% commission on the product price only · zero listing fees · zero monthly fees.<br>A question? kontak@djakoutmache.com<br>— The Djakout Mache team"
     : "Byenveni nan Djakout Mache, " + first + "! 🎉<br>Kont vandè ou a kreye — ou fè pati premye biznis ayisyen sou mache ki fèt pou pwodwi ayisyen, pou dyaspora a Ozetazini ak Kanada.<br>Nou resevwa foto pyès idantite w ak foto boutik ou a — ekip nou an ap valide yo sou entènèt nan 48 è; depi w valide, ou resevwa badj Verifye a.<br>Pwochen etap pou w pibliye pwodwi w yo: konekte kont Stripe ou (gratis) — se konsa w ap resevwa lajan w. Avantaj ou yo: ou kenbe 90% sou chak vant · komisyon 10% sou pri pwodwi a sèlman · zewo frè pou liste · zewo frè chak mwa.<br>Kesyon? kontak@djakoutmache.com<br>— Ekip Djakout Mache";
@@ -406,9 +432,11 @@ function submitSignup(kind){
   var err = document.getElementById(pre + 'err');
   var L = window.DJ_LANG;
   if (bad.length || !(agree && agree.checked)) {
-    if (err) { err.style.display = 'block'; err.textContent = (L === 'en')
-      ? "Please fill in the fields outlined in red and attach the two requested photos" + ((agree && agree.checked) ? "." : " and check the agreement box for online verification.")
-      : "Tanpri ranpli chan ki antoure an wouj yo epi mete de foto yo mande yo" + ((agree && agree.checked) ? "." : " epi koche kaz akò pou verifikasyon sou entènèt la."); }
+    if (err) { err.style.display = 'block'; err.textContent = djL3(
+        "Tanpri ranpli chan ki antoure an wouj yo epi mete de foto yo mande yo",
+        "Please fill in the fields outlined in red and attach the two requested photos",
+        "Veuillez remplir les champs entourés en rouge et joindre les deux photos demandées")
+      + ((agree && agree.checked) ? "." : djL3(" epi koche kaz akò pou verifikasyon sou entènèt la.", " and check the agreement box for online verification.", " et cochez la case d'accord pour la vérification en ligne.")); }
     return;
   }
   djSignupStart(kind, { name: name, phone: phone, address: address });
@@ -418,20 +446,23 @@ function djSignupDone(kind, name, welcome){
   var L = window.DJ_LANG;
   var wKr = djWelcome(kind, name, 'kr');
   var wEn = djWelcome(kind, name, 'en');
+  var wFr = djWelcome(kind, name, 'fr');
   var box = document.getElementById(pre + 'form');
   box.innerHTML = '<div class="success-box"><div class="big">🎉</div>' +
     '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + wKr + '</div>' +
     '<hr style="border:none;border-top:1.5px solid var(--line);margin:18px auto;max-width:520px">' +
     '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + wEn + '</div>' +
-    '<a class="dj-sec" style="display:inline-block;text-decoration:none;margin-top:16px" href="index.html">' + ((L === 'en') ? '← Back to the market' : '← Retounen nan mache a') + '</a></div>';
+    '<hr style="border:none;border-top:1.5px solid var(--line);margin:18px auto;max-width:520px">' +
+    '<div style="text-align:left;font-size:15.5px;line-height:1.6;max-width:520px;margin:0 auto">' + wFr + '</div>' +
+    '<a class="dj-sec" style="display:inline-block;text-decoration:none;margin-top:16px" href="index.html">' + djL3('← Retounen nan mache a', '← Back to the market', '← Retour au marché') + '</a></div>';
 }
 // ---------- Koneksyon ak backend la (API Djakout Mache) ----------
 var DJ_API = 'https://djakout-backend.onrender.com';
 var DJ_ZONES = null;
 var DJ_ZONE_FEE = { 'okay-torbek': 200, 'kanperen-chantal': 350 };
 var DJ_ZONE_TIME = {
-  'okay-torbek': { kr: '1–7 jou ouvrab', en: '1–7 business days' },
-  'kanperen-chantal': { kr: '1–7 jou ouvrab', en: '1–7 business days' }
+  'okay-torbek': { kr: '1–7 jou ouvrab', en: '1–7 business days', fr: '1 à 7 jours ouvrables' },
+  'kanperen-chantal': { kr: '1–7 jou ouvrab', en: '1–7 business days', fr: '1 à 7 jours ouvrables' }
 };
 function djApi(path, opts){
   opts = opts || {};
@@ -473,20 +504,20 @@ function djCatKey(cat){
 }
 function djMapApiProduct(p){
   var key = 'api-' + p.id;
-  var tm = { kr: '1–7 jou ouvrab', en: '1–7 business days' };
+  var tm = { kr: '1–7 jou ouvrab', en: '1–7 business days', fr: '1 à 7 jours ouvrables' };
   var prod = {
     apiId: p.id, sellerId: p.seller_id, zone: p.zone,
     img: p.photo_url ? (DJ_API + p.photo_url) : 'assets/djakout-badge.png',
     price: (p.price_cents != null ? p.price_cents / 100 : p.price_g),
     ship: (p.shipping_cents || 0) / 100,
     stock: p.stock,
-    name: { kr: p.name, en: p.name },
-    card: { kr: p.name, en: p.name },
-    cat: { kr: p.category || 'Manje & Epis', en: p.category || 'Food & Pantry' },
-    cond: p.condition === 'okazyon' ? { kr: 'OKAZYON', en: 'USED' } : { kr: 'NÈF', en: 'NEW' },
+    name: { kr: p.name, en: p.name, fr: p.name },
+    card: { kr: p.name, en: p.name, fr: p.name },
+    cat: { kr: p.category || 'Manje & Epis', en: p.category || 'Food & Pantry', fr: p.category || 'Alimentation et épices' },
+    cond: p.condition === 'okazyon' ? { kr: 'OKAZYON', en: 'USED', fr: 'OCCASION' } : { kr: 'NÈF', en: 'NEW', fr: 'NEUF' },
     seller: p.shop_name,
     time: tm,
-    desc: { kr: p.description || p.name, en: p.description || p.name },
+    desc: { kr: p.description || p.name, en: p.description || p.name, fr: p.description || p.name },
     specs: []
   };
   PRODUCTS[key] = prod;
@@ -501,16 +532,16 @@ function djRenderLive(products){
     var href = 'produit.html?id=' + p.id;
     var stars = p.seller_rating
       ? '★ ' + p.seller_rating + ' <span class="n">(' + (p.seller_rating_count || 0) + ')</span>'
-      : '★ <span class="n" data-kr="Nouvo vandè" data-en="New seller">Nouvo vandè</span>';
+      : '★ <span class="n" data-kr="Nouvo vandè" data-en="New seller" data-fr="Nouveau vendeur">Nouvo vandè</span>';
     return '<div class="card" data-cat="' + djCatKey(p.category) + '" data-search="' + djNorm(p.name + ' ' + (p.category || '') + ' ' + p.shop_name).replace(/"/g, '') + '">' +
-      '<div class="img"><span class="cond" data-kr="' + P.cond.kr + '" data-en="' + P.cond.en + '">' + P.cond.kr + '</span><a href="' + href + '"></a><img class="cover" src="' + P.img + '" alt=""></div>' +
+      '<div class="img"><span class="cond" data-kr="' + P.cond.kr + '" data-en="' + P.cond.en + '" data-fr="' + (P.cond.fr || P.cond.en) + '">' + P.cond.kr + '</span><a href="' + href + '"></a><img class="cover" src="' + P.img + '" alt=""></div>' +
       '<div class="body"><h3><a class="cardtitle" href="' + href + '">' + p.name + '</a></h3>' +
       '<div class="price">' + djUSD(P.price) + '</div>' +
-      '<div class="seller">' + p.shop_name + ' <span class="badge" data-kr="✓ Verifye" data-en="✓ Verified">✓ Verifye</span></div>' +
+      '<div class="seller">' + p.shop_name + ' <span class="badge" data-kr="✓ Verifye" data-en="✓ Verified" data-fr="✓ Vérifié">✓ Verifye</span></div>' +
       '<div class="stars">' + stars + '</div>' +
-      '<div class="stock" data-kr="' + p.stock + ' an stock" data-en="' + p.stock + ' in stock">' + p.stock + ' an stock</div>' +
-      '<div class="ship" data-kr="Voye nan 1–7 jou ouvrab" data-en="Ships in 1–7 business days">Voye nan 1–7 jou ouvrab</div>' +
-      '<a class="detail" href="' + href + '" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div></div>';
+      '<div class="stock" data-kr="' + p.stock + ' an stock" data-en="' + p.stock + ' in stock" data-fr="' + p.stock + ' en stock">' + p.stock + ' an stock</div>' +
+      '<div class="ship" data-kr="Voye nan 1–7 jou ouvrab" data-en="Ships in 1–7 business days" data-fr="Expédié sous 1 à 7 jours ouvrables">Voye nan 1–7 jou ouvrab</div>' +
+      '<a class="detail" href="' + href + '" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div></div>';
   }).join('');
   sec.style.display = '';
   if (typeof applyFilters === 'function') applyFilters();
@@ -537,7 +568,7 @@ function djSignupStart(kind, info){
     var shop = document.getElementById('f-s-shop');
     if (!shop || !shop.value.trim()) {
       if (shop) shop.classList.add('bad');
-      djSignupErr(pre, L === 'en' ? "Please write the name of your shop." : "Tanpri ekri non boutik ou a.");
+      djSignupErr(pre, djL3("Tanpri ekri non boutik ou a.", "Please write the name of your shop.", "Veuillez écrire le nom de votre boutique."));
       return;
     }
   }
@@ -545,26 +576,27 @@ function djSignupStart(kind, info){
     var list = djGet('djakout-signups', []);
     list.push({ kind: kind, name: info.name, phone: info.phone, address: info.address, waitlist: true, when: Date.now() });
     djSet('djakout-signups', list);
-    if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + ((L === 'en')
-      ? "Your area is not served yet — your signup is on the waiting list. Djakout Mache will contact you when your area opens."
-      : "Zòn ou a poko nan sèvis la — enskripsyon w sou lis datant la. Djakout Mache ap kontakte w depi zòn ou a louvri.") + '</p>';
+    if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + djL3(
+      "Zòn ou a poko nan sèvis la — enskripsyon w sou lis datant la. Djakout Mache ap kontakte w depi zòn ou a louvri.",
+      "Your area is not served yet — your signup is on the waiting list. Djakout Mache will contact you when your area opens.",
+      "Votre secteur n\u2019est pas encore desservi — votre inscription est sur la liste d\u2019attente. Djakout Mache vous contactera dès l\u2019ouverture de votre secteur.") + '</p>';
     return;
   }
   DJ_PENDING_SIGNUP = { kind: kind, info: info };
-  if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + ((L === 'en') ? "Sending the code by SMS…" : "Nap voye kòd la pa SMS…") + '</p>';
+  if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + djL3("Nap voye kòd la pa SMS…", "Sending the code by SMS…", "Envoi du code par SMS…") + '</p>';
   djApi('/api/auth/request-code', { method: 'POST', timeout: 45000, body: { phone: info.phone, name: info.name } })
     .then(function(r){
       if (!box) return;
       box.innerHTML = '<div style="margin-top:14px"><label style="font-weight:700;font-size:14px">' +
-        ((L === 'en') ? "Code received by SMS:" : "Kòd ou resevwa pa SMS la:") + '</label>' +
+        djL3("Kòd ou resevwa pa SMS la:", "Code received by SMS:", "Code reçu par SMS :") + '</label>' +
         '<input class="dj-phone" id="' + pre + 'code" inputmode="numeric" placeholder="Eg: 123456" style="margin-top:6px">' +
-        (r.devCode ? '<p class="dj-note">' + ((L === 'en') ? "Test version — your code: " : "Vèsyon tès — kòd ou a: ") + '<strong>' + r.devCode + '</strong></p>' : '') +
+        (r.devCode ? '<p class="dj-note">' + djL3("Vèsyon tès — kòd ou a: ", "Test version — your code: ", "Version de test — votre code : ") + '<strong>' + r.devCode + '</strong></p>' : '') +
         '<button class="submit ' + (kind === 'seller' ? 'red' : 'blue') + '" style="margin-top:10px" onclick="djSignupConfirm()">' +
-        ((L === 'en') ? "Confirm and create my account" : "Konfime epi kreye kont mwen") + '</button></div>';
+        djL3("Konfime epi kreye kont mwen", "Confirm and create my account", "Confirmer et créer mon compte") + '</button></div>';
     })
     .catch(function(e){
       if (box) box.innerHTML = '';
-      djSignupErr(pre, (L === 'en') ? ("The connection failed (" + e.message + "). Check your connection and try again.") : ("Koneksyon an echwe (" + e.message + "). Verifye koneksyon w epi reeseye."));
+      djSignupErr(pre, djL3("Koneksyon an echwe (", "The connection failed (", "La connexion a échoué (") + e.message + djL3("). Verifye koneksyon w epi reeseye.", "). Check your connection and try again.", "). Vérifiez votre connexion et réessayez."));
     });
 }
 function djSignupConfirm(){
@@ -574,7 +606,7 @@ function djSignupConfirm(){
   var L = window.DJ_LANG;
   var codeEl = document.getElementById(pre + 'code');
   var code = codeEl ? codeEl.value.trim() : '';
-  if (!code) { djSignupErr(pre, L === 'en' ? "Enter the code you received by SMS." : "Antre kòd ou resevwa pa SMS la."); return; }
+  if (!code) { djSignupErr(pre, djL3("Antre kòd ou resevwa pa SMS la.", "Enter the code you received by SMS.", "Entrez le code reçu par SMS.")); return; }
   djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: info.phone, code: code } })
     .then(function(v){
       djSet('djakout-token', v.token);
@@ -605,7 +637,7 @@ function djSignupConfirm(){
       djSignupDone(kind, info.name, r.welcome);
     })
     .catch(function(e){
-      djSignupErr(pre, e.message || (L === 'en' ? "An error occurred. Please try again." : "Gen yon erè. Reeseye."));
+      djSignupErr(pre, e.message || djL3("Gen yon erè. Reeseye.", "An error occurred. Please try again.", "Une erreur est survenue. Veuillez réessayer."));
     });
 }
 // Inisyalizasyon paj

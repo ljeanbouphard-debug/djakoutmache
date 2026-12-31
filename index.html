@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Djakout Mache — Pwodwi Ayisyen, Livre Ozetazini ak Kanada</title>
-<meta name="description" content="Djakout Mache se mache pwodwi ayisyen an: manba, kafe, pikliz, kasav, chokola ak atizana nan men biznis ayisyen Ozetazini ak Kanada. Peye ak kat (Stripe), livrezon 1–7 jou ouvrab, retou 30 jou.">
-<meta property="og:title" content="Djakout Mache — Pwodwi Ayisyen">
-<meta property="og:description" content="Manba, kafe, pikliz, kasav, chokola ak atizana — pwodwi ayisyen nan men biznis ayisyen Ozetazini ak Kanada. Peye ak kat, livrezon 1–7 jou ouvrab, retou 30 jou.">
+<title data-kr="Djakout Mache — Pwodwi Ayisyen, Livre Ozetazini ak Kanada" data-en="Djakout Mache — Haitian Products, Delivered in the US &amp; Canada" data-fr="Djakout Mache — Produits haïtiens, livrés aux États-Unis et au Canada">Djakout Mache — Pwodwi Ayisyen, Livre Ozetazini ak Kanada</title>
+<meta name="description" content="Djakout Mache se mache pwodwi ayisyen an: manba, kafe, pikliz, kasav, chokola ak atizana nan men biznis ayisyen Ozetazini ak Kanada. Peye ak kat (Stripe), livrezon 1–7 jou ouvrab, retou 30 jou." data-kr="Djakout Mache se mache pwodwi ayisyen an: manba, kafe, pikliz, kasav, chokola ak atizana nan men biznis ayisyen Ozetazini ak Kanada. Peye ak kat (Stripe), livrezon 1–7 jou ouvrab, retou 30 jou." data-en="Djakout Mache is the marketplace for Haitian products: manba, coffee, pikliz, kasav, chocolate and crafts from Haitian businesses in the United States and Canada. Pay by card (Stripe), shipping in 1–7 business days, 30-day returns." data-fr="Djakout Mache est la place de marché pour les produits haïtiens : manba, café, pikliz, kasav, chocolat et artisanat d’entreprises haïtiennes aux États-Unis et au Canada. Payez par carte (Stripe), expédition sous 1 à 7 jours ouvrables, retours sous 30 jours.">
+<meta property="og:title" content="Djakout Mache — Pwodwi Ayisyen" data-kr="Djakout Mache — Pwodwi Ayisyen" data-en="Djakout Mache — Haitian Products" data-fr="Djakout Mache — Produits haïtiens">
+<meta property="og:description" content="Manba, kafe, pikliz, kasav, chokola ak atizana — pwodwi ayisyen nan men biznis ayisyen Ozetazini ak Kanada. Peye ak kat, livrezon 1–7 jou ouvrab, retou 30 jou." data-kr="Manba, kafe, pikliz, kasav, chokola ak atizana — pwodwi ayisyen nan men biznis ayisyen Ozetazini ak Kanada. Peye ak kat, livrezon 1–7 jou ouvrab, retou 30 jou." data-en="Manba, coffee, pikliz, kasav, chocolate and crafts — Haitian products from Haitian businesses in the United States and Canada. Pay by card, shipping in 1–7 business days, 30-day returns." data-fr="Manba, café, pikliz, kasav, chocolat et artisanat — des produits haïtiens d’entreprises haïtiennes aux États-Unis et au Canada. Payez par carte, expédition sous 1 à 7 jours ouvrables, retours sous 30 jours.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://djakoutmache.com/">
 <meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://djakoutmache.com/">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Djakout Mache","url":"https://djakoutmache.com/","logo":"https://djakoutmache.com/assets/djakout-logo-web.jpg","email":"kontak@djakoutmache.com","description":"Online marketplace for Haitian products, sold by Haitian businesses in the United States and Canada."}
 </script>
@@ -22,10 +22,10 @@
 
 <div class="topbar">
   <div class="wrap">
-    <div data-kr="Peman an sekirite ak kat — Stripe · Tout pri an dola ameriken (USD)" data-en="Secure card payments — Stripe · All prices in US dollars (USD)">Peman an sekirite ak kat — Stripe · Tout pri an dola ameriken (USD)</div>
+    <div data-kr="Peman an sekirite ak kat — Stripe · Tout pri an dola ameriken (USD)" data-en="Secure card payments — Stripe · All prices in US dollars (USD)" data-fr="Paiements par carte sécurisés — Stripe · Tous les prix en dollars américains (USD)">Peman an sekirite ak kat — Stripe · Tout pri an dola ameriken (USD)</div>
     <div class="lang">
       <button id="btn-kr" class="active" onclick="setLang('kr')">Kreyòl</button>
-      <button id="btn-en" onclick="setLang('en')">English</button>
+      <button id="btn-en" onclick="setLang('en')">English</button><button id="btn-fr" onclick="setLang('fr')">Français</button>
     </div>
   </div>
 </div>
@@ -36,16 +36,16 @@
       <img src="assets/djakout-badge.png" alt="Djakout">
       <div>
         <div class="name"><span class="n1">DJAKOUT</span><span class="n2">MACHE</span></div>
-        <div class="tag" data-kr="PWODWI AYISYEN" data-en="HAITIAN PRODUCTS">PWODWI AYISYEN</div>
+        <div class="tag" data-kr="PWODWI AYISYEN" data-en="HAITIAN PRODUCTS" data-fr="PRODUITS HAÏTIENS">PWODWI AYISYEN</div>
       </div>
     </a>
     <div class="search">
-      <input id="searchbox" oninput="doSearch()" onkeydown="if(event.key==='Enter'){doSearch();document.getElementById('pwodwi').scrollIntoView()}" data-kr-ph="Chèche manba, kafe, pikliz..." data-en-ph="Search manba, coffee, pikliz..." placeholder="Chèche manba, kafe, pikliz...">
-      <button onclick="doSearch();document.getElementById('pwodwi').scrollIntoView()" data-kr="Chèche" data-en="Search">Chèche</button>
+      <input id="searchbox" oninput="doSearch()" onkeydown="if(event.key==='Enter'){doSearch();document.getElementById('pwodwi').scrollIntoView()}" data-kr-ph="Chèche manba, kafe, pikliz..." data-en-ph="Search manba, coffee, pikliz..." data-fr-ph="Rechercher manba, café, pikliz..." placeholder="Chèche manba, kafe, pikliz...">
+      <button onclick="doSearch();document.getElementById('pwodwi').scrollIntoView()" data-kr="Chèche" data-en="Search" data-fr="Rechercher">Chèche</button>
     </div>
     <div class="hactions">
-      <a class="btn btn-red" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout">Vann sou Djakout</a>
-      <button class="btn btn-ghost" onclick="openAccount()" data-kr="Kont mwen" data-en="My account">Kont mwen</button>
+      <a class="btn btn-red" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
+      <button class="btn btn-ghost" onclick="openAccount()" data-kr="Kont mwen" data-en="My account" data-fr="Mon compte">Kont mwen</button>
       <button class="btn btn-ghost" id="cart-btn" onclick="openCart()">Panyen (0)</button>
     </div>
   </div>
@@ -53,25 +53,25 @@
 
 <nav class="cats">
   <div class="wrap">
-    <a href="#" data-catkey="tout" onclick="return filterCat(this,'tout')" class="on" data-kr="Tout" data-en="All">Tout</a>
-    <a href="#" data-catkey="manba" onclick="return filterCat(this,'manba')" data-kr="Manba" data-en="Manba">Manba</a>
-    <a href="#" data-catkey="kafe" onclick="return filterCat(this,'kafe')" data-kr="Kafe" data-en="Coffee">Kafe</a>
-    <a href="#" data-catkey="sos" onclick="return filterCat(this,'sos')" data-kr="Sòs &amp; Pikliz" data-en="Sauces &amp; Pikliz">Sòs &amp; Pikliz</a>
-    <a href="#" data-catkey="kasav" onclick="return filterCat(this,'kasav')" data-kr="Kasav &amp; Farin" data-en="Kasav &amp; Flours">Kasav &amp; Farin</a>
-    <a href="#" data-catkey="chokola" onclick="return filterCat(this,'chokola')" data-kr="Chokola" data-en="Chocolate">Chokola</a>
-    <a href="#" data-catkey="manje" onclick="return filterCat(this,'manje')" data-kr="Manje &amp; Epis" data-en="Food &amp; Spices">Manje &amp; Epis</a>
-    <a href="#" data-catkey="atizana" onclick="return filterCat(this,'atizana')" data-kr="Atizana" data-en="Art &amp; Crafts">Atizana</a>
+    <a href="#" data-catkey="tout" onclick="return filterCat(this,'tout')" class="on" data-kr="Tout" data-en="All" data-fr="Tout">Tout</a>
+    <a href="#" data-catkey="manba" onclick="return filterCat(this,'manba')" data-kr="Manba" data-en="Manba" data-fr="Manba">Manba</a>
+    <a href="#" data-catkey="kafe" onclick="return filterCat(this,'kafe')" data-kr="Kafe" data-en="Coffee" data-fr="Café">Kafe</a>
+    <a href="#" data-catkey="sos" onclick="return filterCat(this,'sos')" data-kr="Sòs &amp; Pikliz" data-en="Sauces &amp; Pikliz" data-fr="Sauces et pikliz">Sòs &amp; Pikliz</a>
+    <a href="#" data-catkey="kasav" onclick="return filterCat(this,'kasav')" data-kr="Kasav &amp; Farin" data-en="Kasav &amp; Flours" data-fr="Kasav et farines">Kasav &amp; Farin</a>
+    <a href="#" data-catkey="chokola" onclick="return filterCat(this,'chokola')" data-kr="Chokola" data-en="Chocolate" data-fr="Chocolat">Chokola</a>
+    <a href="#" data-catkey="manje" onclick="return filterCat(this,'manje')" data-kr="Manje &amp; Epis" data-en="Food &amp; Spices" data-fr="Alimentation et épices">Manje &amp; Epis</a>
+    <a href="#" data-catkey="atizana" onclick="return filterCat(this,'atizana')" data-kr="Atizana" data-en="Art &amp; Crafts" data-fr="Artisanat">Atizana</a>
   </div>
 </nav>
 
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1 data-kr="Gou lakay, <span class='rd'>livre lakay ou.</span>" data-en="The taste of home, <span class='rd'>delivered to your door.</span>">Gou lakay, <span class="rd">livre lakay ou.</span></h1>
-      <p data-kr="Djakout Mache se mache pou pwodwi ayisyen yo: manba, kafe, pikliz, kasav, chokola ak atizana, soti nan biznis ayisyen Ozetazini ak Kanada. Peye ak kat, epi vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Si ou pa satisfè, ou gen 30 jou pou w retounen l." data-en="Djakout Mache is the marketplace for Haitian products: manba, coffee, pikliz, kasav, chocolate and crafts, from Haitian businesses in the United States and Canada. Pay by card, and the seller ships your order within 1 to 7 business days. If something isn't right, you have 30 days to return it.">Djakout Mache se mache pou pwodwi ayisyen yo: manba, kafe, pikliz, kasav, chokola ak atizana, soti nan biznis ayisyen Ozetazini ak Kanada. Peye ak kat, epi vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Si ou pa satisfè, ou gen 30 jou pou w retounen l.</p>
+      <h1 data-kr="Gou lakay, <span class='rd'>livre lakay ou.</span>" data-en="The taste of home, <span class='rd'>delivered to your door.</span>" data-fr="Gou lakay, <span class='rd'>livre lakay ou.</span>">Gou lakay, <span class="rd">livre lakay ou.</span></h1>
+      <p data-kr="Djakout Mache se mache pou pwodwi ayisyen yo: manba, kafe, pikliz, kasav, chokola ak atizana, soti nan biznis ayisyen Ozetazini ak Kanada. Peye ak kat, epi vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Si ou pa satisfè, ou gen 30 jou pou w retounen l." data-en="Djakout Mache is the marketplace for Haitian products: manba, coffee, pikliz, kasav, chocolate and crafts, from Haitian businesses in the United States and Canada. Pay by card, and the seller ships your order within 1 to 7 business days. If something isn't right, you have 30 days to return it." data-fr="Djakout Mache est la place de marché pour les produits haïtiens : manba, café, pikliz, kasav, chocolat et artisanat, proposés par des entreprises haïtiennes aux États-Unis et au Canada. Payez par carte, et le vendeur expédie votre commande sous 1 à 7 jours ouvrables. Si un produit ne vous convient pas, vous avez 30 jours pour le retourner.">Djakout Mache se mache pou pwodwi ayisyen yo: manba, kafe, pikliz, kasav, chokola ak atizana, soti nan biznis ayisyen Ozetazini ak Kanada. Peye ak kat, epi vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Si ou pa satisfè, ou gen 30 jou pou w retounen l.</p>
       <div class="ctas">
-        <a class="btn btn-red btn-big" href="#pwodwi" data-kr="Kòmanse achte" data-en="Start shopping">Kòmanse achte</a>
-        <a class="btn btn-outline-w btn-big" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout">Vann sou Djakout</a>
+        <a class="btn btn-red btn-big" href="#pwodwi" data-kr="Kòmanse achte" data-en="Start shopping" data-fr="Commencer mes achats">Kòmanse achte</a>
+        <a class="btn btn-outline-w btn-big" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
       </div>
     </div>
     <div class="hero-card"><img src="assets/djakout-logo-web.jpg" alt="Djakout — Pwodwi Ayisyen"></div>
@@ -80,10 +80,10 @@
 
 <div class="paystrip">
   <div class="wrap">
-    <span class="big" data-kr="Peye ak:" data-en="Pay with:">Peye ak:</span>
-    <span class="sub" data-kr="Kat kredi / debi — Stripe" data-en="Credit / debit card — Stripe">Kat kredi / debi — Stripe</span>
+    <span class="big" data-kr="Peye ak:" data-en="Pay with:" data-fr="Payez avec :">Peye ak:</span>
+    <span class="sub" data-kr="Kat kredi / debi — Stripe" data-en="Credit / debit card — Stripe" data-fr="Carte de crédit / débit — Stripe">Kat kredi / debi — Stripe</span>
     <span class="sep">•</span>
-    <span class="sub" data-kr="tout pri an dola ameriken (USD), san frè kache" data-en="all prices in US dollars (USD), no hidden fees">tout pri an dola ameriken (USD), san frè kache</span>
+    <span class="sub" data-kr="tout pri an dola ameriken (USD), san frè kache" data-en="all prices in US dollars (USD), no hidden fees" data-fr="tous les prix en dollars américains (USD), sans frais cachés">tout pri an dola ameriken (USD), san frè kache</span>
   </div>
 </div>
 
@@ -91,18 +91,18 @@
   <div class="wrap">
     <div class="item">
       <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E3A8C" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <div><h3 data-kr="Peman an sekirite" data-en="Secure payments">Peman an sekirite</h3>
-      <p data-kr="Ou peye ak kat kredi oswa debi, atravè Stripe. Tout pri an dola ameriken (USD), san frè kache." data-en="You pay by credit or debit card, through Stripe. All prices are in US dollars (USD), with no hidden fees.">Ou peye ak kat kredi oswa debi, atravè Stripe. Tout pri an dola ameriken (USD), san frè kache.</p></div>
+      <div><h3 data-kr="Peman an sekirite" data-en="Secure payments" data-fr="Paiements sécurisés">Peman an sekirite</h3>
+      <p data-kr="Ou peye ak kat kredi oswa debi, atravè Stripe. Tout pri an dola ameriken (USD), san frè kache." data-en="You pay by credit or debit card, through Stripe. All prices are in US dollars (USD), with no hidden fees." data-fr="Vous payez par carte de crédit ou de débit, via Stripe. Tous les prix sont en dollars américains (USD), sans frais cachés.">Ou peye ak kat kredi oswa debi, atravè Stripe. Tout pri an dola ameriken (USD), san frè kache.</p></div>
     </div>
     <div class="item">
       <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E3A8C" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div>
-      <div><h3 data-kr="Vandè ayisyen verifye" data-en="Verified Haitian sellers">Vandè ayisyen verifye</h3>
-      <p data-kr="Chak vandè se yon biznis ayisyen Ozetazini oswa Kanada; ekip nou an verifye l anvan boutik la louvri." data-en="Every seller is a Haitian business in the United States or Canada; our team checks them before their shop opens.">Chak vandè se yon biznis ayisyen Ozetazini oswa Kanada; ekip nou an verifye l anvan boutik la louvri.</p></div>
+      <div><h3 data-kr="Vandè ayisyen verifye" data-en="Verified Haitian sellers" data-fr="Vendeurs haïtiens vérifiés">Vandè ayisyen verifye</h3>
+      <p data-kr="Chak vandè se yon biznis ayisyen Ozetazini oswa Kanada; ekip nou an verifye l anvan boutik la louvri." data-en="Every seller is a Haitian business in the United States or Canada; our team checks them before their shop opens." data-fr="Chaque vendeur est une entreprise haïtienne aux États-Unis ou au Canada ; notre équipe le vérifie avant l'ouverture de sa boutique.">Chak vandè se yon biznis ayisyen Ozetazini oswa Kanada; ekip nou an verifye l anvan boutik la louvri.</p></div>
     </div>
     <div class="item">
       <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E3A8C" stroke-width="2"><path d="M3 16V8l6-4h6l6 8v4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6"/></svg></div>
-      <div><h3 data-kr="Livrezon 1–7 jou, retou 30 jou" data-en="Ships in 1–7 days, 30-day returns">Livrezon 1–7 jou, retou 30 jou</h3>
-      <p data-kr="Vandè yo voye kòmand yo nan 1 a 7 jou ouvrab. Si pwodwi a pa bon pou ou, ou gen 30 jou pou w retounen l." data-en="Sellers ship orders within 1 to 7 business days. If a product isn't right for you, you have 30 days to return it.">Vandè yo voye kòmand yo nan 1 a 7 jou ouvrab. Si pwodwi a pa bon pou ou, ou gen 30 jou pou w retounen l.</p></div>
+      <div><h3 data-kr="Livrezon 1–7 jou, retou 30 jou" data-en="Ships in 1–7 days, 30-day returns" data-fr="Expédition sous 1 à 7 jours, retours sous 30 jours">Livrezon 1–7 jou, retou 30 jou</h3>
+      <p data-kr="Vandè yo voye kòmand yo nan 1 a 7 jou ouvrab. Si pwodwi a pa bon pou ou, ou gen 30 jou pou w retounen l." data-en="Sellers ship orders within 1 to 7 business days. If a product isn't right for you, you have 30 days to return it." data-fr="Les vendeurs expédient les commandes sous 1 à 7 jours ouvrables. Si un produit ne vous convient pas, vous avez 30 jours pour le retourner.">Vandè yo voye kòmand yo nan 1 a 7 jou ouvrab. Si pwodwi a pa bon pou ou, ou gen 30 jou pou w retounen l.</p></div>
     </div>
   </div>
 </div>
@@ -110,151 +110,198 @@
 
 <section class="vision" id="konsenan">
   <div class="wrap">
-    <h2 data-kr="Yon vitrin pou pwodwi ayisyen yo" data-en="A showcase for Haitian products">Yon vitrin pou pwodwi ayisyen yo</h2>
-    <p data-kr="Nou kreye Djakout Mache pou yon sèl rezon: bay pwodwi ayisyen yo plas yo merite. Manba, kafe mòn nou yo, pikliz, kasav, chokola, atizana — tout fèt oswa vann pa biznis ayisyen isit Ozetazini ak Kanada, pou dyaspora a ak tout moun ki renmen gou lakay." data-en="We built Djakout Mache for one reason: to give Haitian products the place they deserve. Manba, our mountain coffee, pikliz, kasav, chocolate, crafts — all made or sold by Haitian businesses here in the United States and Canada, for the diaspora and everyone who loves the taste of home.">Nou kreye Djakout Mache pou yon sèl rezon: bay pwodwi ayisyen yo plas yo merite. Manba, kafe mòn nou yo, pikliz, kasav, chokola, atizana — tout fèt oswa vann pa biznis ayisyen isit Ozetazini ak Kanada, pou dyaspora a ak tout moun ki renmen gou lakay.</p>
-    <p class="wait" data-kr="Ou vann pwodwi ayisyen epi w vle boutik ou parèt isit la? Ekri nou nan kontak@djakoutmache.com — n ap ede w kòmanse." data-en="You sell Haitian products and want your shop here? Email us at kontak@djakoutmache.com — we will help you get started.">Ou vann pwodwi ayisyen epi w vle boutik ou parèt isit la? Ekri nou nan kontak@djakoutmache.com — n ap ede w kòmanse.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <h2 class="sec" data-kr="Kijan li mache" data-en="How it works">Kijan li mache</h2>
-    <div class="secbar"></div>
-    <p class="secsub" data-kr="Twa etap senp — depi telefòn ou oswa òdinatè w, nenpòt kote Ozetazini ak Kanada." data-en="Three simple steps — from your phone or computer, anywhere in the US and Canada.">Twa etap senp — depi telefòn ou oswa òdinatè w, nenpòt kote Ozetazini ak Kanada.</p>
-    <div class="steps">
-      <div class="step"><div class="num">1</div>
-        <h3 data-kr="Chwazi pwodwi w" data-en="Choose your products">Chwazi pwodwi w</h3>
-        <p data-kr="Manba, kafe, pikliz, kasav, chokola, atizana — tout soti nan men biznis ayisyen Ozetazini ak Kanada." data-en="Manba, coffee, pikliz, kasav, chocolate, crafts — all from Haitian businesses in the US and Canada.">Manba, kafe, pikliz, kasav, chokola, atizana — tout soti nan men biznis ayisyen Ozetazini ak Kanada.</p></div>
-      <div class="step"><div class="num">2</div>
-        <h3 data-kr="Peye ak kat ou" data-en="Pay by card">Peye ak kat ou</h3>
-        <p data-kr="Peman an fèt ak Stripe, an dola ameriken. Pri livrezon an parèt anvan w peye — san frè kache." data-en="Payment is made through Stripe, in US dollars. The shipping cost is shown before you pay — no hidden fees.">Peman an fèt ak Stripe, an dola ameriken. Pri livrezon an parèt anvan w peye — san frè kache.</p></div>
-      <div class="step"><div class="num">3</div>
-        <h3 data-kr="Resevwa l lakay ou" data-en="Get it at your door">Resevwa l lakay ou</h3>
-        <p data-kr="Vandè a voye pake a nan 1 a 7 jou ouvrab. Ou pa satisfè? Ou gen 30 jou pou w retounen pwodwi a." data-en="The seller ships your package within 1 to 7 business days. Not satisfied? You have 30 days to return the product.">Vandè a voye pake a nan 1 a 7 jou ouvrab. Ou pa satisfè? Ou gen 30 jou pou w retounen pwodwi a.</p></div>
+    <h2 data-kr="Yon vitrin pou pwodwi ayisyen yo" data-en="A showcase for Haitian products" data-fr="Une vitrine pour les produits haïtiens">Yon vitrin pou pwodwi ayisyen yo</h2>
+    <p data-kr="Nou kreye Djakout Mache pou yon sèl rezon: bay pwodwi ayisyen yo plas yo merite. Manba, kafe mòn nou yo, pikliz, kasav, chokola, atizana — tout fèt oswa vann pa biznis ayisyen isit Ozetazini ak Kanada, pou dyaspora a ak tout moun ki renmen gou lakay." data-en="We built Djakout Mache for one reason: to give Haitian products the place they deserve. Manba, our mountain coffee, pikliz, kasav, chocolate, crafts — all made or sold by Haitian businesses here in the United States and Canada, for the diaspora and everyone who loves the taste of home." data-fr="Nous avons créé Djakout Mache pour une seule raison : donner aux produits haïtiens la place qu'ils méritent. Manba, le café de nos montagnes, pikliz, kasav, chocolat, artisanat — tous fabriqués ou vendus par des entreprises haïtiennes ici, aux États-Unis et au Canada, pour la diaspora et pour tous ceux qui aiment le goût de chez nous.">Nou kreye Djakout Mache pou yon sèl rezon: bay pwodwi ayisyen yo plas yo merite. Manba, kafe mòn nou yo, pikliz, kasav, chokola, atizana — tout fèt oswa vann pa biznis ayisyen isit Ozetazini ak Kanada, pou dyaspora a ak tout moun ki renmen gou lakay.</p>
+    <p class="wait" data-kr="Ou vann pwodwi ayisyen epi w vle boutik ou parèt isit la? Ekri nou nan kontak@djakoutmache.com — n ap ede w kòmanse." data-en="You sell Haitian products and want your shop here? Email us at kontak@djakoutmache.com — we will help you get started." data-fr="Vous vendez des produits haïtiens et vous voulez votre boutique ici ? Écrivez-nous à kontak@djakoutmache.com — nous vous aiderons à démarrer.">Ou vann pwodwi ayisyen epi w vle boutik ou parèt isit la? Ekri nou nan kontak@djakoutmache.com — n ap ede w kòmanse.</p>
+    <div class="cta-row">
+      <a class="btn btn-red" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
+      <a class="btn btn-ghost" href="#pwodwi" data-kr="Achte pwodwi" data-en="Shop products" data-fr="Voir les produits">Achte pwodwi</a>
     </div>
   </div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <h2 class="sec" data-kr="Yon acha, chif pa chif" data-en="One purchase, number by number">Yon acha, chif pa chif</h2>
+    <h2 class="sec" data-kr="Kijan li mache" data-en="How it works" data-fr="Comment ça marche">Kijan li mache</h2>
     <div class="secbar"></div>
-    <p class="secsub" data-kr="Egzanp: ou achte yon manba pike a $12.99, livrezon $5.99. Men egzakteman kote chak dola ale:" data-en="Example: you buy a manba for $12.99, shipping $5.99. Here is exactly where every dollar goes:">Egzanp: ou achte yon manba pike a $12.99, livrezon $5.99. Men egzakteman kote chak dola ale:</p>
+    <p class="secsub" data-kr="Kat etap senp — depi telefòn ou oswa òdinatè w, nenpòt kote Ozetazini ak Kanada." data-en="Four simple steps — from your phone or computer, anywhere in the US and Canada." data-fr="Quatre étapes simples — depuis votre téléphone ou votre ordinateur, partout aux États-Unis et au Canada.">Kat etap senp — depi telefòn ou oswa òdinatè w, nenpòt kote Ozetazini ak Kanada.</p>
+    <div class="steps four">
+      <div class="step"><div class="num">1</div>
+        <h3 data-kr="Chwazi pwodwi w" data-en="Choose your products" data-fr="Choisissez vos produits">Chwazi pwodwi w</h3>
+        <p data-kr="Manba, kafe, pikliz, kasav, chokola, atizana — tout soti nan men biznis ayisyen Ozetazini ak Kanada." data-en="Manba, coffee, pikliz, kasav, chocolate, crafts — all from Haitian businesses in the US and Canada." data-fr="Manba, café, pikliz, kasav, chocolat, artisanat — tous offerts par des entreprises haïtiennes aux États-Unis et au Canada.">Manba, kafe, pikliz, kasav, chokola, atizana — tout soti nan men biznis ayisyen Ozetazini ak Kanada.</p></div>
+      <div class="step"><div class="num">2</div>
+        <h3 data-kr="Peye ak kat ou" data-en="Pay by card" data-fr="Payez par carte">Peye ak kat ou</h3>
+        <p data-kr="Peman an fèt ak Stripe, an dola ameriken. Pri livrezon an parèt anvan w peye — san frè kache." data-en="Payment is made through Stripe, in US dollars. The shipping cost is shown before you pay — no hidden fees." data-fr="Le paiement se fait via Stripe, en dollars américains. Les frais de livraison sont affichés avant le paiement — sans frais cachés.">Peman an fèt ak Stripe, an dola ameriken. Pri livrezon an parèt anvan w peye — san frè kache.</p></div>
+      <div class="step"><div class="num">3</div>
+        <h3 data-kr="Vandè a voye l, ou swiv pake w" data-en="The seller ships it, you track your package" data-fr="Le vendeur l'expédie, vous suivez votre colis">Vandè a voye l, ou swiv pake w</h3>
+        <p data-kr="Vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Ou resevwa nimewo swivi a epi w ka suiv pake a jouk li rive." data-en="The seller ships your order within 1 to 7 business days. You receive the tracking number and can follow your package until it arrives." data-fr="Le vendeur expédie votre commande sous 1 à 7 jours ouvrables. Vous recevez le numéro de suivi et vous pouvez suivre votre colis jusqu'à sa livraison.">Vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Ou resevwa nimewo swivi a epi w ka suiv pake a jouk li rive.</p></div>
+      <div class="step"><div class="num">4</div>
+        <h3 data-kr="Livre lakay ou — retou 30 jou" data-en="Delivered to your door — 30-day returns" data-fr="Livré chez vous — retours sous 30 jours">Livre lakay ou — retou 30 jou</h3>
+        <p data-kr="Pake a rive lakay ou. Si w pa satisfè, ou gen 30 jou pou w retounen pwodwi a epi w resevwa lajan w." data-en="Your package arrives at your door. If you are not satisfied, you have 30 days to return the product and get your money back." data-fr="Votre colis arrive chez vous. Si vous n'êtes pas satisfait, vous avez 30 jours pour retourner le produit et obtenir un remboursement.">Pake a rive lakay ou. Si w pa satisfè, ou gen 30 jou pou w retounen pwodwi a epi w resevwa lajan w.</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-red" href="#pwodwi" data-kr="Achte pwodwi" data-en="Shop products" data-fr="Voir les produits">Achte pwodwi</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="vann">
+  <div class="wrap">
+    <h2 class="sec" data-kr="Vann sou Djakout — kijan li mache" data-en="Selling on Djakout — how it works" data-fr="Vendre sur Djakout — comment ça marche">Vann sou Djakout — kijan li mache</h2>
+    <div class="secbar"></div>
+    <p class="secsub" data-kr="Ou se yon biznis ayisyen Ozetazini oswa Kanada? Men egzakteman sa w gen pou w fè, etap pa etap:" data-en="Are you a Haitian business in the US or Canada? Here is exactly what to do, step by step:" data-fr="Vous êtes une entreprise haïtienne aux États-Unis ou au Canada ? Voici exactement ce qu'il faut faire, étape par étape :">Ou se yon biznis ayisyen Ozetazini oswa Kanada? Men egzakteman sa w gen pou w fè, etap pa etap:</p>
+    <div class="steps four">
+      <div class="step"><div class="num">1</div>
+        <h3 data-kr="Kreye kont vandè ou" data-en="Create your seller account" data-fr="Créez votre compte vendeur">Kreye kont vandè ou</h3>
+        <p data-kr="Enskri gratis nan kèk minit. Ekip nou an verifye biznis ou a anvan boutik ou a louvri." data-en="Sign up free in a few minutes. Our team verifies your business before your shop opens." data-fr="Inscrivez-vous gratuitement en quelques minutes. Notre équipe vérifie votre entreprise avant l'ouverture de votre boutique.">Enskri gratis nan kèk minit. Ekip nou an verifye biznis ou a anvan boutik ou a louvri.</p></div>
+      <div class="step"><div class="num">2</div>
+        <h3 data-kr="Konekte epi aktive Stripe ou" data-en="Connect and activate your Stripe" data-fr="Connectez et activez votre compte Stripe">Konekte epi aktive Stripe ou</h3>
+        <p data-kr="Se sèl kondisyon an: Stripe ou a dwe konekte epi aktive anvan w ka pibliye pwodwi. Se la tou lajan w ap ale." data-en="It is the only requirement: your Stripe must be connected and activated before you can publish products. It is also where your money goes." data-fr="C'est la seule condition : votre compte Stripe doit être connecté et activé avant de pouvoir publier des produits. C'est aussi là que votre argent est versé.">Se sèl kondisyon an: Stripe ou a dwe konekte epi aktive anvan w ka pibliye pwodwi. Se la tou lajan w ap ale.</p></div>
+      <div class="step"><div class="num">3</div>
+        <h3 data-kr="Pibliye pwodwi w yo — gratis" data-en="Publish your products — free" data-fr="Publiez vos produits — gratuitement">Pibliye pwodwi w yo — gratis</h3>
+        <p data-kr="Mete foto, pri ak deskripsyon. Zewo frè pou liste, zewo frè chak mwa." data-en="Add photos, prices and descriptions. Zero listing fees, zero monthly fees." data-fr="Ajoutez photos, prix et descriptions. Zéro frais de mise en vente, zéro frais mensuels.">Mete foto, pri ak deskripsyon. Zewo frè pou liste, zewo frè chak mwa.</p></div>
+      <div class="step"><div class="num">4</div>
+        <h3 data-kr="Vann, voye, kenbe 90%" data-en="Sell, ship, keep 90%" data-fr="Vendez, expédiez, gardez 90 %">Vann, voye, kenbe 90%</h3>
+        <p data-kr="Depi yon kòmand antre, voye l nan 1 a 7 jou ouvrab. Stripe peye w dirèkteman — ou kenbe 90% sou chak vant." data-en="When an order comes in, ship it within 1 to 7 business days. Stripe pays you directly — you keep 90% of every sale." data-fr="Dès qu'une commande arrive, expédiez-la sous 1 à 7 jours ouvrables. Stripe vous paie directement — vous gardez 90 % de chaque vente.">Depi yon kòmand antre, voye l nan 1 a 7 jou ouvrab. Stripe peye w dirèkteman — ou kenbe 90% sou chak vant.</p></div>
+    </div>
+    <div class="feesbox" data-kr="Frè yo, klè epi senp: louvri yon boutik = gratis · liste pwodwi = gratis · frè chak mwa = zewo · Djakout pran 10% sèlman lè w vann." data-en="The fees, plain and simple: opening a shop = free · listing products = free · monthly fees = zero · Djakout takes 10% only when you sell." data-fr="Les frais, simplement : ouvrir une boutique : gratuit · mettre des produits en vente : gratuit · frais mensuels : zéro · Djakout ne prend que 10 % du sous-total des produits, seulement lorsque vous vendez.">Frè yo, klè epi senp: louvri yon boutik = gratis · liste pwodwi = gratis · frè chak mwa = zewo · Djakout pran 10% sèlman lè w vann.</div>
+    <div class="cta-row">
+      <a class="btn btn-red btn-big" href="enskri.html" data-kr="Louvri boutik ou — gratis" data-en="Open your shop — free" data-fr="Ouvrez votre boutique — gratuitement">Louvri boutik ou — gratis</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="sec" data-kr="Yon acha, chif pa chif" data-en="One purchase, number by number" data-fr="Un achat, chiffre par chiffre">Yon acha, chif pa chif</h2>
+    <div class="secbar"></div>
+    <p class="secsub" data-kr="Egzanp: ou achte yon manba pike a $12.99, livrezon $5.99. Men egzakteman kote chak dola ale:" data-en="Example: you buy a manba for $12.99, shipping $5.99. Here is exactly where every dollar goes:" data-fr="Exemple : vous achetez un manba à $12.99, livraison $5.99. Voici exactement où va chaque dollar :">Egzanp: ou achte yon manba pike a $12.99, livrezon $5.99. Men egzakteman kote chak dola ale:</p>
     <div class="money">
       <div>
-        <h3 data-kr="Sa w peye kounya" data-en="What you pay now">Sa w peye kounya</h3>
-        <div class="row"><span data-kr="Pri pwodwi a" data-en="Product price">Pri pwodwi a</span><span>$12.99</span></div>
-        <div class="row"><span data-kr="Livrezon" data-en="Shipping">Livrezon</span><span>$5.99</span></div>
-        <div class="row total"><span data-kr="TOTAL ou peye" data-en="TOTAL you pay">TOTAL ou peye</span><span>$18.98</span></div>
+        <h3 data-kr="Sa w peye kounya" data-en="What you pay now" data-fr="Ce que vous payez maintenant">Sa w peye kounya</h3>
+        <div class="row"><span data-kr="Pri pwodwi a" data-en="Product price" data-fr="Prix du produit">Pri pwodwi a</span><span>$12.99</span></div>
+        <div class="row"><span data-kr="Livrezon" data-en="Shipping" data-fr="Livraison">Livrezon</span><span>$5.99</span></div>
+        <div class="row total"><span data-kr="TOTAL ou peye" data-en="TOTAL you pay" data-fr="TOTAL à payer">TOTAL ou peye</span><span>$18.98</span></div>
       </div>
       <div>
-        <h3 data-kr="Sa k pase apre" data-en="What happens next">Sa k pase apre</h3>
-        <p class="after" data-kr="Vandè a resevwa <strong>$11.69</strong> (90% pri pwodwi a) atravè Stripe. Djakout kenbe <strong>$1.30</strong> (komisyon 10% sou pri pwodwi a sèlman). Frè livrezon an sèvi pou voye pake a ba ou." data-en="The seller receives <strong>$11.69</strong> (90% of the product price) through Stripe. Djakout keeps <strong>$1.30</strong> (a 10% commission on the product price only). The shipping fee pays to send the package to you.">Vandè a resevwa <strong>$11.69</strong> (90% pri pwodwi a) atravè Stripe. Djakout kenbe <strong>$1.30</strong> (komisyon 10% sou pri pwodwi a sèlman). Frè livrezon an sèvi pou voye pake a ba ou.</p>
+        <h3 data-kr="Sa k pase apre" data-en="What happens next" data-fr="Ce qui se passe ensuite">Sa k pase apre</h3>
+        <p class="after" data-kr="Vandè a resevwa <strong>$11.69</strong> (90% pri pwodwi a) atravè Stripe. Djakout kenbe <strong>$1.30</strong> (komisyon 10% sou pri pwodwi a sèlman). Frè livrezon an sèvi pou voye pake a ba ou." data-en="The seller receives <strong>$11.69</strong> (90% of the product price) through Stripe. Djakout keeps <strong>$1.30</strong> (a 10% commission on the product price only). The shipping fee pays to send the package to you." data-fr="Le vendeur reçoit <strong>$11.69</strong> (90 % du prix du produit) via Stripe. Djakout conserve <strong>$1.30</strong> (une commission de 10 % sur le prix du produit seulement). Les frais de livraison servent à vous envoyer le colis.">Vandè a resevwa <strong>$11.69</strong> (90% pri pwodwi a) atravè Stripe. Djakout kenbe <strong>$1.30</strong> (komisyon 10% sou pri pwodwi a sèlman). Frè livrezon an sèvi pou voye pake a ba ou.</p>
       </div>
-      <div class="guarantee" data-kr="Retou 30 jou: si pwodwi a pa koresponn ak deskripsyon an oswa ou pa satisfè, ou ka retounen l nan 30 jou apre livrezon an epi w resevwa lajan w." data-en="30-day returns: if the product does not match its description or you are not satisfied, you can return it within 30 days of delivery and get your money back.">Retou 30 jou: si pwodwi a pa koresponn ak deskripsyon an oswa ou pa satisfè, ou ka retounen l nan 30 jou apre livrezon an epi w resevwa lajan w.</div>
+      <div class="guarantee" data-kr="Retou 30 jou: si pwodwi a pa koresponn ak deskripsyon an oswa ou pa satisfè, ou ka retounen l nan 30 jou apre livrezon an epi w resevwa lajan w." data-en="30-day returns: if the product does not match its description or you are not satisfied, you can return it within 30 days of delivery and get your money back." data-fr="Retours sous 30 jours : si le produit ne correspond pas à sa description ou si vous n'êtes pas satisfait, vous pouvez le retourner dans les 30 jours suivant la livraison et être remboursé.">Retou 30 jou: si pwodwi a pa koresponn ak deskripsyon an oswa ou pa satisfè, ou ka retounen l nan 30 jou apre livrezon an epi w resevwa lajan w.</div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-red" href="#pwodwi" data-kr="Achte pwodwi" data-en="Shop products" data-fr="Voir les produits">Achte pwodwi</a>
+      <a class="btn btn-ghost" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
     </div>
   </div>
 </section>
 
 <section class="block" id="dj-live-sec" style="display:none">
   <div class="wrap">
-    <h2 class="sec" data-kr="Pwodwi vandè verifye yo" data-en="Products from verified sellers">Pwodwi vandè verifye yo</h2>
+    <h2 class="sec" data-kr="Pwodwi vandè verifye yo" data-en="Products from verified sellers" data-fr="Produits de vendeurs vérifiés">Pwodwi vandè verifye yo</h2>
     <div class="secbar"></div>
-    <p class="secsub" data-kr="Vrè pwodwi nan men vandè Djakout Mache verifye yo — peye ak kat, vandè a voye l nan 1–7 jou ouvrab, retou 30 jou." data-en="Real products from verified Djakout Mache sellers — pay by card, the seller ships within 1–7 business days, 30-day returns.">Vrè pwodwi nan men vandè Djakout Mache verifye yo — peye ak kat, vandè a voye l nan 1–7 jou ouvrab, retou 30 jou.</p>
+    <p class="secsub" data-kr="Vrè pwodwi nan men vandè Djakout Mache verifye yo — peye ak kat, vandè a voye l nan 1–7 jou ouvrab, retou 30 jou." data-en="Real products from verified Djakout Mache sellers — pay by card, the seller ships within 1–7 business days, 30-day returns." data-fr="De vrais produits de vendeurs Djakout Mache vérifiés — payez par carte, le vendeur expédie sous 1 à 7 jours ouvrables, retours sous 30 jours.">Vrè pwodwi nan men vandè Djakout Mache verifye yo — peye ak kat, vandè a voye l nan 1–7 jou ouvrab, retou 30 jou.</p>
     <div class="grid" id="dj-live-grid"></div>
   </div>
 </section>
 
 <section class="block" id="pwodwi">
   <div class="wrap">
-    <h2 class="sec" data-kr="Pwodwi popilè" data-en="Popular products">Pwodwi popilè</h2>
+    <h2 class="sec" data-kr="Pwodwi popilè" data-en="Popular products" data-fr="Produits populaires">Pwodwi popilè</h2>
     <div class="secbar"></div>
-    <p class="secsub" data-kr="Egzanp pwodwi ayisyen w ap jwenn sou Djakout Mache. Pri an dola ameriken (USD). Vandè yo ap ouvri boutik yo byento." data-en="Examples of the Haitian products you will find on Djakout Mache. Prices in US dollars (USD). Sellers are opening their shops soon.">Egzanp pwodwi ayisyen w ap jwenn sou Djakout Mache. Pri an dola ameriken (USD). Vandè yo ap ouvri boutik yo byento.</p>
+    <p class="secsub" data-kr="Egzanp pwodwi ayisyen w ap jwenn sou Djakout Mache. Pri an dola ameriken (USD). Vandè yo ap ouvri boutik yo byento." data-en="Examples of the Haitian products you will find on Djakout Mache. Prices in US dollars (USD). Sellers are opening their shops soon." data-fr="Exemples de produits haïtiens que vous trouverez sur Djakout Mache. Prix en dollars américains (USD). Les vendeurs ouvrent leurs boutiques bientôt.">Egzanp pwodwi ayisyen w ap jwenn sou Djakout Mache. Pri an dola ameriken (USD). Vandè yo ap ouvri boutik yo byento.</p>
     <div class="grid">
       <div class="card" data-cat="manba" data-search="manba pike pistach peanut butter spicy">
-        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE">EGZANP</span><a href="produit-manba.html"></a><img class="cover" src="assets/prod-manba.jpg" alt="Manba pike"></div>
-        <div class="body"><h3 data-kr="Manba pike" data-en="Manba (Spicy Peanut Butter)"><a class="cardtitle" href="produit-manba.html">Manba pike</a></h3>
+        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE" data-fr="EXEMPLE">EGZANP</span><a href="produit-manba.html"></a><img class="cover" src="assets/prod-manba.jpg" alt="Manba pike"></div>
+        <div class="body"><h3 data-kr="Manba pike" data-en="Manba (Spicy Peanut Butter)" data-fr="Manba (beurre d'arachide épicé)"><a class="cardtitle" href="produit-manba.html">Manba pike</a></h3>
         <div class="price">$12.99</div>
-        <div class="seller" data-kr="Pwodwi ayisyen · Manba" data-en="Haitian product · Manba">Pwodwi ayisyen · Manba</div>
-        <div class="ship" data-kr="Livrezon: $5.99 · 1–7 jou ouvrab" data-en="Shipping: $5.99 · 1–7 business days">Livrezon: $5.99 · 1–7 jou ouvrab</div>
-        <a class="detail" href="produit-manba.html" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div>
+        <div class="seller" data-kr="Pwodwi ayisyen · Manba" data-en="Haitian product · Manba" data-fr="Produit haïtien · Manba">Pwodwi ayisyen · Manba</div>
+        <div class="ship" data-kr="Livrezon: $5.99 · 1–7 jou ouvrab" data-en="Shipping: $5.99 · 1–7 business days" data-fr="Livraison : $5.99 · 1 à 7 jours ouvrables">Livrezon: $5.99 · 1–7 jou ouvrab</div>
+        <a class="detail" href="produit-manba.html" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div>
       </div>
       <div class="card" data-cat="kafe" data-search="kafe ayisyen coffee haitian grenn">
-        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE">EGZANP</span><a href="produit-kafe.html"></a><img class="cover" src="assets/prod-kafe.jpg" alt="Kafe ayisyen"></div>
-        <div class="body"><h3 data-kr="Kafe ayisyen" data-en="Haitian Coffee"><a class="cardtitle" href="produit-kafe.html">Kafe ayisyen</a></h3>
+        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE" data-fr="EXEMPLE">EGZANP</span><a href="produit-kafe.html"></a><img class="cover" src="assets/prod-kafe.jpg" alt="Kafe ayisyen"></div>
+        <div class="body"><h3 data-kr="Kafe ayisyen" data-en="Haitian Coffee" data-fr="Café haïtien"><a class="cardtitle" href="produit-kafe.html">Kafe ayisyen</a></h3>
         <div class="price">$16.99</div>
-        <div class="seller" data-kr="Pwodwi ayisyen · Kafe" data-en="Haitian product · Coffee">Pwodwi ayisyen · Kafe</div>
-        <div class="ship" data-kr="Livrezon: $5.99 · 1–7 jou ouvrab" data-en="Shipping: $5.99 · 1–7 business days">Livrezon: $5.99 · 1–7 jou ouvrab</div>
-        <a class="detail" href="produit-kafe.html" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div>
+        <div class="seller" data-kr="Pwodwi ayisyen · Kafe" data-en="Haitian product · Coffee" data-fr="Produit haïtien · Café">Pwodwi ayisyen · Kafe</div>
+        <div class="ship" data-kr="Livrezon: $5.99 · 1–7 jou ouvrab" data-en="Shipping: $5.99 · 1–7 business days" data-fr="Livraison : $5.99 · 1 à 7 jours ouvrables">Livrezon: $5.99 · 1–7 jou ouvrab</div>
+        <a class="detail" href="produit-kafe.html" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div>
       </div>
       <div class="card" data-cat="sos" data-search="pikliz sos pikant spicy slaw sauce">
-        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE">EGZANP</span><a href="produit-pikliz.html"></a><img class="cover" src="assets/prod-pikliz.jpg" alt="Pikliz"></div>
-        <div class="body"><h3 data-kr="Pikliz" data-en="Pikliz"><a class="cardtitle" href="produit-pikliz.html">Pikliz</a></h3>
+        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE" data-fr="EXEMPLE">EGZANP</span><a href="produit-pikliz.html"></a><img class="cover" src="assets/prod-pikliz.jpg" alt="Pikliz"></div>
+        <div class="body"><h3 data-kr="Pikliz" data-en="Pikliz" data-fr="Pikliz"><a class="cardtitle" href="produit-pikliz.html">Pikliz</a></h3>
         <div class="price">$9.49</div>
-        <div class="seller" data-kr="Pwodwi ayisyen · Sòs &amp; Pikliz" data-en="Haitian product · Sauces &amp; Pikliz">Pwodwi ayisyen · Sòs &amp; Pikliz</div>
-        <div class="ship" data-kr="Livrezon: $5.49 · 1–7 jou ouvrab" data-en="Shipping: $5.49 · 1–7 business days">Livrezon: $5.49 · 1–7 jou ouvrab</div>
-        <a class="detail" href="produit-pikliz.html" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div>
+        <div class="seller" data-kr="Pwodwi ayisyen · Sòs &amp; Pikliz" data-en="Haitian product · Sauces &amp; Pikliz" data-fr="Produit haïtien · Sauces et pikliz">Pwodwi ayisyen · Sòs &amp; Pikliz</div>
+        <div class="ship" data-kr="Livrezon: $5.49 · 1–7 jou ouvrab" data-en="Shipping: $5.49 · 1–7 business days" data-fr="Livraison : $5.49 · 1 à 7 jours ouvrables">Livrezon: $5.49 · 1–7 jou ouvrab</div>
+        <a class="detail" href="produit-pikliz.html" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div>
       </div>
       <div class="card" data-cat="kasav" data-search="kasav manyok cassava flatbread farin">
-        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE">EGZANP</span><a href="produit-kasav.html"></a><img class="cover" src="assets/prod-kasav.jpg" alt="Kasav"></div>
-        <div class="body"><h3 data-kr="Kasav" data-en="Kasav (Cassava Bread)"><a class="cardtitle" href="produit-kasav.html">Kasav</a></h3>
+        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE" data-fr="EXEMPLE">EGZANP</span><a href="produit-kasav.html"></a><img class="cover" src="assets/prod-kasav.jpg" alt="Kasav"></div>
+        <div class="body"><h3 data-kr="Kasav" data-en="Kasav (Cassava Bread)" data-fr="Kasav (galette de manioc)"><a class="cardtitle" href="produit-kasav.html">Kasav</a></h3>
         <div class="price">$7.99</div>
-        <div class="seller" data-kr="Pwodwi ayisyen · Kasav &amp; Farin" data-en="Haitian product · Kasav &amp; Flours">Pwodwi ayisyen · Kasav &amp; Farin</div>
-        <div class="ship" data-kr="Livrezon: $4.99 · 1–7 jou ouvrab" data-en="Shipping: $4.99 · 1–7 business days">Livrezon: $4.99 · 1–7 jou ouvrab</div>
-        <a class="detail" href="produit-kasav.html" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div>
+        <div class="seller" data-kr="Pwodwi ayisyen · Kasav &amp; Farin" data-en="Haitian product · Kasav &amp; Flours" data-fr="Produit haïtien · Kasav et farines">Pwodwi ayisyen · Kasav &amp; Farin</div>
+        <div class="ship" data-kr="Livrezon: $4.99 · 1–7 jou ouvrab" data-en="Shipping: $4.99 · 1–7 business days" data-fr="Livraison : $4.99 · 1 à 7 jours ouvrables">Livrezon: $4.99 · 1–7 jou ouvrab</div>
+        <a class="detail" href="produit-kasav.html" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div>
       </div>
       <div class="card" data-cat="chokola" data-search="chokola boul kakao chocolate cacao cho">
-        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE">EGZANP</span><a href="produit-chokola.html"></a><img class="cover" src="assets/prod-chokola.jpg" alt="Boul chokola"></div>
-        <div class="body"><h3 data-kr="Boul chokola" data-en="Chocolate Balls"><a class="cardtitle" href="produit-chokola.html">Boul chokola</a></h3>
+        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE" data-fr="EXEMPLE">EGZANP</span><a href="produit-chokola.html"></a><img class="cover" src="assets/prod-chokola.jpg" alt="Boul chokola"></div>
+        <div class="body"><h3 data-kr="Boul chokola" data-en="Chocolate Balls" data-fr="Boules de chocolat"><a class="cardtitle" href="produit-chokola.html">Boul chokola</a></h3>
         <div class="price">$11.99</div>
-        <div class="seller" data-kr="Pwodwi ayisyen · Chokola" data-en="Haitian product · Chocolate">Pwodwi ayisyen · Chokola</div>
-        <div class="ship" data-kr="Livrezon: $5.49 · 1–7 jou ouvrab" data-en="Shipping: $5.49 · 1–7 business days">Livrezon: $5.49 · 1–7 jou ouvrab</div>
-        <a class="detail" href="produit-chokola.html" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div>
+        <div class="seller" data-kr="Pwodwi ayisyen · Chokola" data-en="Haitian product · Chocolate" data-fr="Produit haïtien · Chocolat">Pwodwi ayisyen · Chokola</div>
+        <div class="ship" data-kr="Livrezon: $5.49 · 1–7 jou ouvrab" data-en="Shipping: $5.49 · 1–7 business days" data-fr="Livraison : $5.49 · 1 à 7 jours ouvrables">Livrezon: $5.49 · 1–7 jou ouvrab</div>
+        <a class="detail" href="produit-chokola.html" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div>
       </div>
       <div class="card" data-cat="atizana" data-search="atizana metal ayisyen art crafts tablo">
-        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE">EGZANP</span><a href="produit-atizana.html"></a><img class="contain" src="assets/prod-atizana.jpg" alt="Atizana metal ayisyen"></div>
-        <div class="body"><h3 data-kr="Atizana metal ayisyen" data-en="Haitian Metal Wall Art"><a class="cardtitle" href="produit-atizana.html">Atizana metal ayisyen</a></h3>
+        <div class="img"><span class="cond" data-kr="EGZANP" data-en="EXAMPLE" data-fr="EXEMPLE">EGZANP</span><a href="produit-atizana.html"></a><img class="contain" src="assets/prod-atizana.jpg" alt="Atizana metal ayisyen"></div>
+        <div class="body"><h3 data-kr="Atizana metal ayisyen" data-en="Haitian Metal Wall Art" data-fr="Art mural haïtien en métal"><a class="cardtitle" href="produit-atizana.html">Atizana metal ayisyen</a></h3>
         <div class="price">$45.00</div>
-        <div class="seller" data-kr="Pwodwi ayisyen · Atizana" data-en="Haitian product · Art &amp; Crafts">Pwodwi ayisyen · Atizana</div>
-        <div class="ship" data-kr="Livrezon: $8.99 · 1–7 jou ouvrab" data-en="Shipping: $8.99 · 1–7 business days">Livrezon: $8.99 · 1–7 jou ouvrab</div>
-        <a class="detail" href="produit-atizana.html" data-kr="Wè detay →" data-en="See details →">Wè detay →</a></div>
+        <div class="seller" data-kr="Pwodwi ayisyen · Atizana" data-en="Haitian product · Art &amp; Crafts" data-fr="Produit haïtien · Artisanat">Pwodwi ayisyen · Atizana</div>
+        <div class="ship" data-kr="Livrezon: $8.99 · 1–7 jou ouvrab" data-en="Shipping: $8.99 · 1–7 business days" data-fr="Livraison : $8.99 · 1 à 7 jours ouvrables">Livrezon: $8.99 · 1–7 jou ouvrab</div>
+        <a class="detail" href="produit-atizana.html" data-kr="Wè detay →" data-en="See details →" data-fr="Voir les détails →">Wè detay →</a></div>
       </div>
     </div>
   </div>
-<div class="no-result" id="no-result"><div data-kr="Nou pa jwenn pwodwi konsa kounya a." data-en="No products like that right now.">Nou pa jwenn pwodwi konsa kounya a.</div><button onclick="resetFilters()" data-kr="Wè tout pwodwi yo" data-en="See all products">Wè tout pwodwi yo</button></div>
+<div class="no-result" id="no-result"><div data-kr="Nou pa jwenn pwodwi konsa kounya a." data-en="No products like that right now." data-fr="Aucun produit de ce type pour le moment.">Nou pa jwenn pwodwi konsa kounya a.</div><button onclick="resetFilters()" data-kr="Wè tout pwodwi yo" data-en="See all products" data-fr="Voir tous les produits">Wè tout pwodwi yo</button></div>
   </section>
 
 <section class="block">
   <div class="wrap">
-    <h2 class="sec" data-kr="Livrezon ak retou" data-en="Shipping &amp; returns">Livrezon ak retou</h2>
+    <h2 class="sec" data-kr="Livrezon ak retou" data-en="Shipping &amp; returns" data-fr="Livraison et retours">Livrezon ak retou</h2>
     <div class="secbar"></div>
-    <p class="secsub" data-kr="Reg senp, ekri klè — anvan w achte." data-en="Simple rules, written clearly — before you buy.">Reg senp, ekri klè — anvan w achte.</p>
+    <p class="secsub" data-kr="Reg senp, ekri klè — anvan w achte." data-en="Simple rules, written clearly — before you buy." data-fr="Des règles simples, écrites clairement — avant d'acheter.">Reg senp, ekri klè — anvan w achte.</p>
     <table class="deliv">
-      <tr><th data-kr="Sa k pase" data-en="What happens">Sa k pase</th><th data-kr="Tan" data-en="Time">Tan</th><th data-kr="Pri" data-en="Cost">Pri</th></tr>
-      <tr><td data-kr="Vandè a prepare epi voye kòmand ou a" data-en="The seller prepares and ships your order">Vandè a prepare epi voye kòmand ou a</td><td data-kr="1–7 jou ouvrab" data-en="1–7 business days">1–7 jou ouvrab</td><td data-kr="Pri livrezon an parèt nan kòmand la" data-en="Shipping shown at checkout">Pri livrezon an parèt nan kòmand la</td></tr>
-      <tr><td data-kr="Livrezon Ozetazini ak Kanada" data-en="Delivery in the US &amp; Canada">Livrezon Ozetazini ak Kanada</td><td data-kr="Selon konpayi livrezon an" data-en="Depends on the carrier">Selon konpayi livrezon an</td><td>—</td></tr>
-      <tr><td data-kr="Retou si w pa satisfè" data-en="Returns if you are not satisfied">Retou si w pa satisfè</td><td data-kr="Nan 30 jou apre livrezon an" data-en="Within 30 days of delivery">Nan 30 jou apre livrezon an</td><td data-kr="Ranbousman sou kat ou" data-en="Refund to your card">Ranbousman sou kat ou</td></tr>
+      <tr><th data-kr="Sa k pase" data-en="What happens" data-fr="Ce qui se passe">Sa k pase</th><th data-kr="Tan" data-en="Time" data-fr="Délai">Tan</th><th data-kr="Pri" data-en="Cost" data-fr="Coût">Pri</th></tr>
+      <tr><td data-kr="Vandè a prepare epi voye kòmand ou a" data-en="The seller prepares and ships your order" data-fr="Le vendeur prépare et expédie votre commande">Vandè a prepare epi voye kòmand ou a</td><td data-kr="1–7 jou ouvrab" data-en="1–7 business days" data-fr="1 à 7 jours ouvrables">1–7 jou ouvrab</td><td data-kr="Pri livrezon an parèt nan kòmand la" data-en="Shipping shown at checkout" data-fr="Livraison affichée au moment du paiement">Pri livrezon an parèt nan kòmand la</td></tr>
+      <tr><td data-kr="Livrezon Ozetazini ak Kanada" data-en="Delivery in the US &amp; Canada" data-fr="Livraison aux États-Unis et au Canada">Livrezon Ozetazini ak Kanada</td><td data-kr="Selon konpayi livrezon an" data-en="Depends on the carrier" data-fr="Selon le transporteur">Selon konpayi livrezon an</td><td>—</td></tr>
+      <tr><td data-kr="Retou si w pa satisfè" data-en="Returns if you are not satisfied" data-fr="Retour si vous n'êtes pas satisfait">Retou si w pa satisfè</td><td data-kr="Nan 30 jou apre livrezon an" data-en="Within 30 days of delivery" data-fr="Dans les 30 jours suivant la livraison">Nan 30 jou apre livrezon an</td><td data-kr="Ranbousman sou kat ou" data-en="Refund to your card" data-fr="Remboursement sur votre carte">Ranbousman sou kat ou</td></tr>
     </table>
-    <p class="wait-note" data-kr="Kesyon sou yon kòmand? Ekri nou nan kontak@djakoutmache.com — n ap reponn ou rapid." data-en="A question about an order? Email us at kontak@djakoutmache.com — we reply quickly.">Kesyon sou yon kòmand? Ekri nou nan kontak@djakoutmache.com — n ap reponn ou rapid.</p>
+    <p class="wait-note" data-kr="Kesyon sou yon kòmand? Ekri nou nan kontak@djakoutmache.com — n ap reponn ou rapid." data-en="A question about an order? Email us at kontak@djakoutmache.com — we reply quickly." data-fr="Une question sur une commande ? Écrivez-nous à kontak@djakoutmache.com — nous répondons rapidement.">Kesyon sou yon kòmand? Ekri nou nan kontak@djakoutmache.com — n ap reponn ou rapid.</p>
+    <div class="cta-row">
+      <a class="btn btn-red" href="#pwodwi" data-kr="Achte pwodwi" data-en="Shop products" data-fr="Voir les produits">Achte pwodwi</a>
+    </div>
   </div>
 </section>
 
 <section class="block" id="faq">
   <div class="wrap">
-    <h2 class="sec" data-kr="Kesyon yo poze souvan" data-en="Frequently asked questions">Kesyon yo poze souvan</h2>
+    <h2 class="sec" data-kr="Kesyon yo poze souvan" data-en="Frequently asked questions" data-fr="Questions fréquentes">Kesyon yo poze souvan</h2>
     <div class="secbar"></div>
-    <p class="secsub" data-kr="Repons klè, san pale anpil." data-en="Clear answers, no fluff.">Repons klè, san pale anpil.</p>
+    <p class="secsub" data-kr="Repons klè, san pale anpil." data-en="Clear answers, no fluff." data-fr="Des réponses claires, sans détour.">Repons klè, san pale anpil.</p>
     <div class="faq">
-      <div class="qa"><h3 data-kr="Kijan m peye?" data-en="How do I pay?">Kijan m peye?</h3>
-        <p data-kr="Ak kat kredi oswa debi, atravè Stripe. Tout pri sou Djakout Mache an dola ameriken (USD), epi pri livrezon an parèt anvan w peye." data-en="By credit or debit card, through Stripe. All prices on Djakout Mache are in US dollars (USD), and the shipping cost is shown before you pay.">Ak kat kredi oswa debi, atravè Stripe. Tout pri sou Djakout Mache an dola ameriken (USD), epi pri livrezon an parèt anvan w peye.</p></div>
-      <div class="qa"><h3 data-kr="Konbyen tan livrezon an pran?" data-en="How long does shipping take?">Konbyen tan livrezon an pran?</h3>
-        <p data-kr="Vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Apre sa, tan livrezon an depann de konpayi transpò a ak adrès ou Ozetazini oswa Kanada." data-en="The seller ships your order within 1 to 7 business days. After that, delivery time depends on the carrier and your address in the US or Canada.">Vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Apre sa, tan livrezon an depann de konpayi transpò a ak adrès ou Ozetazini oswa Kanada.</p></div>
-      <div class="qa"><h3 data-kr="E si m pa satisfè ak pwodwi a?" data-en="What if I'm not satisfied with the product?">E si m pa satisfè ak pwodwi a?</h3>
-        <p data-kr="Ou gen 30 jou apre livrezon an pou w retounen pwodwi a epi w resevwa lajan w. Ekri nou nan kontak@djakoutmache.com pou w kòmanse yon retou." data-en="You have 30 days after delivery to return the product and get your money back. Email us at kontak@djakoutmache.com to start a return.">Ou gen 30 jou apre livrezon an pou w retounen pwodwi a epi w resevwa lajan w. Ekri nou nan kontak@djakoutmache.com pou w kòmanse yon retou.</p></div>
-      <div class="qa"><h3 data-kr="Kiyès k ap vann sou Djakout Mache?" data-en="Who sells on Djakout Mache?">Kiyès k ap vann sou Djakout Mache?</h3>
-        <p data-kr="Biznis ayisyen Ozetazini ak Kanada — epi pwodwi ayisyen sèlman. Chak vandè verifye pa ekip nou an anvan boutik li louvri." data-en="Haitian businesses in the United States and Canada — and Haitian products only. Every seller is checked by our team before their shop opens.">Biznis ayisyen Ozetazini ak Kanada — epi pwodwi ayisyen sèlman. Chak vandè verifye pa ekip nou an anvan boutik li louvri.</p></div>
-      <div class="qa"><h3 data-kr="Kijan m vann sou Djakout?" data-en="How do I sell on Djakout?">Kijan m vann sou Djakout?</h3>
-        <p data-kr="Enskri gratis, louvri boutik ou, epi konekte kont Stripe ou pou w pibliye pwodwi w yo. Komisyon an se 10% sèlman sou pri pwodwi a, lè w vann — ou kenbe 90%. Pa gen frè pou liste, pa gen frè chak mwa." data-en="Sign up for free, open your shop, and connect your Stripe account to publish your products. The commission is only 10% of the product price, when you sell — you keep 90%. No listing fees, no monthly fees.">Enskri gratis, louvri boutik ou, epi konekte kont Stripe ou pou w pibliye pwodwi w yo. Komisyon an se 10% sèlman sou pri pwodwi a, lè w vann — ou kenbe 90%. Pa gen frè pou liste, pa gen frè chak mwa.</p></div>
+      <div class="qa"><h3 data-kr="Kijan m peye?" data-en="How do I pay?" data-fr="Comment puis-je payer ?">Kijan m peye?</h3>
+        <p data-kr="Ak kat kredi oswa debi, atravè Stripe. Tout pri sou Djakout Mache an dola ameriken (USD), epi pri livrezon an parèt anvan w peye." data-en="By credit or debit card, through Stripe. All prices on Djakout Mache are in US dollars (USD), and the shipping cost is shown before you pay." data-fr="Par carte de crédit ou de débit, via Stripe. Tous les prix sur Djakout Mache sont en dollars américains (USD), et les frais de livraison sont affichés avant le paiement.">Ak kat kredi oswa debi, atravè Stripe. Tout pri sou Djakout Mache an dola ameriken (USD), epi pri livrezon an parèt anvan w peye.</p></div>
+      <div class="qa"><h3 data-kr="Konbyen tan livrezon an pran?" data-en="How long does shipping take?" data-fr="Combien de temps prend la livraison ?">Konbyen tan livrezon an pran?</h3>
+        <p data-kr="Vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Apre sa, tan livrezon an depann de konpayi transpò a ak adrès ou Ozetazini oswa Kanada." data-en="The seller ships your order within 1 to 7 business days. After that, delivery time depends on the carrier and your address in the US or Canada." data-fr="Le vendeur expédie votre commande sous 1 à 7 jours ouvrables. Ensuite, le délai de livraison dépend du transporteur et de votre adresse aux États-Unis ou au Canada.">Vandè a voye kòmand ou a nan 1 a 7 jou ouvrab. Apre sa, tan livrezon an depann de konpayi transpò a ak adrès ou Ozetazini oswa Kanada.</p></div>
+      <div class="qa"><h3 data-kr="E si m pa satisfè ak pwodwi a?" data-en="What if I'm not satisfied with the product?" data-fr="Et si le produit ne me satisfait pas ?">E si m pa satisfè ak pwodwi a?</h3>
+        <p data-kr="Ou gen 30 jou apre livrezon an pou w retounen pwodwi a epi w resevwa lajan w. Ekri nou nan kontak@djakoutmache.com pou w kòmanse yon retou." data-en="You have 30 days after delivery to return the product and get your money back. Email us at kontak@djakoutmache.com to start a return." data-fr="Vous avez 30 jours après la livraison pour retourner le produit et être remboursé. Écrivez-nous à kontak@djakoutmache.com pour entamer un retour.">Ou gen 30 jou apre livrezon an pou w retounen pwodwi a epi w resevwa lajan w. Ekri nou nan kontak@djakoutmache.com pou w kòmanse yon retou.</p></div>
+      <div class="qa"><h3 data-kr="Kiyès k ap vann sou Djakout Mache?" data-en="Who sells on Djakout Mache?" data-fr="Qui vend sur Djakout Mache ?">Kiyès k ap vann sou Djakout Mache?</h3>
+        <p data-kr="Biznis ayisyen Ozetazini ak Kanada — epi pwodwi ayisyen sèlman. Chak vandè verifye pa ekip nou an anvan boutik li louvri." data-en="Haitian businesses in the United States and Canada — and Haitian products only. Every seller is checked by our team before their shop opens." data-fr="Des entreprises haïtiennes aux États-Unis et au Canada — et des produits haïtiens seulement. Chaque vendeur est vérifié par notre équipe avant l'ouverture de sa boutique.">Biznis ayisyen Ozetazini ak Kanada — epi pwodwi ayisyen sèlman. Chak vandè verifye pa ekip nou an anvan boutik li louvri.</p></div>
+      <div class="qa"><h3 data-kr="Kijan m vann sou Djakout?" data-en="How do I sell on Djakout?" data-fr="Comment vendre sur Djakout ?">Kijan m vann sou Djakout?</h3>
+        <p data-kr="Enskri gratis, louvri boutik ou, epi konekte kont Stripe ou pou w pibliye pwodwi w yo. Komisyon an se 10% sèlman sou pri pwodwi a, lè w vann — ou kenbe 90%. Pa gen frè pou liste, pa gen frè chak mwa." data-en="Sign up for free, open your shop, and connect your Stripe account to publish your products. The commission is only 10% of the product price, when you sell — you keep 90%. No listing fees, no monthly fees." data-fr="Inscrivez-vous gratuitement, ouvrez votre boutique et connectez votre compte Stripe pour publier vos produits. La commission n'est que de 10 % du prix du produit, au moment de la vente — vous gardez 90 %. Aucuns frais de mise en vente, aucuns frais mensuels.">Enskri gratis, louvri boutik ou, epi konekte kont Stripe ou pou w pibliye pwodwi w yo. Komisyon an se 10% sèlman sou pri pwodwi a, lè w vann — ou kenbe 90%. Pa gen frè pou liste, pa gen frè chak mwa.</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-red" href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
+      <a class="btn btn-ghost" href="#pwodwi" data-kr="Achte pwodwi" data-en="Shop products" data-fr="Voir les produits">Achte pwodwi</a>
     </div>
   </div>
 </section>
@@ -263,24 +310,24 @@
   <div class="wrap">
     <div class="ctas2">
       <div class="panel seller">
-        <h3 data-kr="Ou vann pwodwi ayisyen?" data-en="You sell Haitian products?">Ou vann pwodwi ayisyen?</h3>
-        <p data-kr="Louvri boutik ou gratis sou Djakout Mache — mache a fèt espesyalman pou pwodwi ayisyen. Dyaspora a ap chèche gou lakay: manba, kafe, pikliz, kasav, chokola, atizana. Si w vann deja sou Facebook oswa WhatsApp, boutik ou a isit la ap mete pwodwi w yo devan tout kominote a." data-en="Open your shop for free on Djakout Mache — the marketplace made especially for Haitian products. The diaspora is looking for the taste of home: manba, coffee, pikliz, kasav, chocolate, crafts. If you already sell on Facebook or WhatsApp, your shop here puts your products in front of the whole community.">Louvri boutik ou gratis sou Djakout Mache — mache a fèt espesyalman pou pwodwi ayisyen. Dyaspora a ap chèche gou lakay: manba, kafe, pikliz, kasav, chokola, atizana. Si w vann deja sou Facebook oswa WhatsApp, boutik ou a isit la ap mete pwodwi w yo devan tout kominote a.</p>
-        <div class="fees" data-kr="Komisyon: 10% sèlman sou pri pwodwi a — ou kenbe 90%. Zewo frè pou liste. Zewo frè chak mwa. Pou pibliye, ou dwe konekte kont Stripe ou." data-en="Commission: only 10% of the product price — you keep 90%. Zero listing fees. Zero monthly fees. To publish, you connect your Stripe account.">Komisyon: 10% sèlman sou pri pwodwi a — ou kenbe 90%. Zewo frè pou liste. Zewo frè chak mwa. Pou pibliye, ou dwe konekte kont Stripe ou.</div>
-        <a class="btn btn-w" href="enskri.html" data-kr="Kòmanse vann — gratis" data-en="Start selling — free">Kòmanse vann — gratis</a>
+        <h3 data-kr="Ou vann pwodwi ayisyen?" data-en="You sell Haitian products?" data-fr="Vous vendez des produits haïtiens ?">Ou vann pwodwi ayisyen?</h3>
+        <p data-kr="Louvri boutik ou gratis sou Djakout Mache — mache a fèt espesyalman pou pwodwi ayisyen. Dyaspora a ap chèche gou lakay: manba, kafe, pikliz, kasav, chokola, atizana. Si w vann deja sou Facebook oswa WhatsApp, boutik ou a isit la ap mete pwodwi w yo devan tout kominote a." data-en="Open your shop for free on Djakout Mache — the marketplace made especially for Haitian products. The diaspora is looking for the taste of home: manba, coffee, pikliz, kasav, chocolate, crafts. If you already sell on Facebook or WhatsApp, your shop here puts your products in front of the whole community." data-fr="Ouvrez votre boutique gratuitement sur Djakout Mache — la place de marché pensée pour les produits haïtiens. La diaspora cherche le goût de chez nous : manba, café, pikliz, kasav, chocolat, artisanat. Si vous vendez déjà sur Facebook ou WhatsApp, votre boutique ici met vos produits sous les yeux de toute la communauté.">Louvri boutik ou gratis sou Djakout Mache — mache a fèt espesyalman pou pwodwi ayisyen. Dyaspora a ap chèche gou lakay: manba, kafe, pikliz, kasav, chokola, atizana. Si w vann deja sou Facebook oswa WhatsApp, boutik ou a isit la ap mete pwodwi w yo devan tout kominote a.</p>
+        <div class="fees" data-kr="Komisyon: 10% sèlman sou pri pwodwi a — ou kenbe 90%. Zewo frè pou liste. Zewo frè chak mwa. Pou pibliye, ou dwe konekte kont Stripe ou." data-en="Commission: only 10% of the product price — you keep 90%. Zero listing fees. Zero monthly fees. To publish, you connect your Stripe account." data-fr="Commission : 10 % seulement du prix du produit — vous gardez 90 %. Zéro frais de mise en vente. Zéro frais mensuels. Pour publier, vous devez connecter et activer votre compte Stripe.">Komisyon: 10% sèlman sou pri pwodwi a — ou kenbe 90%. Zewo frè pou liste. Zewo frè chak mwa. Pou pibliye, ou dwe konekte kont Stripe ou.</div>
+        <a class="btn btn-w" href="enskri.html" data-kr="Kòmanse vann — gratis" data-en="Start selling — free" data-fr="Commencer à vendre — gratuitement">Kòmanse vann — gratis</a>
       </div>
       <div class="panel courier">
-        <h3 data-kr="Ou vle vann, men w bezwen èd?" data-en="Want to sell, but need help?">Ou vle vann, men w bezwen èd?</h3>
-        <p data-kr="Ekri nou pa imèl — n ap reponn ou, n ap eksplike w etap yo, epi n ap avize w depi enskripsyon vandè yo louvri nèt. Di nou kisa w vann ak nan ki vil ou ye Ozetazini oswa Kanada." data-en="Email us — we will reply, explain the steps, and let you know as soon as seller signups fully open. Tell us what you sell and which city you are in, in the US or Canada.">Ekri nou pa imèl — n ap reponn ou, n ap eksplike w etap yo, epi n ap avize w depi enskripsyon vandè yo louvri nèt. Di nou kisa w vann ak nan ki vil ou ye Ozetazini oswa Kanada.</p>
-        <div class="fees" data-kr="Lis vandè yo ap fòme kounya a — premye boutik yo ap gen plas yo an premye sou paj akèy la." data-en="The seller list is forming now — the first shops will be featured first on the homepage.">Lis vandè yo ap fòme kounya a — premye boutik yo ap gen plas yo an premye sou paj akèy la.</div>
-        <a class="btn btn-n" href="mailto:kontak@djakoutmache.com?subject=M%20vle%20vann%20sou%20Djakout%20Mache" data-kr="Ekri nou: kontak@djakoutmache.com" data-en="Email us: kontak@djakoutmache.com">Ekri nou: kontak@djakoutmache.com</a>
+        <h3 data-kr="Ou vle vann, men w bezwen èd?" data-en="Want to sell, but need help?" data-fr="Vous voulez vendre, mais vous avez besoin d'aide ?">Ou vle vann, men w bezwen èd?</h3>
+        <p data-kr="Ekri nou pa imèl — n ap reponn ou, n ap eksplike w etap yo, epi n ap avize w depi enskripsyon vandè yo louvri nèt. Di nou kisa w vann ak nan ki vil ou ye Ozetazini oswa Kanada." data-en="Email us — we will reply, explain the steps, and let you know as soon as seller signups fully open. Tell us what you sell and which city you are in, in the US or Canada." data-fr="Écrivez-nous — nous vous répondrons, nous vous expliquerons les étapes et nous vous préviendrons dès que les inscriptions vendeurs seront pleinement ouvertes. Dites-nous ce que vous vendez et dans quelle ville vous êtes, aux États-Unis ou au Canada.">Ekri nou pa imèl — n ap reponn ou, n ap eksplike w etap yo, epi n ap avize w depi enskripsyon vandè yo louvri nèt. Di nou kisa w vann ak nan ki vil ou ye Ozetazini oswa Kanada.</p>
+        <div class="fees" data-kr="Lis vandè yo ap fòme kounya a — premye boutik yo ap gen plas yo an premye sou paj akèy la." data-en="The seller list is forming now — the first shops will be featured first on the homepage." data-fr="La liste des vendeurs se forme en ce moment — les premières boutiques seront mises en avant en premier sur la page d'accueil.">Lis vandè yo ap fòme kounya a — premye boutik yo ap gen plas yo an premye sou paj akèy la.</div>
+        <a class="btn btn-n" href="mailto:kontak@djakoutmache.com?subject=M%20vle%20vann%20sou%20Djakout%20Mache" data-kr="Ekri nou: kontak@djakoutmache.com" data-en="Email us: kontak@djakoutmache.com" data-fr="Écrivez-nous : kontak@djakoutmache.com">Ekri nou: kontak@djakoutmache.com</a>
       </div>
     </div>
     <div class="contact">
       <div style="flex:1;min-width:240px">
-        <h3 data-kr="Kesyon? Pale ak nou." data-en="Questions? Talk to us.">Kesyon? Pale ak nou.</h3>
-        <p data-kr="Djakout Mache se yon mache sou entènèt pou pwodwi ayisyen, Ozetazini ak Kanada. Ekri nou pa imèl nan kontak@djakoutmache.com — nou reponn rapid, an Kreyòl oswa an Angle." data-en="Djakout Mache is an online marketplace for Haitian products, in the United States and Canada. Email us at kontak@djakoutmache.com — we reply quickly, in Creole or English.">Djakout Mache se yon mache sou entènèt pou pwodwi ayisyen, Ozetazini ak Kanada. Ekri nou pa imèl nan kontak@djakoutmache.com — nou reponn rapid, an Kreyòl oswa an Angle.</p>
+        <h3 data-kr="Kesyon? Pale ak nou." data-en="Questions? Talk to us." data-fr="Des questions ? Parlons-en.">Kesyon? Pale ak nou.</h3>
+        <p data-kr="Djakout Mache se yon mache sou entènèt pou pwodwi ayisyen, Ozetazini ak Kanada. Ekri nou pa imèl nan kontak@djakoutmache.com — nou reponn rapid, an Kreyòl, Angle oswa Fransè." data-en="Djakout Mache is an online marketplace for Haitian products, in the United States and Canada. Email us at kontak@djakoutmache.com — we reply quickly, in Creole, English or French." data-fr="Djakout Mache est une place de marché en ligne pour les produits haïtiens, aux États-Unis et au Canada. Écrivez-nous à kontak@djakoutmache.com — nous répondons rapidement, en créole, en anglais ou en français.">Djakout Mache se yon mache sou entènèt pou pwodwi ayisyen, Ozetazini ak Kanada. Ekri nou pa imèl nan kontak@djakoutmache.com — nou reponn rapid, an Kreyòl, Angle oswa Fransè.</p>
       </div>
-      <a class="btn btn-wa btn-big" href="mailto:kontak@djakoutmache.com" data-kr="Ekri nou pa imèl" data-en="Email us">Ekri nou pa imèl</a>
+      <a class="btn btn-wa btn-big" href="mailto:kontak@djakoutmache.com" data-kr="Ekri nou pa imèl" data-en="Email us" data-fr="Écrivez-nous">Ekri nou pa imèl</a>
     </div>
   </div>
 </section>
@@ -289,20 +336,20 @@
   <div class="wrap">
     <div class="fl"><img src="assets/djakout-badge.png" alt="">
       <div><strong style="color:#fff">DJAKOUT<span style="color:#FF8FA3">MACHE</span></strong><br>
-      <span style="font-size:12.5px" data-kr="Pwodwi ayisyen — djakoutmache.com — Livre Ozetazini ak Kanada" data-en="Haitian products — djakoutmache.com — Delivered in the US &amp; Canada">Pwodwi ayisyen — djakoutmache.com — Livre Ozetazini ak Kanada</span></div>
+      <span style="font-size:12.5px" data-kr="Pwodwi ayisyen — djakoutmache.com — Livre Ozetazini ak Kanada" data-en="Haitian products — djakoutmache.com — Delivered in the US &amp; Canada" data-fr="Produits haïtiens — djakoutmache.com — Livrés aux États-Unis et au Canada">Pwodwi ayisyen — djakoutmache.com — Livre Ozetazini ak Kanada</span></div>
     </div>
     <div>
-      <a href="#konsenan" data-kr="Konsènan" data-en="About">Konsènan</a>
-      <a href="kondisyon.html" data-kr="Kondisyon" data-en="Terms">Kondisyon</a>
-      <a href="#faq" data-kr="Èd" data-en="Help">Èd</a>
-      <a href="#kontak" data-kr="Kontak" data-en="Contact">Kontak</a>
+      <a href="#konsenan" data-kr="Konsènan" data-en="About" data-fr="À propos">Konsènan</a>
+      <a href="kondisyon.html" data-kr="Kondisyon" data-en="Terms" data-fr="Conditions">Kondisyon</a>
+      <a href="#faq" data-kr="Èd" data-en="Help" data-fr="Aide">Èd</a>
+      <a href="#kontak" data-kr="Kontak" data-en="Contact" data-fr="Contact">Kontak</a>
     </div>
     <div style="font-size:13px">© 2026 Djakout Mache</div>
   </div>
 </footer>
 
 <div class="dj-overlay" id="dj-overlay" style="display:none" onclick="if(event.target===this)closeOverlay()"><div class="dj-panel" id="dj-panel"></div></div>
-<script src="products.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="products.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

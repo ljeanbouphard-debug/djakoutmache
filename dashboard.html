@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — Djakout Mache</title>
-<meta name="description" content="Dashboard Djakout Mache: pwodwi w yo, kòmand ou yo, Stripe ou ak livrezon yo — pou vandè ak achtè.">
-<meta property="og:title" content="Dashboard — Djakout Mache">
-<meta property="og:description" content="Jere boutik ou oswa swiv kòmand ou yo sou Djakout Mache.">
+<title data-kr="Dashboard — Djakout Mache" data-en="Dashboard — Djakout Mache" data-fr="Tableau de bord — Djakout Mache">Dashboard — Djakout Mache</title>
+<meta name="description" content="Dashboard Djakout Mache: pwodwi w yo, kòmand ou yo, Stripe ou ak livrezon yo — pou vandè ak achtè." data-kr="Dashboard Djakout Mache: pwodwi w yo, kòmand ou yo, Stripe ou ak livrezon yo — pou vandè ak achtè." data-en="Djakout Mache dashboard: your products, your orders, your Stripe and your deliveries — for sellers and buyers." data-fr="Tableau de bord Djakout Mache : vos produits, vos commandes, votre Stripe et vos livraisons — pour vendeurs et acheteurs.">
+<meta property="og:title" content="Dashboard — Djakout Mache" data-kr="Dashboard — Djakout Mache" data-en="Dashboard — Djakout Mache" data-fr="Tableau de bord — Djakout Mache">
+<meta property="og:description" content="Jere boutik ou oswa swiv kòmand ou yo sou Djakout Mache." data-kr="Jere boutik ou oswa swiv kòmand ou yo sou Djakout Mache." data-en="Manage your shop or track your orders on Djakout Mache." data-fr="Gérez votre boutique ou suivez vos commandes sur Djakout Mache.">
 <meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
 <link rel="icon" type="image/png" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=11">
 <style>
 .dash-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
 .stat { background:#fff; border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:12px; padding:14px 16px; }
@@ -51,10 +51,10 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
 
 <div class="topbar">
   <div class="wrap">
-    <div data-kr="Dashboard — tout biznis ou a, sou telefòn ou" data-en="Dashboard — your whole business, on your phone">Dashboard — tout biznis ou a, sou telefòn ou</div>
+    <div data-kr="Dashboard — tout biznis ou a, sou telefòn ou" data-en="Dashboard — your whole business, on your phone" data-fr="Tableau de bord — toute votre entreprise, sur votre téléphone">Dashboard — tout biznis ou a, sou telefòn ou</div>
     <div class="lang">
       <button id="btn-kr" data-lang="kr" class="active" onclick="setLang('kr')">Kreyòl</button>
-      <button id="btn-en" data-lang="en" onclick="setLang('en')">English</button>
+      <button id="btn-en" data-lang="en" onclick="setLang('en')">English</button><button id="btn-fr" data-lang="fr" onclick="setLang('fr')">Français</button>
     </div>
   </div>
 </div>
@@ -66,7 +66,7 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
       <span class="name"><span style="color:var(--blue)">DJAKOUT</span><span style="color:var(--red)">MACHE</span></span>
     </a>
     <div style="margin-left:auto">
-      <a href="index.html" style="font-weight:700;text-decoration:none" data-kr="← Retounen nan mache a" data-en="← Back to the market">← Retounen nan mache a</a>
+      <a href="index.html" style="font-weight:700;text-decoration:none" data-kr="← Retounen nan mache a" data-en="← Back to the market" data-fr="← Retour au marché">← Retounen nan mache a</a>
     </div>
   </div>
 </header>
@@ -74,15 +74,15 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
 <main class="wrap" style="padding-top:18px;padding-bottom:26px">
 
   <section class="dsec" id="dj-login-sec">
-    <h2 data-kr="Konekte ak kont ou a" data-en="Sign in to your account">Konekte ak kont ou a</h2>
-    <p style="color:var(--muted);font-size:14.5px" data-kr="Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè)." data-en="Enter your phone number — we will text you a code. Enter the code and your dashboard loads with your real account data (seller or buyer).">Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè).</p>
+    <h2 data-kr="Konekte ak kont ou a" data-en="Sign in to your account" data-fr="Connectez-vous à votre compte">Konekte ak kont ou a</h2>
+    <p style="color:var(--muted);font-size:14.5px" data-kr="Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè)." data-en="Enter your phone number — we will text you a code. Enter the code and your dashboard loads with your real account data (seller or buyer)." data-fr="Entrez votre numéro de téléphone — nous vous enverrons un code par SMS. Entrez le code et votre tableau de bord s'affiche avec les vraies données de votre compte (vendeur ou acheteur).">Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè).</p>
     <div id="dj-login-step1">
       <input class="dash-input" id="dj-dash-phone" inputmode="tel" placeholder="Eg: 215 555 0123">
-      <button class="mini-btn" onclick="djDashLogin()" data-kr="Voye kòd la" data-en="Send the code">Voye kòd la</button>
+      <button class="mini-btn" onclick="djDashLogin()" data-kr="Voye kòd la" data-en="Send the code" data-fr="Envoyer le code">Voye kòd la</button>
     </div>
     <div id="dj-login-step2" style="display:none">
       <input class="dash-input" id="dj-dash-code" inputmode="numeric" placeholder="Eg: 123456">
-      <button class="mini-btn" onclick="djDashVerify()" data-kr="Konekte" data-en="Sign in">Konekte</button>
+      <button class="mini-btn" onclick="djDashVerify()" data-kr="Konekte" data-en="Sign in" data-fr="Se connecter">Konekte</button>
       <p class="dj-note" id="dj-dash-devcode"></p>
     </div>
     <p class="form-err" id="dj-dash-err"></p>
@@ -92,22 +92,23 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
   <div id="dash-live" style="display:none"></div>
 
   <section class="dsec" id="dj-loggedout-note">
-    <h2 data-kr="Kisa w ap jwenn isit la?" data-en="What will you find here?">Kisa w ap jwenn isit la?</h2>
-    <p style="font-size:15px;line-height:1.6"><strong data-kr="Vandè:" data-en="Sellers:">Vandè:</strong> <span data-kr="pwodwi w yo (bouyon ak pibliye), koneksyon Stripe ou a, kòmand pou w voye ak nimewo swivi yo, epi vant ou yo. Stripe peye w dirèkteman — ou kenbe 90% sou chak vant, komisyon an se 10% sou pri pwodwi a sèlman." data-en="your products (drafts and published), your Stripe connection, orders to ship with tracking numbers, and your sales. Stripe pays you directly — you keep 90% of every sale; the commission is 10% of the product price only.">pwodwi w yo (bouyon ak pibliye), koneksyon Stripe ou a, kòmand pou w voye ak nimewo swivi yo, epi vant ou yo. Stripe peye w dirèkteman — ou kenbe 90% sou chak vant, komisyon an se 10% sou pri pwodwi a sèlman.</span></p>
-    <p style="font-size:15px;line-height:1.6;margin-top:8px"><strong data-kr="Achtè:" data-en="Buyers:">Achtè:</strong> <span data-kr="kòmand ou yo, swivi pake yo, konfimasyon resepsyon an, epi demann retou nan 30 jou apre livrezon an." data-en="your orders, package tracking, receipt confirmation, and return requests within 30 days of delivery.">kòmand ou yo, swivi pake yo, konfimasyon resepsyon an, epi demann retou nan 30 jou apre livrezon an.</span></p>
-    <div class="gate-box"><span data-kr="Règ piblikasyon an (menm jan ak Jexali): pou w pibliye pwodwi, ou bezwen yon kont vandè epi Stripe ou a dwe konekte epi aktive. San kont vandè oswa san Stripe aktive, ou ka prepare pwodwi an bouyon, men ou pa ka pibliye yo." data-en="The publishing rule (same as Jexali): to publish products, you need a seller account and your Stripe must be connected and activated. Without a seller account or an activated Stripe, you can prepare products as drafts, but you cannot publish them.">Règ piblikasyon an (menm jan ak Jexali): pou w pibliye pwodwi, ou bezwen yon kont vandè epi Stripe ou a dwe konekte epi aktive. San kont vandè oswa san Stripe aktive, ou ka prepare pwodwi an bouyon, men ou pa ka pibliye yo.</span></div>
+    <h2 data-kr="Kisa w ap jwenn isit la?" data-en="What will you find here?" data-fr="Qu'allez-vous trouver ici ?">Kisa w ap jwenn isit la?</h2>
+    <p style="font-size:15px;line-height:1.6"><strong data-kr="Vandè:" data-en="Sellers:" data-fr="Vendeurs :">Vandè:</strong> <span data-kr="pwodwi w yo (bouyon ak pibliye), koneksyon Stripe ou a, kòmand pou w voye ak nimewo swivi yo, epi vant ou yo. Stripe peye w dirèkteman — ou kenbe 90% sou chak vant, komisyon an se 10% sou pri pwodwi a sèlman." data-en="your products (drafts and published), your Stripe connection, orders to ship with tracking numbers, and your sales. Stripe pays you directly — you keep 90% of every sale; the commission is 10% of the product price only." data-fr="vos produits (brouillons et publiés), votre connexion Stripe, les commandes à expédier avec leurs numéros de suivi, et vos ventes. Stripe vous paie directement — vous gardez 90 % de chaque vente ; la commission est de 10 % sur le prix du produit seulement.">pwodwi w yo (bouyon ak pibliye), koneksyon Stripe ou a, kòmand pou w voye ak nimewo swivi yo, epi vant ou yo. Stripe peye w dirèkteman — ou kenbe 90% sou chak vant, komisyon an se 10% sou pri pwodwi a sèlman.</span></p>
+    <p style="font-size:15px;line-height:1.6;margin-top:8px"><strong data-kr="Achtè:" data-en="Buyers:" data-fr="Acheteurs :">Achtè:</strong> <span data-kr="kòmand ou yo, swivi pake yo, konfimasyon resepsyon an, epi demann retou nan 30 jou apre livrezon an." data-en="your orders, package tracking, receipt confirmation, and return requests within 30 days of delivery." data-fr="vos commandes, le suivi de vos colis, la confirmation de réception et les demandes de retour dans les 30 jours suivant la livraison.">kòmand ou yo, swivi pake yo, konfimasyon resepsyon an, epi demann retou nan 30 jou apre livrezon an.</span></p>
+    <div class="gate-box"><span data-kr="Règ piblikasyon an (menm jan ak Jexali): pou w pibliye pwodwi, ou bezwen yon kont vandè epi Stripe ou a dwe konekte epi aktive. San kont vandè oswa san Stripe aktive, ou ka prepare pwodwi an bouyon, men ou pa ka pibliye yo." data-en="The publishing rule (same as Jexali): to publish products, you need a seller account and your Stripe must be connected and activated. Without a seller account or an activated Stripe, you can prepare products as drafts, but you cannot publish them." data-fr="La règle de publication (la même que sur Jexali) : pour publier des produits, il vous faut un compte vendeur et votre compte Stripe doit être connecté et activé. Sans compte vendeur ou sans Stripe activé, vous pouvez préparer vos produits en brouillon, mais vous ne pouvez pas les publier.">Règ piblikasyon an (menm jan ak Jexali): pou w pibliye pwodwi, ou bezwen yon kont vandè epi Stripe ou a dwe konekte epi aktive. San kont vandè oswa san Stripe aktive, ou ka prepare pwodwi an bouyon, men ou pa ka pibliye yo.</span></div>
+    <a class="mini-btn" href="enskri.html" style="display:inline-block;text-decoration:none;margin-top:12px" data-kr="Louvri boutik ou — gratis" data-en="Open your shop — free" data-fr="Ouvrez votre boutique — gratuitement">Louvri boutik ou — gratis</a>
   </section>
 
-  <p style="text-align:center;color:var(--muted);font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com" data-en="© 2026 Djakout Mache — djakoutmache.com">© 2026 Djakout Mache — djakoutmache.com</p>
+  <p style="text-align:center;color:var(--muted);font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com" data-en="© 2026 Djakout Mache — djakoutmache.com" data-fr="© 2026 Djakout Mache — djakoutmache.com">© 2026 Djakout Mache — djakoutmache.com</p>
 </main>
 
 <div class="toast" id="dj-toast"></div>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 <script>
 // ---------- Dashboard reyèl (nouvo modèl): vandè + achtè ----------
 var DJ_DASH = null, DJ_MINE = null, DJ_VIEW = null;
 var DJ_PARAMS = new URLSearchParams(location.search);
-function djT2(kr, en){ return (window.DJ_LANG === 'en') ? en : kr; }
+function djT2(kr, en, fr){ return (window.DJ_LANG === 'en') ? en : ((window.DJ_LANG === 'fr' && fr !== undefined) ? fr : kr); }
 function djEsc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function djMoney(cents){ return '$' + (Number(cents || 0) / 100).toFixed(2); }
 function djToast(msg){
@@ -122,14 +123,14 @@ function djDashErr(msg){
 function djDashLogin(){
   var ph = document.getElementById('dj-dash-phone');
   var phone = ph ? ph.value.trim() : '';
-  if (!validPhone(phone)) { djDashErr(djT2('Tanpri antre yon nimewo telefòn ki valab.', 'Please enter a valid phone number.')); return; }
+  if (!validPhone(phone)) { djDashErr(djT2('Tanpri antre yon nimewo telefòn ki valab.', 'Please enter a valid phone number.', 'Veuillez entrer un numéro de téléphone valide.')); return; }
   djDashErr('');
   djApi('/api/auth/request-code', { method: 'POST', timeout: 45000, body: { phone: phone } })
     .then(function(r){
       document.getElementById('dj-login-step1').style.display = 'none';
       document.getElementById('dj-login-step2').style.display = '';
       var d = document.getElementById('dj-dash-devcode');
-      if (d) d.textContent = r.devCode ? djT2('Vèsyon tès — kòd ou a: ', 'Test version — your code: ') + r.devCode : '';
+      if (d) d.textContent = r.devCode ? djT2('Vèsyon tès — kòd ou a: ', 'Test version — your code: ', 'Version de test — votre code : ') + r.devCode : '';
     })
     .catch(function(e){ djDashErr(e.message); });
 }
@@ -137,7 +138,7 @@ function djDashVerify(){
   var ph = document.getElementById('dj-dash-phone');
   var cd = document.getElementById('dj-dash-code');
   var phone = ph ? ph.value.trim() : '', code = cd ? cd.value.trim() : '';
-  if (!code) { djDashErr(djT2('Antre kòd ou resevwa pa SMS la.', 'Enter the code you received by SMS.')); return; }
+  if (!code) { djDashErr(djT2('Antre kòd ou resevwa pa SMS la.', 'Enter the code you received by SMS.', 'Entrez le code reçu par SMS.')); return; }
   djDashErr('');
   djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: phone, code: code } })
     .then(function(v){ djSet('djakout-token', v.token); djRoute(); })
@@ -159,30 +160,30 @@ function djShowLive(html){
 function djWho(html){
   var who = document.getElementById('dj-dash-who');
   who.style.display = '';
-  who.innerHTML = html + ' <button class="mini-btn ghost" onclick="djDashLogout()">' + djT2('Dekonekte', 'Sign out') + '</button>';
+  who.innerHTML = html + ' <button class="mini-btn ghost" onclick="djDashLogout()">' + djT2('Dekonekte', 'Sign out', 'Se déconnecter') + '</button>';
 }
 function djChipFor(status){
   var map = {
-    created: ['new', 'AP TANN PEMAN', 'AWAITING PAYMENT'],
-    paid: ['new', 'PEYE — POU VOYE', 'PAID — TO SHIP'],
-    shipped: ['go', 'VOYE — AN WOUT', 'SHIPPED'],
-    delivered: ['ok', 'LIVRE ✓', 'DELIVERED ✓'],
-    cancelled: ['blk', 'ANILE', 'CANCELLED'],
-    refunded: ['blk', 'RANBOUSE', 'REFUNDED']
+    created: ['new', 'AP TANN PEMAN', 'AWAITING PAYMENT', 'EN ATTENTE DE PAIEMENT'],
+    paid: ['new', 'PEYE — POU VOYE', 'PAID — TO SHIP', 'PAYÉ — À EXPÉDIER'],
+    shipped: ['go', 'VOYE — AN WOUT', 'SHIPPED', 'EXPÉDIÉ'],
+    delivered: ['ok', 'LIVRE ✓', 'DELIVERED ✓', 'LIVRÉ ✓'],
+    cancelled: ['blk', 'ANILE', 'CANCELLED', 'ANNULÉ'],
+    refunded: ['blk', 'RANBOUSE', 'REFUNDED', 'REMBOURSÉ']
   };
   var m = map[status] || ['blk', status, status];
-  return '<span class="chip ' + m[0] + '">' + djT2(m[1], m[2]) + '</span>';
+  return '<span class="chip ' + m[0] + '">' + djT2(m[1], m[2], m[3]) + '</span>';
 }
 function djReturnChip(o){
   if (!o.return_status || o.return_status === 'none') return '';
   var map = {
-    requested: ['blk', 'RETOU MANDE', 'RETURN REQUESTED'],
-    approved: ['go', 'RETOU APWOUVE', 'RETURN APPROVED'],
-    rejected: ['new', 'RETOU REFIZE', 'RETURN DECLINED'],
-    refunded: ['ok', 'RETOU RANBOUSE ✓', 'RETURN REFUNDED ✓']
+    requested: ['blk', 'RETOU MANDE', 'RETURN REQUESTED', 'RETOUR DEMANDÉ'],
+    approved: ['go', 'RETOU APWOUVE', 'RETURN APPROVED', 'RETOUR APPROUVÉ'],
+    rejected: ['new', 'RETOU REFIZE', 'RETURN DECLINED', 'RETOUR REFUSÉ'],
+    refunded: ['ok', 'RETOU RANBOUSE ✓', 'RETURN REFUNDED ✓', 'RETOUR REMBOURSÉ ✓']
   };
   var m = map[o.return_status] || ['blk', o.return_status, o.return_status];
-  return ' <span class="chip ' + m[0] + '">' + djT2(m[1], m[2]) + '</span>';
+  return ' <span class="chip ' + m[0] + '">' + djT2(m[1], m[2], m[3]) + '</span>';
 }
 function djItemsLine(o){
   return (o.items || []).map(function(it){ return djEsc(it.name) + ' × ' + it.qty; }).join(' · ');
@@ -198,91 +199,91 @@ function djSellerLoad(){
 function djSellerRender(){
   if (!DJ_DASH) return;
   var d = DJ_DASH, s = d.seller, st = d.stats, gate = d.publishGate || {};
-  djWho('<span style="font-size:15px">' + djT2('Konekte kòm ', 'Signed in as ') + '<strong>' + djEsc(s.shop_name) + '</strong> · ' + djEsc(s.city) + '</span>');
+  djWho('<span style="font-size:15px">' + djT2('Konekte kòm ', 'Signed in as ', 'Connecté en tant que ') + '<strong>' + djEsc(s.shop_name) + '</strong> · ' + djEsc(s.city) + '</span>');
   var badge = s.status === 'verified'
-    ? '<span style="color:var(--green);font-weight:800">✓ ' + djT2('Verifye', 'Verified') + '</span>'
+    ? '<span style="color:var(--green);font-weight:800">✓ ' + djT2('Verifye', 'Verified', 'Vérifié') + '</span>'
     : (s.status === 'rejected'
-      ? '<span style="color:var(--red);font-weight:800">' + djT2('Verifikasyon refize — kontakte kontak@djakoutmache.com', 'Verification declined — contact kontak@djakoutmache.com') + '</span>'
-      : '<span style="color:#8A6100;font-weight:800">⏳ ' + djT2('Badj Verifye a an atant (48 è)', 'Verified badge pending (48h)') + '</span>');
-  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djT2('Bonjou, ', 'Hello, ') + djEsc(s.shop_name) + ' 👋</h1>' +
-    '<p style="color:var(--muted);margin-top:4px">' + djT2('Boutik ou a · ', 'Your shop · ') + djEsc(s.city) + ' · ' + badge + '</p>';
+      ? '<span style="color:var(--red);font-weight:800">' + djT2('Verifikasyon refize — kontakte kontak@djakoutmache.com', 'Verification declined — contact kontak@djakoutmache.com', 'Vérification refusée — contactez kontak@djakoutmache.com') + '</span>'
+      : '<span style="color:#8A6100;font-weight:800">⏳ ' + djT2('Badj Verifye a an atant (48 è)', 'Verified badge pending (48h)', 'Badge Vérifié en attente (48 h)') + '</span>');
+  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djT2('Bonjou, ', 'Hello, ', 'Bonjour, ') + djEsc(s.shop_name) + ' 👋</h1>' +
+    '<p style="color:var(--muted);margin-top:4px">' + djT2('Boutik ou a · ', 'Your shop · ', 'Votre boutique · ') + djEsc(s.city) + ' · ' + badge + '</p>';
 
   // --- Stripe + baryè piblikasyon an ---
   if (gate.canPublish) {
     h += '<div class="gate-box ok"><strong>✓ Stripe:</strong> ' +
       djT2('Stripe ou a konekte epi aktive — ou ka pibliye pwodwi epi resevwa peman. Stripe peye w dirèkteman; ou kenbe 90% sou chak vant.',
-           'Your Stripe is connected and activated — you can publish products and receive payments. Stripe pays you directly; you keep 90% of every sale.') + '</div>';
+           'Your Stripe is connected and activated — you can publish products and receive payments. Stripe pays you directly; you keep 90% of every sale.', 'Votre compte Stripe est connecté et activé — vous pouvez publier des produits et recevoir des paiements. Stripe vous paie directement ; vous gardez 90 % de chaque vente.') + '</div>';
   } else {
     h += '<div class="gate-box"><strong>Stripe:</strong> ' +
       djT2('Pou w pibliye pwodwi, ou bezwen yon kont vandè epi Stripe ou a dwe konekte epi aktive. San Stripe aktive, ou ka prepare pwodwi an bouyon, men ou pa ka pibliye yo. ',
-           'To publish products, you need a seller account and your Stripe must be connected and activated. Without an activated Stripe, you can prepare products as drafts, but you cannot publish them. ') +
-      '<br><button class="mini-btn" style="margin-top:10px" onclick="djStripeConnect()">' + djT2('Konekte Stripe mwen (gratis)', 'Connect my Stripe (free)') + '</button></div>';
+           'To publish products, you need a seller account and your Stripe must be connected and activated. Without an activated Stripe, you can prepare products as drafts, but you cannot publish them. ', 'Pour publier des produits, il vous faut un compte vendeur et votre compte Stripe doit être connecté et activé. Sans Stripe activé, vous pouvez préparer vos produits en brouillon, mais vous ne pouvez pas les publier. ') +
+      '<br><button class="mini-btn" style="margin-top:10px" onclick="djStripeConnect()">' + djT2('Konekte Stripe mwen (gratis)', 'Connect my Stripe (free)', 'Connecter mon compte Stripe (gratuit)') + '</button></div>';
   }
 
   h += '<section class="dash-stats">' +
-    '<div class="stat"><div class="v">' + djMoney(st.monthSalesCents) + '</div><div class="l">' + djT2('Vant mwa sa a', 'Sales this month') + '</div></div>' +
-    '<div class="stat red"><div class="v">' + st.ordersToShip + '</div><div class="l">' + djT2('Kòmand pou voye', 'Orders to ship') + '</div></div>' +
-    '<div class="stat"><div class="v">' + st.ordersInTransit + '</div><div class="l">' + djT2('An wout', 'In transit') + '</div></div>' +
-    '<div class="stat green"><div class="v">' + djMoney(st.earnedCents) + '</div><div class="l">' + djT2('Pati pa w sou livrezon yo (90%)', 'Your share on deliveries (90%)') + '</div><div class="s">' + djT2('Stripe peye w dirèkteman', 'Stripe pays you directly') + '</div></div></section>';
+    '<div class="stat"><div class="v">' + djMoney(st.monthSalesCents) + '</div><div class="l">' + djT2('Vant mwa sa a', 'Sales this month', 'Ventes ce mois-ci') + '</div></div>' +
+    '<div class="stat red"><div class="v">' + st.ordersToShip + '</div><div class="l">' + djT2('Kòmand pou voye', 'Orders to ship', 'Commandes à expédier') + '</div></div>' +
+    '<div class="stat"><div class="v">' + st.ordersInTransit + '</div><div class="l">' + djT2('An wout', 'In transit', 'En transit') + '</div></div>' +
+    '<div class="stat green"><div class="v">' + djMoney(st.earnedCents) + '</div><div class="l">' + djT2('Pati pa w sou livrezon yo (90%)', 'Your share on deliveries (90%)', 'Votre part sur les livraisons (90 %)') + '</div><div class="s">' + djT2('Stripe peye w dirèkteman', 'Stripe pays you directly', 'Stripe vous paie directement') + '</div></div></section>';
 
   // --- Kòmand ---
-  h += '<section class="dsec"><h2>' + djT2('Kòmand m yo', 'My orders') + '</h2>';
-  if (!d.orders.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen kòmand. Depi yon achtè kòmande yon pwodwi w, l ap parèt isit la.', 'No orders yet. As soon as a buyer orders one of your products, it will appear here.') + '</p>';
+  h += '<section class="dsec"><h2>' + djT2('Kòmand m yo', 'My orders', 'Mes commandes') + '</h2>';
+  if (!d.orders.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen kòmand. Depi yon achtè kòmande yon pwodwi w, l ap parèt isit la.', 'No orders yet. As soon as a buyer orders one of your products, it will appear here.', 'Aucune commande pour le moment. Dès qu\u2019un acheteur commandera un de vos produits, elle apparaîtra ici.') + '</p>';
   d.orders.forEach(function(o){
     h += '<div class="orow"><span class="code">' + o.code + '</span>' +
       '<span class="who"><strong>' + djItemsLine(o) + '</strong><br>' +
       '<span style="color:var(--muted);font-size:13.5px">' + String(o.created_at || '').slice(0, 10) +
-      ' · ' + djT2('Sou-total', 'Subtotal') + ' ' + djMoney(o.subtotal_cents) + ' · ' + djT2('Livrezon', 'Shipping') + ' ' + djMoney(o.shipping_cents) +
-      ' · ' + djT2('Frè Djakout (10%)', 'Djakout fee (10%)') + ' ' + djMoney(o.fee_cents) + '</span>' +
+      ' · ' + djT2('Sou-total', 'Subtotal', 'Sous-total') + ' ' + djMoney(o.subtotal_cents) + ' · ' + djT2('Livrezon', 'Shipping', 'Livraison') + ' ' + djMoney(o.shipping_cents) +
+      ' · ' + djT2('Frè Djakout (10%)', 'Djakout fee (10%)', 'Frais Djakout (10 %)') + ' ' + djMoney(o.fee_cents) + '</span>' +
       (['paid', 'shipped', 'delivered'].includes(o.status)
-        ? '<br><span style="font-size:13.5px">' + djT2('Voye bay:', 'Ship to:') + ' ' + djEsc(o.ship_name || o.buyer_display_name || '') + ' — ' +
+        ? '<br><span style="font-size:13.5px">' + djT2('Voye bay:', 'Ship to:', 'Expédier à :') + ' ' + djEsc(o.ship_name || o.buyer_display_name || '') + ' — ' +
           djEsc([o.ship_line1, o.ship_city, o.ship_state, o.ship_postal, o.ship_country].filter(Boolean).join(', ')) +
           (o.buyer_phone ? ' · <a href="tel:' + o.buyer_phone + '" style="color:var(--blue);font-weight:700">' + o.buyer_phone + '</a>' : '') + '</span>'
         : '') +
-      (o.tracking_number ? '<br><span style="font-size:13.5px">' + djT2('Swivi:', 'Tracking:') + ' ' + djEsc(o.carrier || '') + ' ' + djEsc(o.tracking_number) + '</span>' : '') +
-      (o.return_reason ? '<br><span style="font-size:13.5px">' + djT2('Rezon retou a:', 'Return reason:') + ' ' + djEsc(o.return_reason) + '</span>' : '') +
+      (o.tracking_number ? '<br><span style="font-size:13.5px">' + djT2('Swivi:', 'Tracking:', 'Suivi :') + ' ' + djEsc(o.carrier || '') + ' ' + djEsc(o.tracking_number) + '</span>' : '') +
+      (o.return_reason ? '<br><span style="font-size:13.5px">' + djT2('Rezon retou a:', 'Return reason:', 'Motif du retour :') + ' ' + djEsc(o.return_reason) + '</span>' : '') +
       '</span>' +
       '<span class="amt">' + djMoney(o.total_cents) + '</span>' + djChipFor(o.status) + djReturnChip(o) +
       (o.status === 'paid'
-        ? '<span style="display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:6px"><input class="dash-input sm" id="car-' + o.id + '" placeholder="' + djT2('Transpò (USPS, UPS…)', 'Carrier (USPS, UPS…)') + '"><input class="dash-input sm" id="trk-' + o.id + '" placeholder="' + djT2('Nimewo swivi', 'Tracking number') + '"><button class="mini-btn red" onclick="djShipOrder(' + o.id + ')">' + djT2('Voye kòmand la', 'Ship the order') + '</button></span>'
+        ? '<span style="display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:6px"><input class="dash-input sm" id="car-' + o.id + '" placeholder="' + djT2('Transpò (USPS, UPS…)', 'Carrier (USPS, UPS…)', 'Transporteur (USPS, UPS…)') + '"><input class="dash-input sm" id="trk-' + o.id + '" placeholder="' + djT2('Nimewo swivi', 'Tracking number', 'Numéro de suivi') + '"><button class="mini-btn red" onclick="djShipOrder(' + o.id + ')">' + djT2('Voye kòmand la', 'Ship the order', 'Expédier la commande') + '</button></span>'
         : '') +
       (o.status === 'shipped'
-        ? '<button class="mini-btn ghost" onclick="djMarkDelivered(' + o.id + ')">' + djT2('Make livre', 'Mark delivered') + '</button>'
+        ? '<button class="mini-btn ghost" onclick="djMarkDelivered(' + o.id + ')">' + djT2('Make livre', 'Mark delivered', 'Marquer comme livré') + '</button>'
         : '') +
       (o.return_status === 'requested'
-        ? '<span style="display:flex;gap:6px;margin-top:6px"><button class="mini-btn" onclick="djReturnDecide(' + o.id + ',true)">' + djT2('Apwouve retou a (ranbouse)', 'Approve return (refund)') + '</button><button class="mini-btn ghost" onclick="djReturnDecide(' + o.id + ',false)">' + djT2('Refize', 'Decline') + '</button></span>'
+        ? '<span style="display:flex;gap:6px;margin-top:6px"><button class="mini-btn" onclick="djReturnDecide(' + o.id + ',true)">' + djT2('Apwouve retou a (ranbouse)', 'Approve return (refund)', 'Approuver le retour (rembourser)') + '</button><button class="mini-btn ghost" onclick="djReturnDecide(' + o.id + ',false)">' + djT2('Refize', 'Decline', 'Refuser') + '</button></span>'
         : '') +
       '</div>';
   });
   h += '</section>';
 
   // --- Pwodwi ---
-  h += '<section class="dsec"><h2>' + djT2('Pwodwi m yo', 'My products') + '</h2>';
-  if (!d.products.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen pwodwi. Ajoute premye pwodwi w anba a.', 'No products yet. Add your first product below.') + '</p>';
+  h += '<section class="dsec"><h2>' + djT2('Pwodwi m yo', 'My products', 'Mes produits') + '</h2>';
+  if (!d.products.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen pwodwi. Ajoute premye pwodwi w anba a.', 'No products yet. Add your first product below.', 'Aucun produit pour le moment. Ajoutez votre premier produit ci-dessous.') + '</p>';
   d.products.forEach(function(p){
     var img = p.photo_url ? '<img src="' + DJ_API + p.photo_url + '" alt="">' : '<span class="tile">' + djEsc((p.name || '?').charAt(0)) + '</span>';
     h += '<div class="prow">' + img + '<span class="pn"><strong>' + djEsc(p.name) + '</strong><br>' +
       '<span style="color:var(--muted);font-size:13.5px">' + djMoney(p.price_cents) +
-      ' · ' + djT2('Livrezon', 'Shipping') + ' ' + djMoney(p.shipping_cents) +
-      ' · ' + djT2('Stok:', 'Stock:') + ' ' + p.stock + '</span></span>' +
+      ' · ' + djT2('Livrezon', 'Shipping', 'Livraison') + ' ' + djMoney(p.shipping_cents) +
+      ' · ' + djT2('Stok:', 'Stock:', 'Stock :') + ' ' + p.stock + '</span></span>' +
       (p.active
-        ? '<span class="chip ok">' + djT2('PIBLIYE', 'PUBLISHED') + '</span><button class="mini-btn ghost" onclick="djUnpublish(' + p.id + ')">' + djT2('Retire', 'Unpublish') + '</button>'
-        : '<span class="chip draft">' + djT2('BOUYON', 'DRAFT') + '</span><button class="mini-btn" onclick="djPublish(' + p.id + ')">' + djT2('Pibliye', 'Publish') + '</button>') +
+        ? '<span class="chip ok">' + djT2('PIBLIYE', 'PUBLISHED', 'PUBLIÉ') + '</span><button class="mini-btn ghost" onclick="djUnpublish(' + p.id + ')">' + djT2('Retire', 'Unpublish', 'Retirer') + '</button>'
+        : '<span class="chip draft">' + djT2('BOUYON', 'DRAFT', 'BROUILLON') + '</span><button class="mini-btn" onclick="djPublish(' + p.id + ')">' + djT2('Pibliye', 'Publish', 'Publier') + '</button>') +
       '</div>';
   });
   h += '<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:6px">' +
-    '<strong>' + djT2('Ajoute yon pwodwi', 'Add a product') + '</strong>' +
-    '<label class="f">' + djT2('Non pwodwi a', 'Product name') + '</label><input class="dash-input" id="np-name">' +
-    '<label class="f">' + djT2('Deskripsyon', 'Description') + '</label><input class="dash-input" id="np-desc">' +
-    '<label class="f">' + djT2('Pri (USD)', 'Price (USD)') + '</label><input class="dash-input sm" id="np-price" inputmode="decimal" placeholder="12.99">' +
-    '<label class="f">' + djT2('Frè livrezon (USD, 0 = gratis)', 'Shipping fee (USD, 0 = free)') + '</label><input class="dash-input sm" id="np-ship" inputmode="decimal" placeholder="5.99">' +
-    '<label class="f">' + djT2('Stok', 'Stock') + '</label><input class="dash-input sm" id="np-stock" inputmode="numeric" placeholder="10">' +
-    '<label class="f">' + djT2('Foto pwodwi a', 'Product photo') + '</label><input type="file" id="np-photo" accept="image/*" style="margin:6px 0">' +
-    '<label style="display:block;margin:8px 0"><input type="checkbox" id="np-publish"> ' + djT2('Pibliye touswit (Stripe aktive obligatwa)', 'Publish right away (activated Stripe required)') + '</label>' +
-    '<button class="mini-btn" onclick="djAddProduct()">' + djT2('Ajoute pwodwi a', 'Add the product') + '</button>' +
+    '<strong>' + djT2('Ajoute yon pwodwi', 'Add a product', 'Ajouter un produit') + '</strong>' +
+    '<label class="f">' + djT2('Non pwodwi a', 'Product name', 'Nom du produit') + '</label><input class="dash-input" id="np-name">' +
+    '<label class="f">' + djT2('Deskripsyon', 'Description', 'Description') + '</label><input class="dash-input" id="np-desc">' +
+    '<label class="f">' + djT2('Pri (USD)', 'Price (USD)', 'Prix (USD)') + '</label><input class="dash-input sm" id="np-price" inputmode="decimal" placeholder="12.99">' +
+    '<label class="f">' + djT2('Frè livrezon (USD, 0 = gratis)', 'Shipping fee (USD, 0 = free)', 'Frais de livraison (USD, 0 = gratuit)') + '</label><input class="dash-input sm" id="np-ship" inputmode="decimal" placeholder="5.99">' +
+    '<label class="f">' + djT2('Stok', 'Stock', 'Stock') + '</label><input class="dash-input sm" id="np-stock" inputmode="numeric" placeholder="10">' +
+    '<label class="f">' + djT2('Foto pwodwi a', 'Product photo', 'Photo du produit') + '</label><input type="file" id="np-photo" accept="image/*" style="margin:6px 0">' +
+    '<label style="display:block;margin:8px 0"><input type="checkbox" id="np-publish"> ' + djT2('Pibliye touswit (Stripe aktive obligatwa)', 'Publish right away (activated Stripe required)', 'Publier tout de suite (Stripe activé requis)') + '</label>' +
+    '<button class="mini-btn" onclick="djAddProduct()">' + djT2('Ajoute pwodwi a', 'Add the product', 'Ajouter le produit') + '</button>' +
     '<p class="form-err" id="np-err"></p></div>';
   h += '</section>';
-  if (st.rating) h += '<section class="dsec"><div style="font-size:16px"><span style="color:#E8A33D;font-size:19px">★</span> <strong>' + st.rating + '</strong> <span style="color:var(--muted)">(' + st.ratingCount + ' ' + djT2('evalyasyon', 'ratings') + ')</span></div></section>';
+  if (st.rating) h += '<section class="dsec"><div style="font-size:16px"><span style="color:#E8A33D;font-size:19px">★</span> <strong>' + st.rating + '</strong> <span style="color:var(--muted)">(' + st.ratingCount + ' ' + djT2('evalyasyon', 'ratings', 'évaluations') + ')</span></div></section>';
   djShowLive(h);
 }
 function djStripeConnect(){
@@ -293,29 +294,29 @@ function djStripeConnect(){
 function djShipOrder(id){
   var carrier = document.getElementById('car-' + id), trk = document.getElementById('trk-' + id);
   var trackingNumber = trk ? trk.value.trim() : '';
-  if (!trackingNumber) { djToast(djT2('Ekri nimewo swivi a anvan.', 'Enter the tracking number first.')); return; }
+  if (!trackingNumber) { djToast(djT2('Ekri nimewo swivi a anvan.', 'Enter the tracking number first.', 'Entrez d\u2019abord le numéro de suivi.')); return; }
   djApi('/api/orders/' + id + '/ship', { method: 'POST', timeout: 45000, body: { carrier: carrier ? carrier.value.trim() : '', trackingNumber: trackingNumber } })
-    .then(function(){ djToast(djT2('Kòmand la make voye.', 'Order marked as shipped.')); djSellerLoad(); })
+    .then(function(){ djToast(djT2('Kòmand la make voye.', 'Order marked as shipped.', 'Commande marquée comme expédiée.')); djSellerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djMarkDelivered(id){
   djApi('/api/orders/' + id + '/delivered', { method: 'POST', timeout: 45000, body: {} })
-    .then(function(){ djToast(djT2('Kòmand la make livre.', 'Order marked as delivered.')); djSellerLoad(); })
+    .then(function(){ djToast(djT2('Kòmand la make livre.', 'Order marked as delivered.', 'Commande marquée comme livrée.')); djSellerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djReturnDecide(id, approved){
   djApi('/api/orders/' + id + '/return-decide', { method: 'POST', timeout: 45000, body: { decision: approved ? 'approved' : 'rejected' } })
-    .then(function(){ djToast(approved ? djT2('Retou a apwouve — ranbousman an pati sou Stripe.', 'Return approved — the refund is on its way through Stripe.') : djT2('Retou a refize.', 'Return declined.')); djSellerLoad(); })
+    .then(function(){ djToast(approved ? djT2('Retou a apwouve — ranbousman an pati sou Stripe.', 'Return approved — the refund is on its way through Stripe.', 'Retour approuvé — le remboursement est en route via Stripe.') : djT2('Retou a refize.', 'Return declined.', 'Retour refusé.')); djSellerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djPublish(id){
   djApi('/api/seller/products/' + id + '/publish', { method: 'POST', timeout: 45000, body: {} })
-    .then(function(){ djToast(djT2('Pwodwi a pibliye!', 'Product published!')); djSellerLoad(); })
+    .then(function(){ djToast(djT2('Pwodwi a pibliye!', 'Product published!', 'Produit publié !')); djSellerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djUnpublish(id){
   djApi('/api/seller/products/' + id + '/unpublish', { method: 'POST', timeout: 45000, body: {} })
-    .then(function(){ djToast(djT2('Pwodwi a retire nan mache a.', 'Product unpublished.')); djSellerLoad(); })
+    .then(function(){ djToast(djT2('Pwodwi a retire nan mache a.', 'Product unpublished.', 'Produit retiré du marché.')); djSellerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djAddProduct(){
@@ -334,7 +335,7 @@ function djAddProduct(){
   if (err) err.style.display = 'none';
   djApi('/api/seller/products', { method: 'POST', timeout: 60000, form: fd })
     .then(function(r){
-      djToast(r.published ? djT2('Pwodwi a pibliye!', 'Product published!') : djT2('Pwodwi a anrejistre kòm bouyon.', 'Product saved as a draft.'));
+      djToast(r.published ? djT2('Pwodwi a pibliye!', 'Product published!', 'Produit publié !') : djT2('Pwodwi a anrejistre kòm bouyon.', 'Product saved as a draft.', 'Produit enregistré comme brouillon.'));
       djSellerLoad();
     })
     .catch(function(e){ if (err) { err.style.display = 'block'; err.textContent = e.message; } djToast(e.message); });
@@ -358,36 +359,36 @@ function djBuyerVerifyReturn(){
   var o = DJ_MINE.filter(function(x){ return x.code === code && x.status === 'created'; })[0];
   if (!o) return;
   djApi('/api/orders/' + o.id + '/pay/verify', { method: 'POST', timeout: 45000, body: { sessionId: sid } })
-    .then(function(){ djToast(djT2('Peman w konfime! Mèsi.', 'Your payment is confirmed! Thank you.')); djBuyerLoad(); })
+    .then(function(){ djToast(djT2('Peman w konfime! Mèsi.', 'Your payment is confirmed! Thank you.', 'Votre paiement est confirmé ! Merci.')); djBuyerLoad(); })
     .catch(function(){});
 }
 function djBuyerRender(){
   if (!DJ_MINE) return;
-  djWho('<span style="font-size:15px">' + djT2('Konekte kòm achtè', 'Signed in as a buyer') + '</span>');
-  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djT2('Kòmand mwen yo', 'My orders') + ' 🧾</h1>' +
-    '<p style="color:var(--muted);margin-top:4px">' + djT2('Vandè a voye kòmand ou a nan 1–7 jou ouvrab. Ou gen 30 jou apre livrezon an pou w mande yon retou si w pa satisfè.', 'The seller ships your order within 1–7 business days. You have 30 days after delivery to request a return if you are not satisfied.') + '</p>';
+  djWho('<span style="font-size:15px">' + djT2('Konekte kòm achtè', 'Signed in as a buyer', 'Connecté en tant qu\u2019acheteur') + '</span>');
+  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djT2('Kòmand mwen yo', 'My orders', 'Mes commandes') + ' 🧾</h1>' +
+    '<p style="color:var(--muted);margin-top:4px">' + djT2('Vandè a voye kòmand ou a nan 1–7 jou ouvrab. Ou gen 30 jou apre livrezon an pou w mande yon retou si w pa satisfè.', 'The seller ships your order within 1–7 business days. You have 30 days after delivery to request a return if you are not satisfied.', 'Le vendeur expédie votre commande sous 1 à 7 jours ouvrables. Vous avez 30 jours après la livraison pour demander un retour si vous n\u2019êtes pas satisfait.') + '</p>';
   h += '<section class="dsec">';
-  if (!DJ_MINE.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen kòmand sou kont sa a.', 'No orders on this account yet.') + '</p>';
+  if (!DJ_MINE.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen kòmand sou kont sa a.', 'No orders on this account yet.', 'Aucune commande sur ce compte pour le moment.') + '</p>';
   DJ_MINE.forEach(function(o){
     h += '<div class="orow"><span class="code">' + o.code + '</span>' +
       '<span class="who"><strong>' + djItemsLine(o) + '</strong><br>' +
       '<span style="color:var(--muted);font-size:13.5px">' + djEsc(o.shop_name || '') + ' · ' + String(o.created_at || '').slice(0, 10) + '</span>' +
-      (o.tracking_number ? '<br><span style="font-size:13.5px">' + djT2('Swivi:', 'Tracking:') + ' ' + djEsc(o.carrier || '') + ' <strong>' + djEsc(o.tracking_number) + '</strong></span>' : '') +
-      (o.status === 'delivered' && o.return_by ? '<br><span style="font-size:13.5px">' + djT2('Ou ka mande retou jiska', 'You can request a return until') + ' ' + String(o.return_by).slice(0, 10) + '</span>' : '') +
-      (o.return_status === 'requested' ? '<br><span style="font-size:13.5px">' + djT2('Demann retou w la ap tann desizyon vandè a.', 'Your return request is awaiting the seller\u2019s decision.') + '</span>' : '') +
+      (o.tracking_number ? '<br><span style="font-size:13.5px">' + djT2('Swivi:', 'Tracking:', 'Suivi :') + ' ' + djEsc(o.carrier || '') + ' <strong>' + djEsc(o.tracking_number) + '</strong></span>' : '') +
+      (o.status === 'delivered' && o.return_by ? '<br><span style="font-size:13.5px">' + djT2('Ou ka mande retou jiska', 'You can request a return until', 'Vous pouvez demander un retour jusqu\u2019au') + ' ' + String(o.return_by).slice(0, 10) + '</span>' : '') +
+      (o.return_status === 'requested' ? '<br><span style="font-size:13.5px">' + djT2('Demann retou w la ap tann desizyon vandè a.', 'Your return request is awaiting the seller\u2019s decision.', 'Votre demande de retour attend la décision du vendeur.') + '</span>' : '') +
       '</span>' +
       '<span class="amt">' + djMoney(o.total_cents) + '</span>' + djChipFor(o.status) + djReturnChip(o) +
       (o.status === 'created'
-        ? '<span style="display:flex;gap:6px;margin-top:6px"><button class="mini-btn" onclick="djPayOrder(' + o.id + ')">' + djT2('Peye kounya', 'Pay now') + '</button><button class="mini-btn ghost" onclick="djCancelOrder(' + o.id + ')">' + djT2('Anile', 'Cancel') + '</button></span>'
+        ? '<span style="display:flex;gap:6px;margin-top:6px"><button class="mini-btn" onclick="djPayOrder(' + o.id + ')">' + djT2('Peye kounya', 'Pay now', 'Payer maintenant') + '</button><button class="mini-btn ghost" onclick="djCancelOrder(' + o.id + ')">' + djT2('Anile', 'Cancel', 'Annuler') + '</button></span>'
         : '') +
       (o.status === 'shipped'
-        ? '<button class="mini-btn" onclick="djConfirmReceipt(' + o.id + ')">' + djT2('M resevwa l ✓', 'I received it ✓') + '</button>'
+        ? '<button class="mini-btn" onclick="djConfirmReceipt(' + o.id + ')">' + djT2('M resevwa l ✓', 'I received it ✓', 'Je l\u2019ai reçu ✓') + '</button>'
         : '') +
       (o.status === 'delivered' && o.return_open
-        ? '<span style="display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:6px"><input class="dash-input sm" id="rr-' + o.id + '" placeholder="' + djT2('Rezon retou a', 'Reason for the return') + '"><button class="mini-btn ghost" onclick="djReturnRequest(' + o.id + ')">' + djT2('Mande yon retou', 'Request a return') + '</button></span>'
+        ? '<span style="display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:6px"><input class="dash-input sm" id="rr-' + o.id + '" placeholder="' + djT2('Rezon retou a', 'Reason for the return', 'Motif du retour') + '"><button class="mini-btn ghost" onclick="djReturnRequest(' + o.id + ')">' + djT2('Mande yon retou', 'Request a return', 'Demander un retour') + '</button></span>'
         : '') +
       (o.status === 'delivered'
-        ? '<span style="display:flex;gap:6px;margin-top:6px;align-items:center"><span style="font-size:13.5px">' + djT2('Note vandè a:', 'Rate the seller:') + '</span><select id="rt-' + o.id + '" class="dash-input sm" style="max-width:90px"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><button class="mini-btn ghost" onclick="djRate(' + o.id + ')">★</button></span>'
+        ? '<span style="display:flex;gap:6px;margin-top:6px;align-items:center"><span style="font-size:13.5px">' + djT2('Note vandè a:', 'Rate the seller:', 'Notez le vendeur :') + '</span><select id="rt-' + o.id + '" class="dash-input sm" style="max-width:90px"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><button class="mini-btn ghost" onclick="djRate(' + o.id + ')">★</button></span>'
         : '') +
       '</div>';
   });
@@ -396,29 +397,29 @@ function djBuyerRender(){
 }
 function djPayOrder(id){
   djApi('/api/orders/' + id + '/pay', { method: 'POST', timeout: 45000, body: {} })
-    .then(function(r){ if (r.redirectUrl) location.href = r.redirectUrl; else djToast(djT2('Peman an poko ka lanse.', 'Payment cannot be launched yet.')); })
+    .then(function(r){ if (r.redirectUrl) location.href = r.redirectUrl; else djToast(djT2('Peman an poko ka lanse.', 'Payment cannot be launched yet.', 'Le paiement ne peut pas encore être lancé.')); })
     .catch(function(e){ djToast(e.message); });
 }
 function djCancelOrder(id){
   djApi('/api/orders/' + id + '/cancel', { method: 'POST', timeout: 45000, body: {} })
-    .then(function(){ djToast(djT2('Kòmand la anile.', 'Order cancelled.')); djBuyerLoad(); })
+    .then(function(){ djToast(djT2('Kòmand la anile.', 'Order cancelled.', 'Commande annulée.')); djBuyerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djConfirmReceipt(id){
   djApi('/api/orders/' + id + '/confirm-receipt', { method: 'POST', timeout: 45000, body: {} })
-    .then(function(){ djToast(djT2('Mèsi! Livrezon an konfime.', 'Thank you! Delivery confirmed.')); djBuyerLoad(); })
+    .then(function(){ djToast(djT2('Mèsi! Livrezon an konfime.', 'Thank you! Delivery confirmed.', 'Merci ! Livraison confirmée.')); djBuyerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djReturnRequest(id){
   var inp = document.getElementById('rr-' + id);
   djApi('/api/orders/' + id + '/return-request', { method: 'POST', timeout: 45000, body: { reason: inp ? inp.value.trim() : '' } })
-    .then(function(){ djToast(djT2('Demann retou a voye bay vandè a.', 'Return request sent to the seller.')); djBuyerLoad(); })
+    .then(function(){ djToast(djT2('Demann retou a voye bay vandè a.', 'Return request sent to the seller.', 'Demande de retour envoyée au vendeur.')); djBuyerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
 function djRate(id){
   var sel = document.getElementById('rt-' + id);
   djApi('/api/orders/' + id + '/rate', { method: 'POST', timeout: 45000, body: { sellerStars: sel ? Number(sel.value) : 5 } })
-    .then(function(){ djToast(djT2('Mèsi pou nòt ou a!', 'Thanks for your rating!')); })
+    .then(function(){ djToast(djT2('Mèsi pou nòt ou a!', 'Thanks for your rating!', 'Merci pour votre note !')); })
     .catch(function(e){ djToast(e.message); });
 }
 
