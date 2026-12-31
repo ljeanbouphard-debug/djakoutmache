@@ -425,9 +425,13 @@ function submitSignup(kind){
   if (!validPhone(phone)) bad.push(pre + 'phone');
   if (!extra) bad.push((kind === 'seller') ? 'f-s-sells' : 'f-c-plate');
   if (kind === 'seller' && !address) bad.push('f-s-address');
+  if (kind === 'seller') {
+    var em = val('f-s-email');
+    if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) bad.push('f-s-email');
+  }
   if (!hasFile(f1)) bad.push(f1);
   if (!hasFile(f2)) bad.push(f2);
-  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', 'f-s-address', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
+  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', 'f-s-address', 'f-s-email', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
   bad.forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add('bad'); });
   var err = document.getElementById(pre + 'err');
   var L = window.DJ_LANG;
@@ -617,7 +621,8 @@ function djSignupConfirm(){
         fd.append('shopName', val('f-s-shop'));
         fd.append('city', val('f-s-city'));
         fd.append('shopAddress', val('f-s-address'));
-        if (val('f-s-email')) fd.append('email', val('f-s-email'));
+        fd.append('email', val('f-s-email'));
+        fd.append('lang', window.DJ_LANG || 'kr');
         file('f-s-idphoto', 'idPhoto'); file('f-s-shopphoto', 'shopPhoto');
         return djApi('/api/sellers/signup', { method: 'POST', timeout: 60000, form: fd });
       }
