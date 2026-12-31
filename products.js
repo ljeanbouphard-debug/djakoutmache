@@ -1,425 +1,223 @@
 var PRODUCTS = {
- "soulye": {
-  "img": "assets/prod-shoe.jpg",
-  "price": 4750,
-  "usd": "$36",
-  "stars": "4.8",
-  "sales": 23,
-  "stock": 5,
-  "fee": 200,
-  "veh": "moto",
-  "mode": "home",
+ "manba": {
+  "img": "assets/prod-manba.jpg",
+  "price": 12.99,
+  "ship": 5.99,
+  "stock": 24,
+  "catkey": "manba",
   "name": {
-   "kr": "Soulye espò gason — nwa ak wouj",
-   "fr": "Chaussures de sport homme — noir et rouge"
+   "kr": "Manba pike — 16 oz",
+   "en": "Manba — Spicy Peanut Butter, 16 oz"
   },
   "card": {
-   "kr": "Soulye espò gason",
-   "fr": "Chaussures de sport homme"
+   "kr": "Manba pike",
+   "en": "Manba (Spicy Peanut Butter)"
   },
   "cat": {
-   "kr": "Soulye",
-   "fr": "Chaussures"
+   "kr": "Manba",
+   "en": "Manba"
   },
   "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "Stil Ak Gou",
-  "loc": {
-   "kr": "Tobèk",
-   "fr": "Torbeck"
-  },
-  "time": {
-   "kr": "menm jou, anvan 3è PM",
-   "fr": "jour même, avant 15h"
-  },
-  "point": {
-   "kr": "Boutik Marie, Mache Tobèk",
-   "fr": "Boutik Marie, Marché de Torbeck"
+   "kr": "EGZANP",
+   "en": "EXAMPLE"
   },
   "desc": {
-   "kr": "Soulye espò gason, nèf, nan bwat orijinal li. Semèl mou ki pa glise, bon pou kouri ak pou chak jou.",
-   "fr": "Chaussures de sport homme, neuves, dans leur boîte d'origine. Semelle souple antidérapante, adaptées à la course et au quotidien."
+   "kr": "Manba pike ayisyen, fèt ak pistach griye ak piman, jan nou konnen l lakay. Bon sou pen, sou kasav, oswa konsa.",
+   "en": "Haitian spicy peanut butter made with roasted peanuts and hot pepper, the way it tastes back home. Good on bread, on kasav, or straight from the jar."
   },
   "specs": [
    {
-    "kr": "Pwenti ki disponib: 40, 41, 42, 43, 44",
-    "fr": "Pointures disponibles : 40, 41, 42, 43, 44"
+    "kr": "Pwa: 16 oz (454 g)",
+    "en": "Weight: 16 oz (454 g)"
    },
    {
-    "kr": "Koulè: nwa ak wouj",
-    "fr": "Couleur : noir et rouge"
-   },
-   {
-    "kr": "Kondisyon: nèf, pa janm mete",
-    "fr": "État : neuf, jamais portées"
+    "kr": "Engredyan: pistach, piman, sèl",
+    "en": "Ingredients: peanuts, hot pepper, salt"
    }
   ]
  },
- "telefon": {
-  "img": "assets/prod-phone.jpg",
-  "price": 24500,
-  "usd": "$185",
-  "stars": "4.9",
-  "sales": 31,
-  "stock": 8,
-  "fee": 200,
-  "veh": "moto",
-  "mode": "home",
+ "kafe": {
+  "img": "assets/prod-kafe.jpg",
+  "price": 16.99,
+  "ship": 5.99,
+  "stock": 18,
+  "catkey": "kafe",
   "name": {
-   "kr": "Telefòn Samsung Galaxy A15",
-   "fr": "Téléphone Samsung Galaxy A15"
+   "kr": "Kafe ayisyen — 12 oz",
+   "en": "Haitian Coffee — 12 oz"
   },
   "card": {
-   "kr": "Telefòn Samsung Galaxy A15",
-   "fr": "Téléphone Samsung Galaxy A15"
+   "kr": "Kafe ayisyen",
+   "en": "Haitian Coffee"
   },
   "cat": {
-   "kr": "Telefòn & Elektwonik",
-   "fr": "Téléphones & Électronique"
+   "kr": "Kafe",
+   "en": "Coffee"
   },
   "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "TechKay",
-  "loc": {
-   "kr": "Okay",
-   "fr": "Les Cayes"
-  },
-  "time": {
-   "kr": "menm jou, anvan 3è PM",
-   "fr": "jour même, avant 15h"
-  },
-  "point": {
-   "kr": "Boutik Solèy, Santvil Okay",
-   "fr": "Boutik Solèy, Centre-ville, Les Cayes"
+   "kr": "EGZANP",
+   "en": "EXAMPLE"
   },
   "desc": {
-   "kr": "Telefòn Samsung Galaxy A15, nèf, nan bwat li ak tout akseswa li yo. Vandè a verifye sou entènèt pa Djakout Mache.",
-   "fr": "Téléphone Samsung Galaxy A15, neuf, dans sa boîte avec tous ses accessoires. Vendeur vérifié en ligne par Djakout Mache."
+   "kr": "Kafe ayisyen an grenn, soti nan mòn Ayiti yo. Griye fre, gou rich — pou moun ki konn bon kafe.",
+   "en": "Haitian whole-bean coffee from Haiti's mountain farms. Freshly roasted, with a rich taste — for people who know good coffee."
   },
   "specs": [
    {
-    "kr": "Mak: Samsung Galaxy A15",
-    "fr": "Marque : Samsung Galaxy A15"
+    "kr": "Pwa: 12 oz (340 g)",
+    "en": "Weight: 12 oz (340 g)"
    },
    {
-    "kr": "Kondisyon: nèf, nan bwat",
-    "fr": "État : neuf, dans sa boîte"
+    "kr": "Kalite: grenn antye, griye mwayen",
+    "en": "Type: whole bean, medium roast"
    }
   ]
  },
- "pafen": {
-  "img": "assets/prod-perfume.jpg",
-  "price": 3200,
-  "usd": "$24",
-  "stars": "5.0",
-  "sales": 12,
-  "stock": 10,
-  "fee": 200,
-  "veh": "moto",
-  "mode": "pickup",
+ "pikliz": {
+  "img": "assets/prod-pikliz.jpg",
+  "price": 9.49,
+  "ship": 5.49,
+  "stock": 30,
+  "catkey": "sos",
   "name": {
-   "kr": "Pafen Nuit d'Or — 100 ml",
-   "fr": "Parfum Nuit d'Or — 100 ml"
+   "kr": "Pikliz — 16 oz",
+   "en": "Pikliz — Haitian Spicy Slaw, 16 oz"
   },
   "card": {
-   "kr": "Pafen Nuit d'Or — 100 ml",
-   "fr": "Parfum Nuit d'Or — 100 ml"
+   "kr": "Pikliz",
+   "en": "Pikliz"
   },
   "cat": {
-   "kr": "Bote",
-   "fr": "Beauté"
+   "kr": "Sòs & Pikliz",
+   "en": "Sauces & Pikliz"
   },
   "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "Bote Lakay",
-  "loc": {
-   "kr": "Okay",
-   "fr": "Les Cayes"
-  },
-  "time": {
-   "kr": "menm jou, anvan 3è PM",
-   "fr": "jour même, avant 15h"
-  },
-  "point": {
-   "kr": "Boutik Solèy, Santvil Okay",
-   "fr": "Boutik Solèy, Centre-ville, Les Cayes"
+   "kr": "EGZANP",
+   "en": "EXAMPLE"
   },
   "desc": {
-   "kr": "Pafen Nuit d'Or, boutèy 100 ml, nèf epi sele. Sant dous ki rete lontan sou ou.",
-   "fr": "Parfum Nuit d'Or, flacon de 100 ml, neuf et scellé. Une fragrance douce qui dure longtemps."
+   "kr": "Pikliz pike ak chou, kawòt, zonyon ak piman scotch bonnet, marine nan vinèg. Li leve gou griyo, bannann peze ak tout plat fritay.",
+   "en": "Spicy pikliz with cabbage, carrots, onions and scotch bonnet peppers pickled in vinegar. It lifts griot, fried plantains and every fritay plate."
   },
   "specs": [
    {
-    "kr": "Volim: 100 ml",
-    "fr": "Volume : 100 ml"
+    "kr": "Pwa: 16 oz (454 g)",
+    "en": "Weight: 16 oz (454 g)"
    },
    {
-    "kr": "Kondisyon: nèf, sele",
-    "fr": "État : neuf, scellé"
+    "kr": "Nivo piman: pike",
+    "en": "Heat level: hot"
    }
   ]
  },
- "wob": {
-  "img": "assets/prod-dress.jpg",
-  "price": 2400,
-  "usd": "$18",
-  "stars": "4.7",
-  "sales": 9,
-  "stock": 3,
-  "fee": 200,
-  "veh": "moto",
-  "mode": "home",
+ "kasav": {
+  "img": "assets/prod-kasav.jpg",
+  "price": 7.99,
+  "ship": 4.99,
+  "stock": 40,
+  "catkey": "kasav",
   "name": {
-   "kr": "Wòb ete fanm",
-   "fr": "Robe d'été femme"
+   "kr": "Kasav manyòk",
+   "en": "Kasav — Cassava Flatbread"
   },
   "card": {
-   "kr": "Wòb ete fanm",
-   "fr": "Robe d'été femme"
+   "kr": "Kasav",
+   "en": "Kasav (Cassava Bread)"
   },
   "cat": {
-   "kr": "Rad Fanm",
-   "fr": "Vêtements Femme"
+   "kr": "Kasav & Farin",
+   "en": "Kasav & Flours"
   },
   "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "Modèn Boutique",
-  "loc": {
-   "kr": "Okay",
-   "fr": "Les Cayes"
-  },
-  "time": {
-   "kr": "menm jou, anvan 3è PM",
-   "fr": "jour même, avant 15h"
-  },
-  "point": {
-   "kr": "Boutik Solèy, Santvil Okay",
-   "fr": "Boutik Solèy, Centre-ville, Les Cayes"
+   "kr": "EGZANP",
+   "en": "EXAMPLE"
   },
   "desc": {
-   "kr": "Wòb ete fanm, lejè epi konfòtab, bon pou chalè Sid la. Twal ki respire, koupe modèn.",
-   "fr": "Robe d'été femme, légère et confortable, adaptée à la chaleur du Sud. Tissu respirant, coupe moderne."
+   "kr": "Kasav manyòk kroustiyan, jan yo fè l an Ayiti. Bon ak manba, ak konfiti, oswa ak soup.",
+   "en": "Crisp cassava flatbread, made the Haitian way. Good with manba, with jam, or with soup."
   },
   "specs": [
    {
-    "kr": "Kondisyon: nèf",
-    "fr": "État : neuf"
+    "kr": "Engredyan: manyòk, sèl",
+    "en": "Ingredients: cassava, salt"
+   },
+   {
+    "kr": "San gluten",
+    "en": "Gluten-free"
    }
   ]
  },
- "mont": {
-  "img": "assets/prod-watch.jpg",
-  "price": 5900,
-  "usd": "$45",
-  "stars": "4.9",
-  "sales": 31,
+ "chokola": {
+  "img": "assets/prod-chokola.jpg",
+  "price": 11.99,
+  "ship": 5.49,
+  "stock": 20,
+  "catkey": "chokola",
+  "name": {
+   "kr": "Boul chokola — pou chokola cho",
+   "en": "Chocolate Balls — for Haitian Hot Chocolate"
+  },
+  "card": {
+   "kr": "Boul chokola",
+   "en": "Chocolate Balls"
+  },
+  "cat": {
+   "kr": "Chokola",
+   "en": "Chocolate"
+  },
+  "cond": {
+   "kr": "EGZANP",
+   "en": "EXAMPLE"
+  },
+  "desc": {
+   "kr": "Boul chokola ak kakao ayisyen, epis ak kannèl — fonn yo nan dlo oswa lèt pou yon chokola cho epè, jan grann nou te konn fè l.",
+   "en": "Chocolate balls made with Haitian cacao, spices and cinnamon — melt them in water or milk for a thick hot chocolate, the way grandmother made it."
+  },
+  "specs": [
+   {
+    "kr": "Pake: 6 boul chokola",
+    "en": "Pack: 6 chocolate balls"
+   },
+   {
+    "kr": "Engredyan: kakao, sik, kannèl, epis",
+    "en": "Ingredients: cacao, sugar, cinnamon, spices"
+   }
+  ]
+ },
+ "atizana": {
+  "img": "assets/prod-atizana.jpg",
+  "price": 45.0,
+  "ship": 8.99,
   "stock": 6,
-  "fee": 200,
-  "veh": "moto",
-  "mode": "home",
+  "catkey": "atizana",
   "name": {
-   "kr": "Mont entelijan",
-   "fr": "Montre intelligente"
+   "kr": "Atizana metal — dansè ak tanbou, 23 pous",
+   "en": "Metal Wall Art — Dancers & Drums, 23 in"
   },
   "card": {
-   "kr": "Mont entelijan",
-   "fr": "Montre intelligente"
+   "kr": "Atizana metal ayisyen",
+   "en": "Haitian Metal Wall Art"
   },
   "cat": {
-   "kr": "Telefòn & Elektwonik",
-   "fr": "Téléphones & Électronique"
+   "kr": "Atizana",
+   "en": "Art & Crafts"
   },
   "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "TechKay",
-  "loc": {
-   "kr": "Okay",
-   "fr": "Les Cayes"
-  },
-  "time": {
-   "kr": "menm jou, anvan 3è PM",
-   "fr": "jour même, avant 15h"
-  },
-  "point": {
-   "kr": "Boutik Solèy, Santvil Okay",
-   "fr": "Boutik Solèy, Centre-ville, Les Cayes"
+   "kr": "EGZANP",
+   "en": "EXAMPLE"
   },
   "desc": {
-   "kr": "Mont entelijan, nèf, nan bwat li. Li konekte ak telefòn ou, li swiv aktivite w ak batman kè w.",
-   "fr": "Montre intelligente, neuve, dans sa boîte. Elle se connecte à votre téléphone et suit votre activité et votre rythme cardiaque."
+   "kr": "Tablo metal travayè ak men an Ayiti, nan bidon resikle: dansè ak jwè tanbou anba yon pye bwa. Chak pyès inik.",
+   "en": "Wall art hand-cut in Haiti from recycled steel drums: dancers and drummers under a tree. Every piece is unique."
   },
   "specs": [
    {
-    "kr": "Kondisyon: nèf, nan bwat",
-    "fr": "État : neuf, dans sa boîte"
-   }
-  ]
- },
- "diri": {
-  "img": "assets/prod-rice.jpg",
-  "price": 1850,
-  "usd": "$14",
-  "stars": "4.8",
-  "sales": 40,
-  "stock": 25,
-  "fee": 200,
-  "veh": "moto",
-  "mode": "pickup",
-  "name": {
-   "kr": "Sak diri lokal — 25 lb",
-   "fr": "Sac de riz local — 25 lb"
-  },
-  "card": {
-   "kr": "Sak diri lokal — 25 lb",
-   "fr": "Sac de riz local — 25 lb"
-  },
-  "cat": {
-   "kr": "Manje & Pwovizyon",
-   "fr": "Alimentation"
-  },
-  "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "Mache Lakay",
-  "loc": {
-   "kr": "Tobèk",
-   "fr": "Torbeck"
-  },
-  "time": {
-   "kr": "menm jou, anvan 3è PM",
-   "fr": "jour même, avant 15h"
-  },
-  "point": {
-   "kr": "Boutik Marie, Mache Tobèk",
-   "fr": "Boutik Marie, Marché de Torbeck"
-  },
-  "desc": {
-   "kr": "Diri lokal nan sak 25 lb, rekòt nan Sid la. Bon gou, bon pri — achte dirèk nan men vandè lokal la.",
-   "fr": "Riz local en sac de 25 lb, récolté dans le Sud. Bon goût, bon prix — acheté directement auprès du vendeur local."
-  },
-  "specs": [
-   {
-    "kr": "Pwa: 25 lb",
-    "fr": "Poids : 25 lb"
+    "kr": "Gwosè: 23 pous won",
+    "en": "Size: 23 in round"
    },
    {
-    "kr": "Kondisyon: nèf, sak sele",
-    "fr": "État : neuf, sac scellé"
-   }
-  ]
- },
- "pesez": {
-  "img": "assets/prod-drill.jpg",
-  "price": 6300,
-  "usd": "$48",
-  "stars": "4.6",
-  "sales": 7,
-  "stock": 2,
-  "fee": 350,
-  "veh": "moto",
-  "mode": "home",
-  "name": {
-   "kr": "Pèsèz elektrik",
-   "fr": "Perceuse électrique"
-  },
-  "card": {
-   "kr": "Pèsèz elektrik",
-   "fr": "Perceuse électrique"
-  },
-  "cat": {
-   "kr": "Zouti",
-   "fr": "Outils"
-  },
-  "cond": {
-   "kr": "OKAZYON",
-   "fr": "OCCASION"
-  },
-  "seller": "Zouti Pro",
-  "loc": {
-   "kr": "Okay",
-   "fr": "Les Cayes"
-  },
-  "time": {
-   "kr": "24 è",
-   "fr": "24 h"
-  },
-  "point": {
-   "kr": "Boutik Solèy, Santvil Okay",
-   "fr": "Boutik Solèy, Centre-ville, Les Cayes"
-  },
-  "desc": {
-   "kr": "Pèsèz elektrik okazyon, li mache byen — vandè a teste l anvan l poste l. Bon pou travay lakay ak sou chantye.",
-   "fr": "Perceuse électrique d'occasion, en bon état de marche — testée par le vendeur avant la mise en vente. Adaptée aux travaux à la maison et sur chantier."
-  },
-  "specs": [
-   {
-    "kr": "Kondisyon: okazyon, teste epi li mache",
-    "fr": "État : occasion, testée et fonctionnelle"
-   }
-  ]
- },
- "televizyon": {
-  "img": "assets/prod-tv.jpg",
-  "price": 21000,
-  "usd": "$159",
-  "stars": "4.9",
-  "sales": 15,
-  "stock": 4,
-  "fee": 350,
-  "veh": "machin",
-  "mode": "home",
-  "name": {
-   "kr": "Televizyon 32 pous",
-   "fr": "Télévision 32 pouces"
-  },
-  "card": {
-   "kr": "Televizyon 32 pous",
-   "fr": "Télévision 32 pouces"
-  },
-  "cat": {
-   "kr": "Telefòn & Elektwonik",
-   "fr": "Téléphones & Électronique"
-  },
-  "cond": {
-   "kr": "NÈF",
-   "fr": "NEUF"
-  },
-  "seller": "Elektwo Kay",
-  "loc": {
-   "kr": "Okay",
-   "fr": "Les Cayes"
-  },
-  "time": {
-   "kr": "24 è",
-   "fr": "24 h"
-  },
-  "point": {
-   "kr": "Boutik Solèy, Santvil Okay",
-   "fr": "Boutik Solèy, Centre-ville, Les Cayes"
-  },
-  "desc": {
-   "kr": "Televizyon 32 pous, nèf, nan bwat li. Imaj klè, bon pou tout fanmi an.",
-   "fr": "Télévision 32 pouces, neuve, dans sa boîte. Image nette, idéale pour toute la famille."
-  },
-  "specs": [
-   {
-    "kr": "Gwosè: 32 pous",
-    "fr": "Taille : 32 pouces"
-   },
-   {
-    "kr": "Kondisyon: nèf, nan bwat",
-    "fr": "État : neuf, dans sa boîte"
+    "kr": "Materyo: metal resikle, travay ak men",
+    "en": "Material: recycled steel, handmade"
    }
   ]
  }

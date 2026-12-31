@@ -4,23 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enskri — Djakout Mache</title>
-<meta property="og:title" content="Enskri gratis — Djakout Mache">
-<meta property="og:description" content="Vann sou Djakout oswa vin kourye: enskripsyon gratis, verifikasyon sou entènèt, ou kenbe 90%.">
+<meta name="description" content="Louvri boutik ou gratis sou Djakout Mache: vann pwodwi ayisyen bay dyaspora a Ozetazini ak Kanada. Ou kenbe 90% sou chak vant — komisyon 10% sèlman.">
+<meta property="og:title" content="Vann sou Djakout Mache — Enskri gratis">
+<meta property="og:description" content="Biznis ayisyen Ozetazini ak Kanada: louvri boutik ou gratis, vann pwodwi ayisyen, kenbe 90% sou chak vant.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://djakoutmache.com/enskri.html">
 <meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://djakoutmache.com/enskri.html">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
+<style>
+.intro{background:linear-gradient(180deg,#0E3A8C,#081F4D);color:#fff;padding:44px 0 38px}
+.intro h1{margin:0 0 10px;font-size:34px;line-height:1.15}
+.intro p{margin:0;max-width:720px;color:#D8E4FA;font-size:16.5px}
+.form{display:none;background:#fff;border:1px solid #DCE6F7;border-radius:16px;padding:24px;margin:22px 0 60px}
+.form h2{margin:0 0 4px;color:#081F4D;font-size:22px}
+.form .sub{color:#47597A;margin:0 0 18px;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;font-size:14px;color:#081F4D;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1.5px solid #C9D7F2;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+.field input.bad,.field select.bad,.field textarea.bad{border-color:#D92D20;background:#FFF7F5}
+.field .hint{font-size:12.5px;color:#8496B5;margin-top:5px}
+.submit{width:100%;margin-top:20px;padding:16px;border:none;border-radius:12px;background:#FF4D6A;color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.form-err{display:none;background:#FDECEA;color:#B42318;border-radius:10px;padding:11px 14px;font-size:14.5px;margin:14px 0 0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:#33456B}
+.agree input{width:20px;height:20px;margin-top:1px;flex:none}
+.fees{background:#EFF5FF;border:1px solid #C9D7F2;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#123064;margin-bottom:18px}
+</style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="wrap">
-    <div data-kr="Enskripsyon gratis — tout bagay sou entènèt, ou pa bezwen deplase" data-fr="Inscription gratuite — tout se fait en ligne, sans déplacement">Enskripsyon gratis — tout bagay sou entènèt, ou pa bezwen deplase</div>
+    <div data-kr="Peman an sekirite ak kat — Stripe · Tout pri an dola ameriken (USD)" data-en="Secure card payments — Stripe · All prices in US dollars (USD)">Peman an sekirite ak kat — Stripe · Tout pri an dola ameriken (USD)</div>
     <div class="lang">
       <button id="btn-kr" class="active" onclick="setLang('kr')">Kreyòl</button>
-      <button id="btn-fr" onclick="setLang('fr')">Français</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
     </div>
   </div>
 </div>
@@ -30,89 +51,58 @@
     <a class="brand" href="index.html">
       <img src="assets/djakout-badge.png" alt="Djakout">
       <div><div class="name"><span class="n1">DJAKOUT</span><span class="n2">MACHE</span></div>
-      <div class="tag">MACHE AYITI A</div></div>
+      <div class="tag" data-kr="PWODWI AYISYEN" data-en="HAITIAN PRODUCTS">PWODWI AYISYEN</div></div>
     </a>
-    <a class="back" href="index.html" data-kr="← Retounen nan mache a" data-fr="← Retour au marché">← Retounen nan mache a</a>
+    <a class="back" href="index.html" data-kr="← Retounen nan mache a" data-en="← Back to the market">← Retounen nan mache a</a>
   </div>
 </header>
 
+<div class="intro">
+  <div class="wrap">
+    <h1 data-kr="Vann pwodwi ayisyen sou Djakout Mache" data-en="Sell Haitian products on Djakout Mache">Vann pwodwi ayisyen sou Djakout Mache</h1>
+    <p data-kr="Ou se yon biznis ayisyen Ozetazini oswa Kanada? Louvri boutik ou gratis, mete pwodwi ayisyen w yo devan dyaspora a, epi kenbe 90% sou chak vant. Enskripsyon an pran kèk minit — ekip nou an verifye chak vandè anvan boutik la louvri." data-en="Are you a Haitian business in the United States or Canada? Open your shop for free, put your Haitian products in front of the diaspora, and keep 90% of every sale. Signup takes a few minutes — our team verifies every seller before their shop opens.">Ou se yon biznis ayisyen Ozetazini oswa Kanada? Louvri boutik ou gratis, mete pwodwi ayisyen w yo devan dyaspora a, epi kenbe 90% sou chak vant. Enskripsyon an pran kèk minit — ekip nou an verifye chak vandè anvan boutik la louvri.</p>
+  </div>
+</div>
+
 <div class="wrap">
-  <div class="intro">
-    <h1 data-kr="Antre nan Djakout" data-fr="Rejoindre Djakout">Antre nan Djakout</h1>
-    <p data-kr="De fason pou w antre: vann pwodwi w yo, oswa livre pou Djakout Mache ak moto/machin ou. Ranpli fòm ki konsène w la — tout bagay fèt sou entènèt: ou telechaje foto pyès ou yo, epi ekip Djakout Mache valide yo adistans. Ou pa bezwen deplase. Pa gen okenn frè pou enskri." data-fr="Deux façons d'entrer : vendre vos produits, ou livrer pour Djakout Mache avec votre moto/voiture. Remplissez le formulaire qui vous concerne — tout se fait en ligne : vous téléchargez vos photos, et l'équipe Djakout Mache les valide à distance. Aucun déplacement. Aucun frais d'inscription.">De fason pou w antre: vann pwodwi w yo, oswa livre pou Djakout Mache ak moto/machin ou. Ranpli fòm ki konsène w la — tout bagay fèt sou entènèt: ou telechaje foto pyès ou yo, epi ekip Djakout Mache valide yo adistans. Ou pa bezwen deplase. Pa gen okenn frè pou enskri.</p>
-  </div>
 
-  <div class="forms">
-    <div class="form seller" id="f-s-form">
-      <h2 data-kr="M vle VANN sou Djakout" data-fr="Je veux VENDRE sur Djakout">M vle VANN sou Djakout</h2>
-      <p class="sub" data-kr="Pou moun ki vann deja sou Facebook, WhatsApp oswa nan yon boutik." data-fr="Pour ceux qui vendent déjà sur Facebook, WhatsApp ou en boutique.">Pou moun ki vann deja sou Facebook, WhatsApp oswa nan yon boutik.</p>
-      <div class="fees" data-kr="Komisyon: 10% sèlman lè w vann — ou kenbe 90%. Zewo frè enskripsyon, zewo frè pou liste, zewo frè chak mwa." data-fr="Commission : 10 % seulement à la vente — vous gardez 90 %. Zéro frais d'inscription, zéro frais de mise en vente, zéro frais mensuel.">Komisyon: 10% sèlman lè w vann — ou kenbe 90%. Zewo frè enskripsyon, zewo frè pou liste, zewo frè chak mwa.</div>
-      <label data-kr="Non konplè w" data-fr="Votre nom complet">Non konplè w</label>
-      <input data-kr-ph id="f-s-name"="Egzanp: Marie Jean" data-fr-ph="Exemple : Marie Jean" placeholder="Egzanp: Marie Jean">
-      <label data-kr="Non boutik ou (si w genyen)" data-fr="Nom de votre boutique (si vous en avez une)">Non boutik ou (si w genyen)</label>
-      <input data-kr-ph id="f-s-shop"="Egzanp: Boutik Marie" data-fr-ph="Exemple : Boutik Marie" placeholder="Egzanp: Boutik Marie">
-      <label data-kr="Nimewo telefòn ou (se li k ap nimewo MonCash ou)" data-fr="Votre numéro de téléphone (ce sera votre numéro MonCash)">Nimewo telefòn ou (se li k ap nimewo MonCash ou)</label>
-      <input data-kr-ph id="f-s-phone"="Egzanp: 34 00 00 00" data-fr-ph="Exemple : 34 00 00 00" placeholder="Egzanp: 34 00 00 00">
-      <label data-kr="Vil ou" data-fr="Votre ville">Vil ou</label>
-      <select id="f-s-city"><option>Okay</option><option>Tobèk</option><option>Kanperen</option><option>Akin</option><option>Pòsali</option><option>Sen Lwi di Sid</option><option>Jeremi</option><option>Miragwàn</option><option>Ansavo</option><option data-kr="Lòt vil" data-fr="Autre ville">Lòt vil</option></select>
-      <label data-kr="Adrès boutik ou (zòn + repè)" data-fr="Adresse de votre boutique (zone + repère)">Adrès boutik ou (zòn + repè)</label>
-      <input id="f-s-address" data-kr-ph="Egzanp: Ri Pwovidans, anfas famasi a, Okay" data-fr-ph="Exemple : Rue Providence, en face de la pharmacie, Les Cayes" placeholder="Egzanp: Ri Pwovidans, anfas famasi a, Okay">
-      <p class="dj-note" data-kr="Se la kourye a ap vin pran pakè w yo — ekri zòn ou a ak yon repè moun konnen." data-fr="C'est là que le coursier viendra chercher vos colis — écrivez votre zone et un repère connu.">Se la kourye a ap vin pran pakè w yo — ekri zòn ou a ak yon repè moun konnen.</p>
-      <label data-kr="Kisa w vann?" data-fr="Que vendez-vous ?">Kisa w vann?</label>
-      <input data-kr-ph id="f-s-sells"="Egzanp: rad, soulye, pwodwi bote..." data-fr-ph="Exemple : vêtements, chaussures, produits de beauté..." placeholder="Egzanp: rad, soulye, pwodwi bote...">
-            <label data-kr="Foto pyès idantite w" data-fr="Photo de votre pièce d'identité">Foto pyès idantite w</label>
-      <input type="file" id="f-s-idphoto" accept="image/*">
-      <label data-kr="Foto boutik ou a (oswa foto pwodwi w yo)" data-fr="Photo de votre boutique (ou de vos produits)">Foto boutik ou a (oswa foto pwodwi w yo)</label>
-      <input type="file" id="f-s-shopphoto" accept="image/*">
-      <p class="dj-note" data-kr="Foto w yo rete prive: yo sèvi sèlman pou verifikasyon an, yo pa janm pibliye." data-fr="Vos photos restent privées : elles servent uniquement à la vérification et ne sont jamais publiées.">Foto w yo rete prive: yo sèvi sèlman pou verifikasyon an, yo pa janm pibliye.</p>
-      <label data-kr="Adrès imèl ou (si w genyen)" data-fr="Votre adresse e-mail (si vous en avez une)">Adrès imèl ou (si w genyen)</label>
-      <input type="email" id="f-s-email" data-kr-ph="Egzanp: marie@gmail.com" data-fr-ph="Exemple : marie@gmail.com" placeholder="Egzanp: marie@gmail.com">
-<div class="check"><input type="checkbox" id="f-s-agree"><span data-kr="Mwen dakò pou Djakout Mache verifye kont mwen sou entènèt ak foto pyès idantite m ak foto boutik mwen, anvan boutik mwen an louvri." data-fr="J'accepte que Djakout Mache vérifie mon compte en ligne avec la photo de ma pièce d'identité et celle de ma boutique, avant l'ouverture de ma boutique.">Mwen dakò pou Djakout Mache verifye kont mwen sou entènèt ak foto pyès idantite m ak foto boutik mwen, anvan boutik mwen an louvri.</span></div>
-      <p class="form-err" id="f-s-err"></p>
-      <button class="submit red" onclick="submitSignup('seller')" data-kr="Enskri gratis kòm vandè" data-fr="S'inscrire gratuitement comme vendeur">Enskri gratis kòm vandè</button>
-      <div id="f-s-codebox"></div>
-      <p class="after" data-kr="Apre w fin enskri: ou resevwa welcome Djakout Mache la menm kounye a, epi ekip nou an valide foto w yo sou entènèt nan 48 è. Depi w valide, ou resevwa badj Verifye a epi w ka liste pwodwi w yo." data-fr="Après l'inscription : vous recevez l'accueil Djakout Mache immédiatement, et notre équipe valide vos photos en ligne sous 48 h. Une fois validé, vous recevez le badge Vérifié et pouvez lister vos produits.">Apre w fin enskri: ou resevwa welcome Djakout Mache la menm kounye a, epi ekip nou an valide foto w yo sou entènèt nan 48 è. Depi w valide, ou resevwa badj Verifye a epi w ka liste pwodwi w yo.</p>
+  <form class="form" id="form-seller" style="display:block" onsubmit="return submitSignup(event,'seller')">
+    <h2 data-kr="Enskripsyon vandè" data-en="Seller signup">Enskripsyon vandè</h2>
+    <p class="sub" data-kr="Pou biznis ayisyen Ozetazini ak Kanada ki vann pwodwi ayisyen: manba, kafe, pikliz, kasav, chokola, atizana, manje ak epis…" data-en="For Haitian businesses in the US and Canada selling Haitian products: manba, coffee, pikliz, kasav, chocolate, crafts, food and spices…">Pou biznis ayisyen Ozetazini ak Kanada ki vann pwodwi ayisyen: manba, kafe, pikliz, kasav, chokola, atizana, manje ak epis…</p>
+    <div class="fees" data-kr="Avantaj vandè: ou kenbe 90% sou chak vant · komisyon 10% sèlman sou pri pwodwi a · zewo frè pou liste · zewo frè chak mwa · apre enskripsyon an, w ap konekte kont Stripe ou (gratis) pou w pibliye pwodwi w yo epi resevwa lajan w." data-en="Seller advantages: you keep 90% of every sale · only a 10% commission on the product price · zero listing fees · zero monthly fees · after signup, you connect your Stripe account (free) to publish your products and get paid.">Avantaj vandè: ou kenbe 90% sou chak vant · komisyon 10% sèlman sou pri pwodwi a · zewo frè pou liste · zewo frè chak mwa · apre enskripsyon an, w ap konekte kont Stripe ou (gratis) pou w pibliye pwodwi w yo epi resevwa lajan w.</div>
+    <div class="grid2">
+      <div class="field"><label data-kr="Non konplè w *" data-en="Your full name *">Non konplè w *</label><input id="f-s-name" data-kr-ph="Egzanp: Marie Toussaint" data-en-ph="Example: Marie Toussaint" placeholder="Egzanp: Marie Toussaint"></div>
+      <div class="field"><label data-kr="Non boutik / biznis ou *" data-en="Your shop / business name *">Non boutik / biznis ou *</label><input id="f-s-shop" data-kr-ph="Egzanp: Manba Lakay LLC" data-en-ph="Example: Manba Lakay LLC" placeholder="Egzanp: Manba Lakay LLC"></div>
+      <div class="field"><label data-kr="Nimewo telefòn ou *" data-en="Your phone number *">Nimewo telefòn ou *</label><input id="f-s-phone" inputmode="tel" placeholder="Eg: 215 555 0123"></div>
+      <div class="field"><label data-kr="Vil ou (Etazini / Kanada) *" data-en="Your city (US / Canada) *">Vil ou (Etazini / Kanada) *</label>
+        <select id="f-s-city">
+          <option value="" data-kr="— Chwazi vil ou —" data-en="— Choose your city —">— Chwazi vil ou —</option>
+          <option>New York, NY</option><option>Miami, FL</option><option>Orlando, FL</option><option>Boston, MA</option>
+          <option>Philadelphia, PA</option><option>Atlanta, GA</option><option>Chicago, IL</option><option>Houston, TX</option>
+          <option>Montreal, QC</option><option>Toronto, ON</option>
+          <option value="lot" data-kr="Lòt vil" data-en="Another city">Lòt vil</option>
+        </select></div>
+      <div class="field"><label data-kr="Adrès biznis ou *" data-en="Your business address *">Adrès biznis ou *</label><input id="f-s-address" data-kr-ph="Ri, vil, eta/provens, kòd postal" data-en-ph="Street, city, state/province, ZIP/postal code" placeholder="Ri, vil, eta/provens, kòd postal"></div>
+      <div class="field"><label data-kr="Kisa w vann? *" data-en="What do you sell? *">Kisa w vann? *</label><input id="f-s-sells" data-kr-ph="Egzanp: manba, kafe, pikliz, atizana" data-en-ph="Example: manba, coffee, pikliz, crafts" placeholder="Egzanp: manba, kafe, pikliz, atizana"></div>
+      <div class="field"><label data-kr="Foto pyès idantite w *" data-en="Photo of your ID *">Foto pyès idantite w *</label><input id="f-s-idphoto" type="file" accept="image/*"><div class="hint" data-kr="Paspò, lisans oswa kat idantite — ekip la verifye l sou entènèt sèlman." data-en="Passport, license or ID card — the team verifies it online only.">Paspò, lisans oswa kat idantite — ekip la verifye l sou entènèt sèlman.</div></div>
+      <div class="field"><label data-kr="Foto boutik / biznis ou *" data-en="Photo of your shop / business *">Foto boutik / biznis ou *</label><input id="f-s-shopphoto" type="file" accept="image/*"><div class="hint" data-kr="Foto devan biznis ou a, oswa pwodwi w yo." data-en="A photo of your business front, or of your products.">Foto devan biznis ou a, oswa pwodwi w yo.</div></div>
+      <div class="field"><label data-kr="Imèl ou (opsyonèl)" data-en="Your email (optional)">Imèl ou (opsyonèl)</label><input id="f-s-email" type="email" placeholder="Egzanp: boutik@gmail.com"></div>
     </div>
+    <label class="agree"><input type="checkbox" id="f-s-agree"><span data-kr="Mwen dakò ekip Djakout Mache verifye pyès idantite m ak biznis mwen sou entènèt, jan nou eksplike l nan Kondisyon yo." data-en="I agree that the Djakout Mache team verifies my ID and my business online, as explained in the Terms.">Mwen dakò ekip Djakout Mache verifye pyès idantite m ak biznis mwen sou entènèt, jan nou eksplike l nan Kondisyon yo.</span></label>
+    <p class="form-err" id="dj-signup-err"></p>
+    <button class="submit" type="submit" data-kr="Voye enskripsyon mwen" data-en="Send my signup">Voye enskripsyon mwen</button>
+    <p class="sub" style="margin-top:14px" data-kr="Kesyon anvan w enskri? Ekri nou nan kontak@djakoutmache.com — n ap reponn ou epi n ap gide w." data-en="Questions before you sign up? Email us at kontak@djakoutmache.com — we will reply and guide you.">Kesyon anvan w enskri? Ekri nou nan kontak@djakoutmache.com — n ap reponn ou epi n ap gide w.</p>
+  </form>
 
-    <div class="form courier" id="f-c-form">
-      <h2 data-kr="M vle vin KOURYE Djakout" data-fr="Je veux devenir COURSIER Djakout">M vle vin KOURYE Djakout</h2>
-      <p class="sub" data-kr="Pou moun ki gen moto oswa machin epi ki vle livre pake nan zòn yo." data-fr="Pour ceux qui ont une moto ou une voiture et veulent livrer des colis dans leur zone.">Pou moun ki gen moto oswa machin epi ki vle livre pake nan zòn yo.</p>
-      <div class="fees" data-kr="Ou resevwa frè livrezon an nèt: 200–350 G pa livrezon, peye via MonCash chak semèn. Bon nòt = plis livrezon." data-fr="Vous recevez le frais de livraison en entier : 200–350 G par livraison, payé par MonCash chaque semaine. Bonnes notes = plus de livraisons.">Ou resevwa frè livrezon an nèt: 200–350 G pa livrezon, peye via MonCash chak semèn. Bon nòt = plis livrezon.</div>
-      <label data-kr="Non konplè w" data-fr="Votre nom complet">Non konplè w</label>
-      <input data-kr-ph id="f-c-name"="Egzanp: Jean Pierre" data-fr-ph="Exemple : Jean Pierre" placeholder="Egzanp: Jean Pierre">
-      <label data-kr="Nimewo telefòn ou (MonCash)" data-fr="Votre numéro de téléphone (MonCash)">Nimewo telefòn ou (MonCash)</label>
-      <input data-kr-ph id="f-c-phone"="Egzanp: 38 00 00 00" data-fr-ph="Exemple : 38 00 00 00" placeholder="Egzanp: 38 00 00 00">
-      <label data-kr="Veyikil ou" data-fr="Votre véhicule">Veyikil ou</label>
-      <select id="f-c-veh"><option data-kr="Moto" data-fr="Moto">Moto</option><option data-kr="Machin" data-fr="Voiture">Machin</option></select>
-      <label data-kr="Nimewo plak veyikil la" data-fr="Numéro de plaque du véhicule">Nimewo plak veyikil la</label>
-      <input data-kr-ph id="f-c-plate"="Egzanp: AA-00000" data-fr-ph="Exemple : AA-00000" placeholder="Egzanp: AA-00000">
-      <label data-kr="Zòn ou vle travay" data-fr="Zone où vous voulez travailler">Zòn ou vle travay</label>
-      <select id="f-c-zone"><option>Okay</option><option>Tobèk</option><option data-kr="Okay + Tobèk" data-fr="Les Cayes + Torbeck">Okay + Tobèk</option><option>Jeremi</option><option>Miragwàn</option><option>Akin</option><option data-kr="Tout Gran Sid la" data-fr="Tout le Grand Sud">Tout Gran Sid la</option></select>
-            <label data-kr="Foto pyès idantite w" data-fr="Photo de votre pièce d'identité">Foto pyès idantite w</label>
-      <input type="file" id="f-c-idphoto" accept="image/*">
-      <label data-kr="Foto veyikil ou a" data-fr="Photo de votre véhicule">Foto veyikil ou a</label>
-      <input type="file" id="f-c-vehphoto" accept="image/*">
-      <p class="dj-note" data-kr="Foto w yo rete prive: yo sèvi sèlman pou verifikasyon an, yo pa janm pibliye." data-fr="Vos photos restent privées : elles servent uniquement à la vérification et ne sont jamais publiées.">Foto w yo rete prive: yo sèvi sèlman pou verifikasyon an, yo pa janm pibliye.</p>
-      <label data-kr="Adrès imèl ou (si w genyen)" data-fr="Votre adresse e-mail (si vous en avez une)">Adrès imèl ou (si w genyen)</label>
-      <input type="email" id="f-c-email" data-kr-ph="Egzanp: jean@gmail.com" data-fr-ph="Exemple : jean@gmail.com" placeholder="Egzanp: jean@gmail.com">
-<div class="check"><input type="checkbox" id="f-c-agree"><span data-kr="Mwen dakò pou Djakout Mache verifye kont mwen sou entènèt ak foto pyès idantite m, foto veyikil mwen ak plak li, anvan m kòmanse livre." data-fr="J'accepte que Djakout Mache vérifie mon compte en ligne avec la photo de ma pièce d'identité, celle de mon véhicule et sa plaque, avant que je commence à livrer.">Mwen dakò pou Djakout Mache verifye kont mwen sou entènèt ak foto pyès idantite m, foto veyikil mwen ak plak li, anvan m kòmanse livre.</span></div>
-      <p class="form-err" id="f-c-err"></p>
-      <button class="submit blue" onclick="submitSignup('courier')" data-kr="Aplike kòm kourye" data-fr="Postuler comme coursier">Aplike kòm kourye</button>
-      <div id="f-c-codebox"></div>
-      <p class="after" data-kr="Nouvo kourye yo kòmanse ak ti pake sèlman. Plis nòt ou bon, plis valè pake w yo ap monte." data-fr="Les nouveaux coursiers commencent avec de petits colis seulement. Plus vos notes sont bonnes, plus la valeur de vos colis augmente.">Nouvo kourye yo kòmanse ak ti pake sèlman. Plis nòt ou bon, plis valè pake w yo ap monte.</p>
-    </div>
-  </div>
-
-  <div class="stepsline" data-kr="<strong>Kijan verifikasyon an mache:</strong> 1) Ou ranpli fòm nan epi w telechaje foto pyès ou yo — tout sou entènèt, ou pa deplase. 2) Ekip Djakout Mache gade foto yo epi valide kont ou a nan 48 è. 3) Ou resevwa badj Verifye a — ou ka kòmanse." data-fr="<strong>Comment fonctionne la vérification :</strong> 1) Vous remplissez le formulaire et téléchargez vos photos — tout en ligne, sans déplacement. 2) L'équipe Djakout Mache examine les photos et valide votre compte sous 48 h. 3) Vous recevez le badge Vérifié — vous pouvez commencer."><strong>Kijan verifikasyon an mache:</strong> 1) Ou ranpli fòm nan epi w telechaje foto pyès ou yo — tout sou entènèt, ou pa deplase. 2) Ekip Djakout Mache gade foto yo epi valide kont ou a nan 48 è. 3) Ou resevwa badj Verifye a — ou ka kòmanse.</div>
 </div>
 
 <footer>
   <div class="wrap">
-    <div style="font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com — Baz: Okay, Sid" data-fr="© 2026 Djakout Mache — djakoutmache.com — Base : Les Cayes, Sud">© 2026 Djakout Mache — djakoutmache.com — Baz: Okay, Sid</div>
-    <div style="font-size:13.5px" data-kr="Èd: kontak@djakoutmache.com" data-fr="Aide : kontak@djakoutmache.com">Èd: kontak@djakoutmache.com</div>
+    <div style="font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com — Pwodwi ayisyen, livre Ozetazini ak Kanada" data-en="© 2026 Djakout Mache — djakoutmache.com — Haitian products, delivered in the US &amp; Canada">© 2026 Djakout Mache — djakoutmache.com — Pwodwi ayisyen, livre Ozetazini ak Kanada</div>
+    <div style="font-size:13.5px" data-kr="Èd: kontak@djakoutmache.com" data-en="Help: kontak@djakoutmache.com">Èd: kontak@djakoutmache.com</div>
   </div>
 </footer>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
