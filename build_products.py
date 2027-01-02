@@ -177,6 +177,7 @@ def page(slug, P, dynamic=False):
 <footer>
   <div class="wrap">
     <div style="font-size:13.5px" data-kr="© 2026 Djakout Mache — djakoutmache.com — Pwodwi ayisyen, livre Ozetazini ak Kanada" data-en="© 2026 Djakout Mache — djakoutmache.com — Haitian products, delivered in the US & Canada">© 2026 Djakout Mache — djakoutmache.com — Pwodwi ayisyen, livre Ozetazini ak Kanada</div>
+    <div style="font-size:13.5px"><a href="kondisyon.html" data-kr="Kondisyon" data-en="Terms">Kondisyon</a> · <a href="konfidansyalite.html" data-kr="Konfidansyalite" data-en="Privacy">Konfidansyalite</a></div>
     <div style="font-size:13.5px" data-kr="Èd: kontak@djakoutmache.com" data-en="Help: kontak@djakoutmache.com">Èd: kontak@djakoutmache.com</div>
   </div>
 </footer>
