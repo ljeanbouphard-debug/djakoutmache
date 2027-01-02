@@ -414,11 +414,22 @@ function djAddProduct(){
   if (stockRaw === '' || isNaN(stock) || stock < 0) return fail(djT2('Mete konbyen pwodwi w genyen an stok (0 si w pa genyen kounye a).', 'Enter how many you have in stock (0 if none right now).', 'Entrez combien vous avez en stock (0 si aucun pour le moment).'));
   if (err) err.style.display = 'none';
   if (DJ_EDIT_ID) {
-    djApi('/api/seller/products/' + DJ_EDIT_ID, { method: 'PATCH', timeout: 45000, body: {
-      name: name, description: val('np-desc'), category: val('np-cat'), condition: val('np-cond'),
-      stock: stock, price: price.toFixed(2), shipping: (parseFloat(val('np-ship')) || 0).toFixed(2)
-    }}).then(function(){ DJ_EDIT_ID = null; djToast(djT2('Pwodwi a mete ajou!', 'Product updated!', 'Produit mis à jour !')); djSellerLoad(); })
-      .catch(function(e){ fail(e.message); });
+    var doneEdit = function(){ DJ_EDIT_ID = null; djToast(djT2('Pwodwi a mete ajou!', 'Product updated!', 'Produit mis à jour !')); djSellerLoad(); };
+    var phE = document.getElementById('np-photo');
+    if (phE && phE.files && phE.files[0]) {
+      var fdE = new FormData();
+      fdE.append('name', name); fdE.append('description', val('np-desc'));
+      fdE.append('category', val('np-cat')); fdE.append('condition', val('np-cond'));
+      fdE.append('price', price.toFixed(2)); fdE.append('shipping', (parseFloat(val('np-ship')) || 0).toFixed(2));
+      fdE.append('stock', String(stock)); fdE.append('photo', phE.files[0]);
+      djApi('/api/seller/products/' + DJ_EDIT_ID, { method: 'PATCH', timeout: 60000, form: fdE })
+        .then(doneEdit).catch(function(e){ fail(e.message); });
+    } else {
+      djApi('/api/seller/products/' + DJ_EDIT_ID, { method: 'PATCH', timeout: 45000, body: {
+        name: name, description: val('np-desc'), category: val('np-cat'), condition: val('np-cond'),
+        stock: stock, price: price.toFixed(2), shipping: (parseFloat(val('np-ship')) || 0).toFixed(2)
+      }}).then(doneEdit).catch(function(e){ fail(e.message); });
+    }
     return;
   }
   var pub = document.getElementById('np-publish');
