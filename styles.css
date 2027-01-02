@@ -219,7 +219,7 @@ input, select { width:100%; border:2px solid #D5DEF2; border-radius:10px; paddin
 @media (max-width:760px) {
   .hero .wrap { grid-template-columns:1fr; padding-top:24px; padding-bottom:24px; }
   .hero h1 { font-size:31px; }
-  .hero-card { max-width:230px; margin:0 auto; padding:8px; }
+  .hero-card { max-width:560px; margin:8px auto 0; padding:10px; }
   .grid { grid-template-columns:repeat(2,1fr); }
   .card .img { height:150px; }
   .trust .wrap, .steps, .points, .ctas2, .faq, .money, .forms, .pmain { grid-template-columns:1fr; }
