@@ -106,7 +106,7 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
 </main>
 
 <div class="toast" id="dj-toast"></div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script>
 // ---------- Dashboard reyèl (nouvo modèl): vandè + achtè ----------
 var DJ_DASH = null, DJ_MINE = null, DJ_VIEW = null;
@@ -205,6 +205,14 @@ function djItemsLine(o){
 }
 
 // ================= VANDÈ =================
+function djSaveProfile(){
+  var shop = document.getElementById('dj-prof-shop'), city = document.getElementById('dj-prof-city');
+  var body = { shopName: shop ? shop.value.trim() : '', city: city ? city.value.trim() : '' };
+  if (!body.shopName || !body.city) { djToast(djT2('Ekri non boutik la ak vil la.', 'Write the shop name and the city.', 'Écrivez le nom de la boutique et la ville.')); return; }
+  djApi('/api/seller/profile', { method: 'POST', body: body, timeout: 45000 })
+    .then(function(){ djToast(djT2('Boutik ou a anrejistre!', 'Your shop is saved!', 'Votre boutique est enregistrée !')); djSellerLoad(); })
+    .catch(function(e){ djToast(e.message); });
+}
 function djSellerLoad(){
   DJ_VIEW = 'seller';
   djApi('/api/seller/dashboard', { timeout: 45000 })
@@ -214,14 +222,26 @@ function djSellerLoad(){
 function djSellerRender(){
   if (!DJ_DASH) return;
   var d = DJ_DASH, s = d.seller, st = d.stats, gate = d.publishGate || {};
-  djWho('<span style="font-size:15px">' + djT2('Konekte kòm ', 'Signed in as ', 'Connecté en tant que ') + '<strong>' + djEsc(s.shop_name) + '</strong> · ' + djEsc(s.city) + '</span>');
+  djWho('<span style="font-size:15px">' + djT2('Konekte kòm ', 'Signed in as ', 'Connecté en tant que ') + '<strong>' + djEsc(s.shop_name || djT2('Boutik ou', 'Your shop', 'Votre boutique')) + '</strong>' + (s.city ? ' · ' + djEsc(s.city) : '') + '</span>');
   var badge = s.status === 'verified'
     ? '<span style="color:var(--green);font-weight:800">✓ ' + djT2('Verifye', 'Verified', 'Vérifié') + '</span>'
     : (s.status === 'rejected'
       ? '<span style="color:var(--red);font-weight:800">' + djT2('Verifikasyon refize — kontakte kontak@djakoutmache.com', 'Verification declined — contact kontak@djakoutmache.com', 'Vérification refusée — contactez kontak@djakoutmache.com') + '</span>'
-      : '<span style="color:#8A6100;font-weight:800">⏳ ' + djT2('Badj Verifye a an atant (48 è)', 'Verified badge pending (48h)', 'Badge Vérifié en attente (48 h)') + '</span>');
-  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djT2('Bonjou, ', 'Hello, ', 'Bonjour, ') + djEsc(s.shop_name) + ' 👋</h1>' +
-    '<p style="color:var(--muted);margin-top:4px">' + djT2('Boutik ou a · ', 'Your shop · ', 'Votre boutique · ') + djEsc(s.city) + ' · ' + badge + '</p>';
+      : '<span style="color:var(--green);font-weight:800">✓ ' + djT2('Kont vandè aktif', 'Seller account active', 'Compte vendeur actif') + '</span>');
+  var h = '<h1 style="font-size:24px;color:var(--blue-dark)">' + djT2('Bonjou, ', 'Hello, ', 'Bonjour, ') + djEsc(s.shop_name || djT2('Boutik ou', 'Your shop', 'Votre boutique')) + ' 👋</h1>' +
+    '<p style="color:var(--muted);margin-top:4px">' + djT2('Boutik ou a', 'Your shop', 'Votre boutique') + (s.city ? ' · ' + djEsc(s.city) : '') + ' · ' + badge + '</p>';
+
+  // --- Konplete boutik la (enskripsyon senp: non boutik + vil mete isit la) ---
+  if (!s.shop_name || !s.city) {
+    h += '<div class="gate-box"><strong>' + djT2('Konplete boutik ou a:', 'Complete your shop:', 'Complétez votre boutique :') + '</strong> ' +
+      djT2('Mete non boutik ou ak vil ou — se yo k ap parèt bò pwodwi w yo nan mache a.',
+           'Add your shop name and your city — they are what shoppers see next to your products in the market.',
+           'Ajoutez le nom de votre boutique et votre ville — ce sont eux que les acheteurs voient à côté de vos produits.') +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<input id="dj-prof-shop" style="flex:1;min-width:200px;padding:10px;border:1.5px solid #C9D7F2;border-radius:9px;font-size:14.5px" placeholder="' + djT2('Non boutik ou', 'Your shop name', 'Le nom de votre boutique') + '" value="' + djEsc(s.shop_name || '') + '">' +
+      '<input id="dj-prof-city" style="flex:1;min-width:160px;padding:10px;border:1.5px solid #C9D7F2;border-radius:9px;font-size:14.5px" placeholder="' + djT2('Vil ou (eg: Miami, FL)', 'Your city (e.g. Miami, FL)', 'Votre ville (ex. : Montréal, QC)') + '" value="' + djEsc(s.city || '') + '">' +
+      '<button class="mini-btn" onclick="djSaveProfile()">' + djT2('Anrejistre', 'Save', 'Enregistrer') + '</button></div></div>';
+  }
 
   // --- Stripe + baryè piblikasyon an ---
   if (gate.canPublish) {

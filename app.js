@@ -411,10 +411,10 @@ function resetFilters(){
 // Enskripsyon vandè / kourye
 function djWelcome(kind, name, L){
   var first = name.split(' ')[0];
-  if (L === 'fr') return "Bienvenue sur Djakout Mache, " + first + " ! 🎉<br>Votre compte vendeur est créé — vous faites partie des premières entreprises haïtiennes sur la place de marché conçue pour les produits haïtiens, pour la diaspora aux États-Unis et au Canada.<br>Nous avons reçu la photo de votre pièce d\u2019identité et la photo de votre boutique — notre équipe les vérifie en ligne sous 48 heures ; une fois approuvées, vous recevez le badge Vérifié.<br>Prochaine étape pour publier vos produits : connectez votre compte Stripe (gratuitement) — c\u2019est ainsi que vous serez payé. Vos avantages : vous gardez 90 % de chaque vente · commission de 10 % sur le prix du produit seulement · zéro frais de mise en vente · zéro frais mensuels.<br>Une question ? kontak@djakoutmache.com<br>— L\u2019équipe Djakout Mache";
+  if (L === 'fr') return "Bienvenue sur Djakout Mache, " + first + " ! 🎉<br>Votre compte vendeur est créé — vous faites partie des premières entreprises haïtiennes sur la place de marché conçue pour les produits haïtiens, pour la diaspora aux États-Unis et au Canada.<br>Prochaine étape pour publier vos produits : connectez votre compte Stripe (gratuitement) — c\u2019est ainsi que vous serez payé. Vos avantages : vous gardez 90 % de chaque vente · commission de 10 % sur le prix du produit seulement · zéro frais de mise en vente · zéro frais mensuels.<br>Une question ? kontak@djakoutmache.com<br>— L\u2019équipe Djakout Mache";
   return (L === 'en')
-    ? "Welcome to Djakout Mache, " + first + " ! 🎉<br>Your seller account is created — you are among the first Haitian businesses on the marketplace made for Haitian products, for the diaspora in the United States and Canada.<br>We received your ID photo and your shop photo — our team checks them online within 48 hours; once approved, you receive the Verified badge.<br>Next step to publish your products: connect your Stripe account (free) — that is how you get paid. Your advantages: you keep 90% of every sale · 10% commission on the product price only · zero listing fees · zero monthly fees.<br>A question? kontak@djakoutmache.com<br>— The Djakout Mache team"
-    : "Byenveni nan Djakout Mache, " + first + "! 🎉<br>Kont vandè ou a kreye — ou fè pati premye biznis ayisyen sou mache ki fèt pou pwodwi ayisyen, pou dyaspora a Ozetazini ak Kanada.<br>Nou resevwa foto pyès idantite w ak foto boutik ou a — ekip nou an ap valide yo sou entènèt nan 48 è; depi w valide, ou resevwa badj Verifye a.<br>Pwochen etap pou w pibliye pwodwi w yo: konekte kont Stripe ou (gratis) — se konsa w ap resevwa lajan w. Avantaj ou yo: ou kenbe 90% sou chak vant · komisyon 10% sou pri pwodwi a sèlman · zewo frè pou liste · zewo frè chak mwa.<br>Kesyon? kontak@djakoutmache.com<br>— Ekip Djakout Mache";
+    ? "Welcome to Djakout Mache, " + first + " ! 🎉<br>Your seller account is created — you are among the first Haitian businesses on the marketplace made for Haitian products, for the diaspora in the United States and Canada.<br>Next step to publish your products: connect your Stripe account (free) — that is how you get paid. Your advantages: you keep 90% of every sale · 10% commission on the product price only · zero listing fees · zero monthly fees.<br>A question? kontak@djakoutmache.com<br>— The Djakout Mache team"
+    : "Byenveni nan Djakout Mache, " + first + "! 🎉<br>Kont vandè ou a kreye — ou fè pati premye biznis ayisyen sou mache ki fèt pou pwodwi ayisyen, pou dyaspora a Ozetazini ak Kanada.<br>Pwochen etap pou w pibliye pwodwi w yo: konekte kont Stripe ou (gratis) — se konsa w ap resevwa lajan w. Avantaj ou yo: ou kenbe 90% sou chak vant · komisyon 10% sou pri pwodwi a sèlman · zewo frè pou liste · zewo frè chak mwa.<br>Kesyon? kontak@djakoutmache.com<br>— Ekip Djakout Mache";
 }
 function submitSignup(kind){
   var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
@@ -644,6 +644,40 @@ function djSignupSubmit(){
       djSignupErr(pre, e.message || djL3("Gen yon erè. Reeseye.", "An error occurred. Please try again.", "Une erreur est survenue. Veuillez réessayer."));
     });
 }
+
+// Enskripsyon vandè SENP (Jan 2, 2027 — modèl Jexali): imèl + modpas +
+// peyi (US/CA) sèlman. Apre kont la kreye, vandè a ale dirèkteman nan
+// tablodbò a; non boutik + vil ap mete la, Stripe ap konekte la tou.
+function djSellerSignup(ev){
+  if (ev) ev.preventDefault();
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function mark(id, bad){ var e = document.getElementById(id); if (e) e.classList.toggle('bad', !!bad); }
+  var err = document.getElementById('dj-signup-err');
+  function fail(msg){ if (err) { err.style.display = 'block'; err.textContent = msg; } }
+  if (err) err.style.display = 'none';
+  var email = val('f-s-email'), pass = val('f-s-pass'), country = val('f-s-country');
+  mark('f-s-email', !email); mark('f-s-pass', !pass); mark('f-s-country', !country);
+  if (!email || !pass || !country) {
+    fail(djL3('Tanpri ranpli 3 chan yo: imèl, modpas, ak peyi w.',
+              'Please fill in the 3 fields: email, password, and your country.',
+              'Veuillez remplir les 3 champs : courriel, mot de passe et votre pays.'));
+    return false;
+  }
+  var btn = document.querySelector('#form-seller .submit');
+  if (btn) btn.disabled = true;
+  djApi('/api/auth/register', { method: 'POST', timeout: 45000, body: { email: email, password: pass } })
+    .then(function(v){
+      djSet('djakout-token', v.token);
+      return djApi('/api/sellers/signup', { method: 'POST', timeout: 45000, body: { country: country, lang: window.DJ_LANG || 'kr' } });
+    })
+    .then(function(){ window.location.href = 'dashboard.html'; })
+    .catch(function(e){
+      if (btn) btn.disabled = false;
+      fail(e.message || djL3('Gen yon erè. Reeseye.', 'An error occurred. Please try again.', 'Une erreur est survenue. Veuillez réessayer.'));
+    });
+  return false;
+}
+
 // Inisyalizasyon paj
 (function(){
   refreshCartUI();
