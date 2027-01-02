@@ -48,6 +48,15 @@ header.site .wrap { display:flex; align-items:center; gap:18px; padding-top:12px
 .mainnav a:hover { background:#F2F6FF; }
 .mainnav a.on { border-bottom-color:var(--red); color:var(--red); font-weight:800; }
 #cart-btn::before { font-family:"Font Awesome 6 Free"; font-weight:900; content:"\f07a"; margin-right:7px; }
+.bottomnav { display:none; }
+@media (max-width:800px) {
+  body { padding-bottom:74px; }
+  .mainnav { display:none; }
+  .bottomnav { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:100; background:#fff; border-top:1px solid #E5E7EB; box-shadow:0 -6px 20px rgba(15,23,42,.10); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .bottomnav a { flex:1; color:#5A6B84; text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:56px; padding:6px 0; border-radius:12px; font-size:12px; font-weight:700; }
+  .bottomnav a i { font-size:20px; }
+  .bottomnav a.on { color:var(--red); }
+}
 .cats { background:var(--blue); }
 .cats .wrap { display:flex; gap:6px; overflow-x:auto; padding-top:9px; padding-bottom:9px; }
 .cats a { color:#fff; text-decoration:none; font-size:14px; padding:6px 12px; border-radius:20px; white-space:nowrap; }

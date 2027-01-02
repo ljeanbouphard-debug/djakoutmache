@@ -9,7 +9,7 @@
 <meta property="og:description" content="Jere boutik ou oswa swiv kòmand ou yo sou Djakout Mache." data-kr="Jere boutik ou oswa swiv kòmand ou yo sou Djakout Mache." data-en="Manage your shop or track your orders on Djakout Mache." data-fr="Gérez votre boutique ou suivez vos commandes sur Djakout Mache.">
 <meta property="og:image" content="https://djakoutmache.com/assets/djakout-logo-web.jpg">
 <link rel="icon" type="image/png" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 .dash-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
@@ -483,5 +483,12 @@ document.querySelectorAll('.lang button').forEach(function(b){
 });
 if (djGet('djakout-token', null)) djRoute();
 </script>
+<nav class="bottomnav" aria-label="Navigasyon">
+  <a href="index.html"><i class="fa-solid fa-house"></i><span data-kr="Akèy" data-en="Home" data-fr="Accueil">Akèy</span></a>
+  <a href="index.html#pwodwi"><i class="fa-solid fa-bag-shopping"></i><span data-kr="Boutik" data-en="Shop" data-fr="Boutique">Boutik</span></a>
+  <a href="enskri.html"><i class="fa-solid fa-store"></i><span data-kr="Vann" data-en="Sell" data-fr="Vendre">Vann</span></a>
+  <a href="dashboard.html" class="on"><i class="fa-solid fa-gauge-high"></i><span data-kr="Tablèbò" data-en="Dashboard" data-fr="Tableau">Tablèbò</span></a>
+  <a href="index.html#panye" onclick="if(typeof openCart==='function'&&document.getElementById('dj-overlay')){openCart();return false;}"><i class="fa-solid fa-cart-shopping"></i><span data-kr="Panyen" data-en="Cart" data-fr="Panier">Panyen</span></a>
+</nav>
 </body>
 </html>
