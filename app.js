@@ -518,7 +518,7 @@ function djMapApiProduct(p){
   var tm = { kr: '1–7 jou ouvrab', en: '1–7 business days', fr: '1 à 7 jours ouvrables' };
   var prod = {
     apiId: p.id, sellerId: p.seller_id, zone: p.zone,
-    img: p.photo_url ? (DJ_API + p.photo_url) : 'assets/djakout-badge.png',
+    img: p.photo_url ? (DJ_API + p.photo_url) : 'assets/djakout-badge-v2.png',
     price: (p.price_cents != null ? p.price_cents / 100 : p.price_g),
     ship: (p.shipping_cents || 0) / 100,
     stock: p.stock,
