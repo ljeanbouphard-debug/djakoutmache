@@ -97,7 +97,8 @@ def page(slug, P, dynamic=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://djakoutmache.com/produit-{slug}.html">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body{slugattr}>
 
@@ -120,17 +121,17 @@ def page(slug, P, dynamic=False):
     </a>
     <a class="back" href="index.html" data-kr="← Retounen nan mache a" data-en="← Back to the market">← Retounen nan mache a</a>
   </div>
+  <nav class="mainnav">
+    <div class="wrap">
+      <a href="index.html"><i class="fa-solid fa-house"></i> <span data-kr="Akèy" data-en="Home" data-fr="Accueil">Akèy</span></a>
+      <a href="index.html#pwodwi" class="on"><i class="fa-solid fa-bag-shopping"></i> <span data-kr="Boutik" data-en="Shop" data-fr="Boutique">Boutik</span></a>
+      <a href="enskri.html"><i class="fa-solid fa-store"></i> <span data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</span></a>
+      <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> <span data-kr="Tablèbò vandè" data-en="Seller dashboard" data-fr="Tableau de bord vendeur">Tablèbò vandè</span></a>
+      <a href="kondisyon.html"><i class="fa-solid fa-file-lines"></i> <span data-kr="Kondisyon" data-en="Terms" data-fr="Conditions">Kondisyon</span></a>
+      <a href="konfidansyalite.html"><i class="fa-solid fa-shield-halved"></i> <span data-kr="Konfidansyalite" data-en="Privacy" data-fr="Confidentialité">Konfidansyalite</span></a>
+    </div>
+  </nav>
 </header>
-<nav class="mainnav">
-  <div class="wrap">
-    <a href="index.html" data-kr="Akèy" data-en="Home" data-fr="Accueil">Akèy</a>
-    <a href="index.html#pwodwi" class="on" data-kr="Boutik" data-en="Shop" data-fr="Boutique">Boutik</a>
-    <a href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
-    <a href="dashboard.html" data-kr="Tablèbò vandè" data-en="Seller dashboard" data-fr="Tableau de bord vendeur">Tablèbò vandè</a>
-    <a href="kondisyon.html" data-kr="Kondisyon" data-en="Terms" data-fr="Conditions">Kondisyon</a>
-    <a href="konfidansyalite.html" data-kr="Konfidansyalite" data-en="Privacy" data-fr="Confidentialité">Konfidansyalite</a>
-  </div>
-</nav>
 
 <div class="wrap">
   <div class="crumb" id="p-crumb" data-kr="Akèy › {P['cat']['kr']} › <b>{P['card']['kr']}</b>" data-en="Home › {P['cat']['en']} › <b>{P['card']['en']}</b>">Akèy › {P['cat']['kr']} › <b>{P['card']['kr']}</b></div>
