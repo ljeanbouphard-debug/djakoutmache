@@ -306,7 +306,7 @@ function djSubmitApiOrders(){
   var chain = Promise.resolve();
   groups.forEach(function(g){
     chain = chain.then(function(){
-      var body = { items: g.items.map(function(x){ return { productId: x.productId, qty: x.qty }; }), mode: g.mode };
+      var body = { items: g.items.map(function(x){ return { productId: x.productId, qty: x.qty }; }), mode: g.mode, lang: window.DJ_LANG || 'kr' };
       if (g.mode === 'livrezon') { body.zone = g.zone; body.deliveryAddress = P0.addr; }
       return djApi('/api/orders', { method: 'POST', timeout: 60000, body: body })
         .then(function(r){
