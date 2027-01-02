@@ -97,7 +97,7 @@ def page(slug, P, dynamic=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://djakoutmache.com/produit-{slug}.html">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body{slugattr}>
 
@@ -121,6 +121,16 @@ def page(slug, P, dynamic=False):
     <a class="back" href="index.html" data-kr="← Retounen nan mache a" data-en="← Back to the market">← Retounen nan mache a</a>
   </div>
 </header>
+<nav class="mainnav">
+  <div class="wrap">
+    <a href="index.html" data-kr="Akèy" data-en="Home" data-fr="Accueil">Akèy</a>
+    <a href="index.html#pwodwi" class="on" data-kr="Boutik" data-en="Shop" data-fr="Boutique">Boutik</a>
+    <a href="enskri.html" data-kr="Vann sou Djakout" data-en="Sell on Djakout" data-fr="Vendre sur Djakout">Vann sou Djakout</a>
+    <a href="dashboard.html" data-kr="Tablèbò vandè" data-en="Seller dashboard" data-fr="Tableau de bord vendeur">Tablèbò vandè</a>
+    <a href="kondisyon.html" data-kr="Kondisyon" data-en="Terms" data-fr="Conditions">Kondisyon</a>
+    <a href="konfidansyalite.html" data-kr="Konfidansyalite" data-en="Privacy" data-fr="Confidentialité">Konfidansyalite</a>
+  </div>
+</nav>
 
 <div class="wrap">
   <div class="crumb" id="p-crumb" data-kr="Akèy › {P['cat']['kr']} › <b>{P['card']['kr']}</b>" data-en="Home › {P['cat']['en']} › <b>{P['card']['en']}</b>">Akèy › {P['cat']['kr']} › <b>{P['card']['kr']}</b></div>
