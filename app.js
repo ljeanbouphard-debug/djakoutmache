@@ -538,6 +538,7 @@ function djRenderLive(products){
   var sec = document.getElementById('dj-live-sec'), grid = document.getElementById('dj-live-grid');
   if (!sec || !grid) return;
   if (!products || !products.length) { sec.style.display = 'none'; return; }
+  var em = document.getElementById('dj-live-empty'); if (em) em.style.display = 'none';
   grid.innerHTML = products.map(function(p){
     var P = djMapApiProduct(p), L = window.DJ_LANG;
     var href = 'produit.html?id=' + p.id;

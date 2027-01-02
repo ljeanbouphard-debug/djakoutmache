@@ -97,7 +97,7 @@ def page(slug, P, dynamic=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://djakoutmache.com/produit-{slug}.html">
 <link rel="icon" href="assets/djakout-d-mark.png">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body{slugattr}>
