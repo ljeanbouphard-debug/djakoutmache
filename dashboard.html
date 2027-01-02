@@ -75,15 +75,18 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
 
   <section class="dsec" id="dj-login-sec">
     <h2 data-kr="Konekte ak kont ou a" data-en="Sign in to your account" data-fr="Connectez-vous à votre compte">Konekte ak kont ou a</h2>
-    <p style="color:var(--muted);font-size:14.5px" data-kr="Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè)." data-en="Enter your phone number — we will text you a code. Enter the code and your dashboard loads with your real account data (seller or buyer)." data-fr="Entrez votre numéro de téléphone — nous vous enverrons un code par SMS. Entrez le code et votre tableau de bord s'affiche avec les vraies données de votre compte (vendeur ou acheteur).">Antre nimewo telefòn ou a — n ap voye yon kòd pa SMS. Antre kòd la epi dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè).</p>
+    <p style="color:var(--muted);font-size:14.5px" data-kr="Konekte ak imèl ou ak modpas ou — menm jan ak sou Jexali. Dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè)." data-en="Sign in with your email and password — the same way as on Jexali. Your dashboard loads with your real account data (seller or buyer)." data-fr="Connectez-vous avec votre courriel et votre mot de passe — comme sur Jexali. Votre tableau de bord s'affiche avec les vraies données de votre compte (vendeur ou acheteur).">Konekte ak imèl ou ak modpas ou — menm jan ak sou Jexali. Dashboard ou a ap chaje ak done reyèl kont ou a (vandè oswa achtè).</p>
     <div id="dj-login-step1">
-      <input class="dash-input" id="dj-dash-phone" inputmode="tel" placeholder="Eg: 215 555 0123">
-      <button class="mini-btn" onclick="djDashLogin()" data-kr="Voye kòd la" data-en="Send the code" data-fr="Envoyer le code">Voye kòd la</button>
+      <input class="dash-input" id="dj-dash-email" type="email" autocomplete="email" placeholder="Eg: ou@egzanp.com">
+      <input class="dash-input" id="dj-dash-pass" type="password" autocomplete="current-password" data-kr-ph="Modpas ou" data-en-ph="Your password" data-fr-ph="Votre mot de passe" placeholder="Modpas ou">
+      <button class="mini-btn" onclick="djDashLogin()" data-kr="Konekte" data-en="Sign in" data-fr="Se connecter">Konekte</button>
+      <button class="mini-btn ghost" onclick="djDashForgot()" data-kr="Modpas bliye?" data-en="Forgot password?" data-fr="Mot de passe oublié ?">Modpas bliye?</button>
     </div>
     <div id="dj-login-step2" style="display:none">
+      <p class="dj-note" id="dj-dash-reset-note"></p>
       <input class="dash-input" id="dj-dash-code" inputmode="numeric" placeholder="Eg: 123456">
-      <button class="mini-btn" onclick="djDashVerify()" data-kr="Konekte" data-en="Sign in" data-fr="Se connecter">Konekte</button>
-      <p class="dj-note" id="dj-dash-devcode"></p>
+      <input class="dash-input" id="dj-dash-newpass" type="password" autocomplete="new-password" data-kr-ph="Nouvo modpas (8 karaktè pou pi piti)" data-en-ph="New password (at least 8 characters)" data-fr-ph="Nouveau mot de passe (8 caractères minimum)" placeholder="Nouvo modpas (8 karaktè pou pi piti)">
+      <button class="mini-btn" onclick="djDashReset()" data-kr="Chanje modpas la" data-en="Change my password" data-fr="Changer mon mot de passe">Chanje modpas la</button>
     </div>
     <p class="form-err" id="dj-dash-err"></p>
     <div id="dj-dash-who" style="display:none"></div>
@@ -103,7 +106,7 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
 </main>
 
 <div class="toast" id="dj-toast"></div>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 <script>
 // ---------- Dashboard reyèl (nouvo modèl): vandè + achtè ----------
 var DJ_DASH = null, DJ_MINE = null, DJ_VIEW = null;
@@ -121,26 +124,38 @@ function djDashErr(msg){
   if (e) { e.style.display = msg ? 'block' : 'none'; e.textContent = msg || ''; }
 }
 function djDashLogin(){
-  var ph = document.getElementById('dj-dash-phone');
-  var phone = ph ? ph.value.trim() : '';
-  if (!validPhone(phone)) { djDashErr(djT2('Tanpri antre yon nimewo telefòn ki valab.', 'Please enter a valid phone number.', 'Veuillez entrer un numéro de téléphone valide.')); return; }
+  var em = document.getElementById('dj-dash-email');
+  var pw = document.getElementById('dj-dash-pass');
+  var email = em ? em.value.trim() : '', pass = pw ? pw.value : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { djDashErr(djT2('Tanpri antre yon imèl ki valab.', 'Please enter a valid email address.', 'Veuillez entrer un courriel valide.')); return; }
+  if (!pass) { djDashErr(djT2('Antre modpas ou a.', 'Enter your password.', 'Entrez votre mot de passe.')); return; }
   djDashErr('');
-  djApi('/api/auth/request-code', { method: 'POST', timeout: 45000, body: { phone: phone } })
-    .then(function(r){
-      document.getElementById('dj-login-step1').style.display = 'none';
+  djApi('/api/auth/login', { method: 'POST', timeout: 45000, body: { email: email, password: pass } })
+    .then(function(v){ djSet('djakout-token', v.token); djRoute(); })
+    .catch(function(e){ djDashErr(e.message); });
+}
+function djDashForgot(){
+  var em = document.getElementById('dj-dash-email');
+  var email = em ? em.value.trim() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { djDashErr(djT2('Ekri imèl kont ou a anwo a anvan.', 'Write your account email above first.', 'Écrivez d\u2019abord le courriel de votre compte ci-dessus.')); return; }
+  djDashErr('');
+  djApi('/api/auth/forgot', { method: 'POST', timeout: 45000, body: { email: email } })
+    .then(function(){
       document.getElementById('dj-login-step2').style.display = '';
-      var d = document.getElementById('dj-dash-devcode');
-      if (d) d.textContent = r.devCode ? djT2('Vèsyon tès — kòd ou a: ', 'Test version — your code: ', 'Version de test — votre code : ') + r.devCode : '';
+      var d = document.getElementById('dj-dash-reset-note');
+      if (d) d.textContent = djT2('Si kont la egziste, nou voye yon kòd nan imèl ou a. Antre kòd la ak nouvo modpas ou a:', 'If the account exists, we emailed you a code. Enter the code and your new password:', 'Si le compte existe, nous vous avons envoyé un code par courriel. Entrez le code et votre nouveau mot de passe :');
     })
     .catch(function(e){ djDashErr(e.message); });
 }
-function djDashVerify(){
-  var ph = document.getElementById('dj-dash-phone');
+function djDashReset(){
+  var em = document.getElementById('dj-dash-email');
   var cd = document.getElementById('dj-dash-code');
-  var phone = ph ? ph.value.trim() : '', code = cd ? cd.value.trim() : '';
-  if (!code) { djDashErr(djT2('Antre kòd ou resevwa pa SMS la.', 'Enter the code you received by SMS.', 'Entrez le code reçu par SMS.')); return; }
+  var np = document.getElementById('dj-dash-newpass');
+  var email = em ? em.value.trim() : '', code = cd ? cd.value.trim() : '', pass = np ? np.value : '';
+  if (!code) { djDashErr(djT2('Antre kòd ou resevwa pa imèl la.', 'Enter the code you received by email.', 'Entrez le code reçu par courriel.')); return; }
+  if (!pass || pass.length < 8) { djDashErr(djT2('Nouvo modpas la dwe gen 8 karaktè pou pi piti.', 'The new password must be at least 8 characters.', 'Le nouveau mot de passe doit avoir au moins 8 caractères.')); return; }
   djDashErr('');
-  djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: phone, code: code } })
+  djApi('/api/auth/reset', { method: 'POST', timeout: 45000, body: { email: email, code: code, password: pass } })
     .then(function(v){ djSet('djakout-token', v.token); djRoute(); })
     .catch(function(e){ djDashErr(e.message); });
 }

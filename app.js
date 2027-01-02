@@ -96,10 +96,11 @@ var DJ_S = {
         okRealTitle:'Kòmand ou yo anrejistre!', okRealText:'Mèsi! Men kòmand ou yo. Ekip Djakout ap kontakte w pou peman an ak kat (Stripe) epi pou konfime livrezon an.',
         payBtn:'Peye kounya', payManualNote:'Ekip la ap kontakte w pou finalize peman an.', payFailNote:'Peman an poko ka lanse sou entènèt — ekip la ap kontakte w pou finalize l.',
         exNote:'Pwodwi egzanp yo rete nan panye w — yo poko ka kòmande.',
-        loginTitle:'Konekte pou w finalize kòmand la', loginText:'Kòmand ou yo anrejistre sou kont ou. Antre nimewo telefòn ou — n ap voye yon kòd konfimasyon ba ou pa SMS.',
-        sendCodeBtn:'Voye kòd la', codeLab:'Kòd konfimasyon ou resevwa pa SMS la:', codeBtn:'Konfime epi voye kòmand la', waitNote:'Premye koneksyon an ka pran yon ti moman si sèvis la ap dòmi — mèsi pou pasyans ou.',
+        loginTitle:'Konekte pou w finalize kòmand la', loginText:'Kòmand ou yo anrejistre sou kont ou. Konekte ak imèl ou ak modpas ou — oswa kreye kont ou si se premye fwa w.',
+        emailLab:'Imèl ou:', emailBad:'Tanpri antre yon imèl ki valab.', passLab:'Modpas ou:', passBad:'Modpas la dwe gen 8 karaktè pou pi piti.',
+        loginBtn:'Konekte epi voye kòmand la', createBtn:'Kreye kont mwen epi voye kòmand la', noAcct:'Premye fwa w? Kreye yon kont', haveAcct:'Ou gen kont deja? Konekte', waitNote:'Premye koneksyon an ka pran yon ti moman si sèvis la ap dòmi — mèsi pou pasyans ou.',
         myOrders:'Wè kòmand mwen yo', partFail:'Kèk kòmand pa t pase: ',
-        acctTitle:'Kont mwen', acctText:'Konekte ak nimewo telefòn ou pou w swiv kòmand ou yo. Ou vle vann pwodwi ayisyen? Louvri boutik ou gratis — ou kenbe 90% sou chak vant, epi w konekte Stripe ou pou w pibliye.',
+        acctTitle:'Kont mwen', acctText:'Konekte ak imèl ou ak modpas ou pou w swiv kòmand ou yo. Ou vle vann pwodwi ayisyen? Louvri boutik ou gratis — ou kenbe 90% sou chak vant, epi w konekte Stripe ou pou w pibliye.',
         acctSeller:'M vle vann sou Djakout', acctMail:'Ekri nou: kontak@djakoutmache.com', close:'Fèmen',
         buyTitle:'Rezime kòmand ou a', qty:'Kantite', pay:'Peman', card:'Kat kredi/debi (Stripe)',
         confirm:'Konfime kòmand la', added:'Ajoute nan panye a ✓' },
@@ -112,10 +113,11 @@ var DJ_S = {
         okRealTitle:'Your orders are in!', okRealText:'Thank you! Here are your orders. The Djakout team will contact you for card payment (Stripe) and to confirm shipping.',
         payBtn:'Pay now', payManualNote:'The team will contact you to complete payment.', payFailNote:'Payment cannot be launched online yet — the team will contact you to complete it.',
         exNote:'Example products stay in your cart — they cannot be ordered yet.',
-        loginTitle:'Sign in to complete your order', loginText:'Your orders are saved to your account. Enter your phone number — we will text you a confirmation code.',
-        sendCodeBtn:'Send the code', codeLab:'The confirmation code you received by SMS:', codeBtn:'Confirm and place the order', waitNote:'The first connection can take a moment if the service is asleep — thank you for your patience.',
+        loginTitle:'Sign in to complete your order', loginText:'Your orders are saved to your account. Sign in with your email and password — or create your account if this is your first time.',
+        emailLab:'Your email:', emailBad:'Please enter a valid email address.', passLab:'Your password:', passBad:'Your password must be at least 8 characters.',
+        loginBtn:'Sign in and place the order', createBtn:'Create my account and place the order', noAcct:'First time? Create an account', haveAcct:'Already have an account? Sign in', waitNote:'The first connection can take a moment if the service is asleep — thank you for your patience.',
         myOrders:'See my orders', partFail:'Some orders did not go through: ',
-        acctTitle:'My account', acctText:'Sign in with your phone number to track your orders. Want to sell Haitian products? Open your shop for free — you keep 90% of every sale, and you connect Stripe to publish.',
+        acctTitle:'My account', acctText:'Sign in with your email and password to track your orders. Want to sell Haitian products? Open your shop for free — you keep 90% of every sale, and you connect Stripe to publish.',
         acctSeller:'I want to sell on Djakout', acctMail:'Email us: kontak@djakoutmache.com', close:'Close',
         buyTitle:'Your order summary', qty:'Quantity', pay:'Payment', card:'Credit/debit card (Stripe)',
         confirm:'Confirm the order', added:'Added to cart ✓' },
@@ -128,10 +130,11 @@ var DJ_S = {
         okRealTitle:'Vos commandes sont enregistrées !', okRealText:'Merci ! Voici vos commandes. L\u2019équipe de Djakout vous contactera pour le paiement par carte (Stripe) et pour confirmer la livraison.',
         payBtn:'Payer maintenant', payManualNote:'L\u2019équipe vous contactera pour finaliser le paiement.', payFailNote:'Le paiement ne peut pas encore être lancé en ligne — l\u2019équipe vous contactera pour le finaliser.',
         exNote:'Les produits d\u2019exemple restent dans votre panier — ils ne peuvent pas encore être commandés.',
-        loginTitle:'Connectez-vous pour finaliser votre commande', loginText:'Vos commandes sont enregistrées sur votre compte. Entrez votre numéro de téléphone — nous vous enverrons un code de confirmation par SMS.',
-        sendCodeBtn:'Envoyer le code', codeLab:'Le code de confirmation reçu par SMS :', codeBtn:'Confirmer et passer la commande', waitNote:'La première connexion peut prendre un moment si le service est en veille — merci de votre patience.',
+        loginTitle:'Connectez-vous pour finaliser votre commande', loginText:'Vos commandes sont enregistrées sur votre compte. Connectez-vous avec votre courriel et votre mot de passe — ou créez votre compte si c\u2019est votre première fois.',
+        emailLab:'Votre courriel :', emailBad:'Veuillez entrer un courriel valide.', passLab:'Votre mot de passe :', passBad:'Le mot de passe doit avoir au moins 8 caractères.',
+        loginBtn:'Se connecter et passer la commande', createBtn:'Créer mon compte et passer la commande', noAcct:'Première fois ? Créez un compte', haveAcct:'Vous avez déjà un compte ? Connectez-vous', waitNote:'La première connexion peut prendre un moment si le service est en veille — merci de votre patience.',
         myOrders:'Voir mes commandes', partFail:'Certaines commandes ne sont pas passées : ',
-        acctTitle:'Mon compte', acctText:'Connectez-vous avec votre numéro de téléphone pour suivre vos commandes. Vous voulez vendre des produits haïtiens ? Ouvrez votre boutique gratuitement — vous gardez 90 % de chaque vente, et vous connectez votre compte Stripe pour publier.',
+        acctTitle:'Mon compte', acctText:'Connectez-vous avec votre courriel et votre mot de passe pour suivre vos commandes. Vous voulez vendre des produits haïtiens ? Ouvrez votre boutique gratuitement — vous gardez 90 % de chaque vente, et vous connectez votre compte Stripe pour publier.',
         acctSeller:'Je veux vendre sur Djakout', acctMail:'Écrivez-nous : kontak@djakoutmache.com', close:'Fermer',
         buyTitle:'Le résumé de votre commande', qty:'Quantité', pay:'Paiement', card:'Carte de crédit/débit (Stripe)',
         confirm:'Confirmer la commande', added:'Ajouté au panier ✓' }
@@ -228,21 +231,23 @@ function djLocalOrder(src, items, tot, phone, addr){
     '<p style="font-size:15.5px;margin:8px 0">' + djStr('exText') + '</p>' +
     '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button></div>');
 }
-// ---------- Checkout reyèl: koneksyon achtè a (telefòn + kòd SMS) ----------
+// ---------- Checkout reyèl: koneksyon achtè a (imèl + modpas, modèl Jexali) ----------
 var DJ_PENDING = null;
+var DJ_CO_MODE = 'login';
 function djCheckoutLogin(){
+  DJ_CO_MODE = 'login';
   var h = djHead(djStr('loginTitle')) +
     '<p style="font-size:15.5px;line-height:1.55">' + djStr('loginText') + '</p>' +
-    '<label style="font-weight:700;font-size:14px">' + djStr('phoneLab') + '</label>' +
-    '<input class="dj-phone" id="dj-co-phone" inputmode="tel" placeholder="Eg: 215 555 0123" value="' + (DJ_PENDING ? DJ_PENDING.phone : '') + '">' +
-    '<div id="dj-co-step2" style="display:none">' +
-    '<label style="font-weight:700;font-size:14px">' + djStr('codeLab') + '</label>' +
-    '<input class="dj-phone" id="dj-co-code" inputmode="numeric" placeholder="123456">' +
-    '<p class="dj-note" id="dj-co-dev"></p></div>' +
+    '<div id="dj-co-namewrap" style="display:none"><label style="font-weight:700;font-size:14px">' + djStr('nameLab') + '</label>' +
+    '<input class="dj-phone" id="dj-co-name" autocomplete="name"></div>' +
+    '<label style="font-weight:700;font-size:14px">' + djStr('emailLab') + '</label>' +
+    '<input class="dj-phone" id="dj-co-email" inputmode="email" autocomplete="email" placeholder="Eg: ou@egzanp.com">' +
+    '<label style="font-weight:700;font-size:14px">' + djStr('passLab') + '</label>' +
+    '<input class="dj-phone" id="dj-co-pass" type="password" autocomplete="current-password">' +
     '<p class="dj-note">' + djStr('waitNote') + '</p>' +
     '<p class="form-err" id="dj-co-err"></p>' +
-    '<button class="dj-act" id="dj-co-send" onclick="djCheckoutSendCode()">' + djStr('sendCodeBtn') + '</button>' +
-    '<button class="dj-act" id="dj-co-go" style="display:none" onclick="djCheckoutVerify()">' + djStr('codeBtn') + '</button>' +
+    '<button class="dj-act" id="dj-co-go" onclick="djCheckoutAuth()">' + djStr('loginBtn') + '</button>' +
+    '<button class="dj-sec" id="dj-co-toggle" onclick="djCheckoutToggle()">' + djStr('noAcct') + '</button>' +
     '<button class="dj-sec" onclick="closeOverlay()">' + djStr('close') + '</button>';
   openOverlay(h);
 }
@@ -250,32 +255,31 @@ function djCoErr(msg){
   var e = document.getElementById('dj-co-err');
   if (e) { e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; }
 }
-function djCheckoutSendCode(){
-  var ph = document.getElementById('dj-co-phone');
-  var phone = ph ? ph.value.trim() : '';
-  if (!validPhone(phone)) { djCoErr(djStr('phoneBad')); if (ph) ph.classList.add('bad'); return; }
+function djCheckoutToggle(){
+  DJ_CO_MODE = (DJ_CO_MODE === 'login') ? 'register' : 'login';
+  var nw = document.getElementById('dj-co-namewrap');
+  if (nw) nw.style.display = DJ_CO_MODE === 'register' ? '' : 'none';
+  var go = document.getElementById('dj-co-go');
+  if (go) go.textContent = DJ_CO_MODE === 'register' ? djStr('createBtn') : djStr('loginBtn');
+  var tg = document.getElementById('dj-co-toggle');
+  if (tg) tg.textContent = DJ_CO_MODE === 'register' ? djStr('haveAcct') : djStr('noAcct');
+  var pw = document.getElementById('dj-co-pass');
+  if (pw) pw.setAttribute('autocomplete', DJ_CO_MODE === 'register' ? 'new-password' : 'current-password');
   djCoErr('');
-  if (DJ_PENDING) DJ_PENDING.phone = phone;
-  var btn = document.getElementById('dj-co-send');
-  if (btn) btn.disabled = true;
-  djApi('/api/auth/request-code', { method: 'POST', timeout: 60000, body: { phone: phone } })
-    .then(function(r){
-      document.getElementById('dj-co-step2').style.display = '';
-      document.getElementById('dj-co-send').style.display = 'none';
-      document.getElementById('dj-co-go').style.display = '';
-      var d = document.getElementById('dj-co-dev');
-      if (d) d.textContent = r.devCode ? djL3('Vèsyon tès — kòd ou a: ', 'Test version — your code: ', 'Version de test — votre code : ') + r.devCode : '';
-    })
-    .catch(function(e){ if (btn) btn.disabled = false; djCoErr(e.message); });
 }
-function djCheckoutVerify(){
-  var ph = document.getElementById('dj-co-phone'), cd = document.getElementById('dj-co-code');
-  var phone = ph ? ph.value.trim() : '', code = cd ? cd.value.trim() : '';
-  if (!code) { djCoErr(djStr('codeLab')); return; }
+function djCheckoutAuth(){
+  var emEl = document.getElementById('dj-co-email'), pwEl = document.getElementById('dj-co-pass'), nmEl = document.getElementById('dj-co-name');
+  var email = emEl ? emEl.value.trim() : '', pass = pwEl ? pwEl.value : '', name = nmEl ? nmEl.value.trim() : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { djCoErr(djStr('emailBad')); return; }
+  if (!pass || pass.length < 8) { djCoErr(djStr('passBad')); return; }
+  if (DJ_CO_MODE === 'register' && !name) { djCoErr(djStr('nameBad')); return; }
   djCoErr('');
   var btn = document.getElementById('dj-co-go');
   if (btn) btn.disabled = true;
-  djApi('/api/auth/verify', { method: 'POST', timeout: 60000, body: { phone: phone, code: code } })
+  var body = DJ_CO_MODE === 'register'
+    ? { name: name, email: email, password: pass, phone: DJ_PENDING ? DJ_PENDING.phone : '' }
+    : { email: email, password: pass };
+  djApi(DJ_CO_MODE === 'register' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', timeout: 60000, body: body })
     .then(function(v){ djSet('djakout-token', v.token); djSubmitApiOrders(); })
     .catch(function(e){ if (btn) btn.disabled = false; djCoErr(e.message); });
 }
@@ -422,16 +426,19 @@ function submitSignup(kind){
   var f1 = pre + 'idphoto', f2 = (kind === 'seller') ? 'f-s-shopphoto' : 'f-c-vehphoto';
   var bad = [];
   if (!name) bad.push(pre + 'name');
-  if (!validPhone(phone)) bad.push(pre + 'phone');
+  if (phone && !validPhone(phone)) bad.push(pre + 'phone');
   if (!extra) bad.push((kind === 'seller') ? 'f-s-sells' : 'f-c-plate');
   if (kind === 'seller' && !address) bad.push('f-s-address');
+  var pass = '';
   if (kind === 'seller') {
     var em = val('f-s-email');
     if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) bad.push('f-s-email');
+    pass = val('f-s-pass');
+    if (!pass || pass.length < 8) bad.push('f-s-pass');
   }
   if (!hasFile(f1)) bad.push(f1);
   if (!hasFile(f2)) bad.push(f2);
-  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', 'f-s-address', 'f-s-email', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
+  [pre + 'name', pre + 'phone', 'f-s-sells', 'f-c-plate', 'f-s-address', 'f-s-email', 'f-s-pass', f1, f2].forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.remove('bad'); });
   bad.forEach(function(id){ var e = document.getElementById(id); if (e) e.classList.add('bad'); });
   var err = document.getElementById(pre + 'err');
   var L = window.DJ_LANG;
@@ -443,7 +450,7 @@ function submitSignup(kind){
       + ((agree && agree.checked) ? "." : djL3(" epi koche kaz akò pou verifikasyon sou entènèt la.", " and check the agreement box for online verification.", " et cochez la case d'accord pour la vérification en ligne.")); }
     return;
   }
-  djSignupStart(kind, { name: name, phone: phone, address: address });
+  djSignupStart(kind, { name: name, phone: phone, address: address, email: val('f-s-email'), password: pass });
 }
 function djSignupDone(kind, name, welcome){
   var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
@@ -550,7 +557,7 @@ function djRenderLive(products){
   sec.style.display = '';
   if (typeof applyFilters === 'function') applyFilters();
 }
-// ---------- Enskripsyon reyèl (API): kòd SMS, apre kont la kreye ----------
+// ---------- Enskripsyon reyèl (API): kont imèl + modpas, apre enskripsyon an ----------
 var DJ_PENDING_SIGNUP = null;
 function djSignupErr(pre, msg){
   var err = document.getElementById(pre + 'err');
@@ -587,33 +594,25 @@ function djSignupStart(kind, info){
     return;
   }
   DJ_PENDING_SIGNUP = { kind: kind, info: info };
-  if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + djL3("Nap voye kòd la pa SMS…", "Sending the code by SMS…", "Envoi du code par SMS…") + '</p>';
-  djApi('/api/auth/request-code', { method: 'POST', timeout: 45000, body: { phone: info.phone, name: info.name } })
-    .then(function(r){
-      if (!box) return;
-      box.innerHTML = '<div style="margin-top:14px"><label style="font-weight:700;font-size:14px">' +
-        djL3("Kòd ou resevwa pa SMS la:", "Code received by SMS:", "Code reçu par SMS :") + '</label>' +
-        '<input class="dj-phone" id="' + pre + 'code" inputmode="numeric" placeholder="Eg: 123456" style="margin-top:6px">' +
-        (r.devCode ? '<p class="dj-note">' + djL3("Vèsyon tès — kòd ou a: ", "Test version — your code: ", "Version de test — votre code : ") + '<strong>' + r.devCode + '</strong></p>' : '') +
-        '<button class="submit ' + (kind === 'seller' ? 'red' : 'blue') + '" style="margin-top:10px" onclick="djSignupConfirm()">' +
-        djL3("Konfime epi kreye kont mwen", "Confirm and create my account", "Confirmer et créer mon compte") + '</button></div>';
+  if (box) box.innerHTML = '<p class="dj-note" style="margin-top:12px">' + djL3("N ap kreye kont ou a…", "Creating your account…", "Création de votre compte…") + '</p>';
+  // Kont la kreye ak imèl + modpas (modèl Jexali) — pa gen kòd SMS.
+  djApi('/api/auth/register', { method: 'POST', timeout: 45000, body: { name: info.name, email: info.email, password: info.password, phone: info.phone } })
+    .then(function(v){
+      djSet('djakout-token', v.token);
+      djSignupSubmit();
     })
     .catch(function(e){
       if (box) box.innerHTML = '';
-      djSignupErr(pre, djL3("Koneksyon an echwe (", "The connection failed (", "La connexion a échoué (") + e.message + djL3("). Verifye koneksyon w epi reeseye.", "). Check your connection and try again.", "). Vérifiez votre connexion et réessayez."));
+      djSignupErr(pre, e.message);
     });
 }
-function djSignupConfirm(){
+function djSignupSubmit(){
   if (!DJ_PENDING_SIGNUP) return;
   var kind = DJ_PENDING_SIGNUP.kind, info = DJ_PENDING_SIGNUP.info;
   var pre = (kind === 'seller') ? 'f-s-' : 'f-c-';
   var L = window.DJ_LANG;
-  var codeEl = document.getElementById(pre + 'code');
-  var code = codeEl ? codeEl.value.trim() : '';
-  if (!code) { djSignupErr(pre, djL3("Antre kòd ou resevwa pa SMS la.", "Enter the code you received by SMS.", "Entrez le code reçu par SMS.")); return; }
-  djApi('/api/auth/verify', { method: 'POST', timeout: 45000, body: { phone: info.phone, code: code } })
-    .then(function(v){
-      djSet('djakout-token', v.token);
+  Promise.resolve()
+    .then(function(){
       var fd = new FormData();
       function file(id, field){ var e = document.getElementById(id); if (e && e.files && e.files[0]) fd.append(field, e.files[0]); }
       function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
