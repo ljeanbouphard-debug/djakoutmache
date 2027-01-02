@@ -42,6 +42,10 @@
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 .dash-input { width:100%; max-width:340px; padding:11px 12px; border:1.5px solid var(--line); border-radius:9px; font-size:15.5px; margin:8px 8px 8px 0; }
 .dash-input.sm { max-width:170px; padding:8px 10px; font-size:14px; margin:4px 6px 4px 0; }
+textarea.dash-input { max-width:520px; font-family:inherit; resize:vertical; }
+select.dash-input { background:#fff; }
+.np-hint { font-size:13px; color:var(--muted); margin:2px 0 4px; max-width:520px; line-height:1.45; }
+#np-preview { max-width:180px; border-radius:10px; margin:8px 0; display:none; border:1px solid var(--line); }
 .gate-box { background:#FFF8E6; border:1.5px solid #E8A33D; border-radius:12px; padding:14px 16px; margin:12px 0; font-size:14.5px; line-height:1.55; }
 .gate-box.ok { background:#EFFAF1; border-color:var(--green); }
 label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
@@ -117,9 +121,10 @@ label.f { display:block; font-weight:700; font-size:13.5px; margin-top:10px; }
 </main>
 
 <div class="toast" id="dj-toast"></div>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 <script>
 // ---------- Dashboard reyèl (nouvo modèl): vandè + achtè ----------
+var DJ_SELLER_PRODUCTS = [], DJ_EDIT_ID = null, DJ_PHOTO_WARNED = false;
 var DJ_DASH = null, DJ_MINE = null, DJ_VIEW = null;
 var DJ_PARAMS = new URLSearchParams(location.search);
 function djT2(kr, en, fr){ return (window.DJ_LANG === 'en') ? en : ((window.DJ_LANG === 'fr' && fr !== undefined) ? fr : kr); }
@@ -306,27 +311,37 @@ function djSellerRender(){
   // --- Pwodwi ---
   h += '<section class="dsec"><h2>' + djT2('Pwodwi m yo', 'My products', 'Mes produits') + '</h2>';
   if (!d.products.length) h += '<p style="color:var(--muted)">' + djT2('Poko gen pwodwi. Ajoute premye pwodwi w anba a.', 'No products yet. Add your first product below.', 'Aucun produit pour le moment. Ajoutez votre premier produit ci-dessous.') + '</p>';
+  DJ_SELLER_PRODUCTS = d.products;
   d.products.forEach(function(p){
     var img = p.photo_url ? '<img src="' + DJ_API + p.photo_url + '" alt="">' : '<span class="tile">' + djEsc((p.name || '?').charAt(0)) + '</span>';
     h += '<div class="prow">' + img + '<span class="pn"><strong>' + djEsc(p.name) + '</strong><br>' +
       '<span style="color:var(--muted);font-size:13.5px">' + djMoney(p.price_cents) +
       ' · ' + djT2('Livrezon', 'Shipping', 'Livraison') + ' ' + djMoney(p.shipping_cents) +
       ' · ' + djT2('Stok:', 'Stock:', 'Stock :') + ' ' + p.stock + '</span></span>' +
+      '<button class="mini-btn ghost" onclick="djEditProduct(' + p.id + ')">' + djT2('Modifye', 'Edit', 'Modifier') + '</button>' +
       (p.active
         ? '<span class="chip ok">' + djT2('PIBLIYE', 'PUBLISHED', 'PUBLIÉ') + '</span><button class="mini-btn ghost" onclick="djUnpublish(' + p.id + ')">' + djT2('Retire', 'Unpublish', 'Retirer') + '</button>'
         : '<span class="chip draft">' + djT2('BOUYON', 'DRAFT', 'BROUILLON') + '</span><button class="mini-btn" onclick="djPublish(' + p.id + ')">' + djT2('Pibliye', 'Publish', 'Publier') + '</button>') +
       '</div>';
   });
+  var catOpts = [['Manba','Manba','Manba','Manba'],['Kafe','Kafe','Coffee','Café'],['Sòs & Pikliz','Sòs & Pikliz','Sauces & Pikliz','Sauces et pikliz'],['Kasav & Farin','Kasav & Farin','Kasav & Flours','Kasav et farines'],['Chokola','Chokola','Chocolate','Chocolat'],['Manje & Epis','Manje & Epis','Food & Spices','Alimentation et épices'],['Atizana','Atizana','Art & Crafts','Artisanat']]
+    .map(function(c){ return '<option value="' + c[0] + '">' + djT2(c[1], c[2], c[3]) + '</option>'; }).join('');
   h += '<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:6px">' +
-    '<strong>' + djT2('Ajoute yon pwodwi', 'Add a product', 'Ajouter un produit') + '</strong>' +
+    '<strong id="np-title">' + djT2('Ajoute yon pwodwi', 'Add a product', 'Ajouter un produit') + '</strong>' +
     '<label class="f">' + djT2('Non pwodwi a', 'Product name', 'Nom du produit') + '</label><input class="dash-input" id="np-name">' +
-    '<label class="f">' + djT2('Deskripsyon', 'Description', 'Description') + '</label><input class="dash-input" id="np-desc">' +
+    '<label class="f">' + djT2('Deskripsyon', 'Description', 'Description') + '</label><textarea class="dash-input" id="np-desc" rows="3"></textarea>' +
+    '<label class="f">' + djT2('Kategori', 'Category', 'Catégorie') + '</label><select class="dash-input sm" id="np-cat">' + catOpts + '</select>' +
+    '<label class="f">' + djT2('Eta pwodwi a', 'Condition', 'État') + '</label><select class="dash-input sm" id="np-cond"><option value="nef">' + djT2('Nèf', 'New', 'Neuf') + '</option><option value="okazyon">' + djT2('Okazyon', 'Used', 'Occasion') + '</option></select>' +
     '<label class="f">' + djT2('Pri (USD)', 'Price (USD)', 'Prix (USD)') + '</label><input class="dash-input sm" id="np-price" inputmode="decimal" placeholder="12.99">' +
+    '<p class="np-hint">' + djT2('Ou kenbe 90% pri sa a — Djakout pran 10% sèlman lè vant la fèt.', 'You keep 90% of this price — Djakout takes 10% only when the sale happens.', 'Vous gardez 90 % de ce prix — Djakout ne prend 10 % que lorsque la vente a lieu.') + '</p>' +
     '<label class="f">' + djT2('Frè livrezon (USD, 0 = gratis)', 'Shipping fee (USD, 0 = free)', 'Frais de livraison (USD, 0 = gratuit)') + '</label><input class="dash-input sm" id="np-ship" inputmode="decimal" placeholder="5.99">' +
     '<label class="f">' + djT2('Stok', 'Stock', 'Stock') + '</label><input class="dash-input sm" id="np-stock" inputmode="numeric" placeholder="10">' +
-    '<label class="f">' + djT2('Foto pwodwi a', 'Product photo', 'Photo du produit') + '</label><input type="file" id="np-photo" accept="image/*" style="margin:6px 0">' +
-    '<label style="display:block;margin:8px 0"><input type="checkbox" id="np-publish"> ' + djT2('Pibliye touswit (Stripe aktive obligatwa)', 'Publish right away (activated Stripe required)', 'Publier tout de suite (Stripe activé requis)') + '</label>' +
-    '<button class="mini-btn" onclick="djAddProduct()">' + djT2('Ajoute pwodwi a', 'Add the product', 'Ajouter le produit') + '</button>' +
+    '<label class="f">' + djT2('Foto pwodwi a', 'Product photo', 'Photo du produit') + '</label><input type="file" id="np-photo" accept="image/*" style="margin:6px 0" onchange="djPhotoPreview(this)">' +
+    '<img id="np-preview" alt="">' +
+    '<p class="np-hint">' + djT2('Yon foto klè, sou yon fon senp, vann pi byen. Achtè yo fè pwodwi ak foto plis konfyans.', 'A clear photo on a simple background sells better. Buyers trust products with photos more.', 'Une photo nette sur un fond simple se vend mieux. Les acheteurs font davantage confiance aux produits avec photo.') + '</p>' +
+    '<label style="display:block;margin:8px 0" id="np-pub-wrap"><input type="checkbox" id="np-publish"> ' + djT2('Pibliye touswit (Stripe aktive obligatwa)', 'Publish right away (activated Stripe required)', 'Publier tout de suite (Stripe activé requis)') + '</label>' +
+    '<button class="mini-btn" id="np-submit" onclick="djAddProduct()">' + djT2('Ajoute pwodwi a', 'Add the product', 'Ajouter le produit') + '</button>' +
+    '<button class="mini-btn ghost" id="np-cancel" style="display:none" onclick="djCancelEdit()">' + djT2('Anile', 'Cancel', 'Annuler') + '</button>' +
     '<p class="form-err" id="np-err"></p></div>';
   h += '</section>';
   if (st.rating) h += '<section class="dsec"><div style="font-size:16px"><span style="color:#E8A33D;font-size:19px">★</span> <strong>' + st.rating + '</strong> <span style="color:var(--muted)">(' + st.ratingCount + ' ' + djT2('evalyasyon', 'ratings', 'évaluations') + ')</span></div></section>';
@@ -365,26 +380,70 @@ function djUnpublish(id){
     .then(function(){ djToast(djT2('Pwodwi a retire nan mache a.', 'Product unpublished.', 'Produit retiré du marché.')); djSellerLoad(); })
     .catch(function(e){ djToast(e.message); });
 }
+function djPhotoPreview(inp){
+  var img = document.getElementById('np-preview');
+  if (!img) return;
+  if (inp.files && inp.files[0]) { img.src = URL.createObjectURL(inp.files[0]); img.style.display = 'block'; DJ_PHOTO_WARNED = false; }
+  else { img.style.display = 'none'; }
+}
+function djEditProduct(id){
+  var p = (DJ_SELLER_PRODUCTS || []).filter(function(x){ return x.id === id; })[0];
+  if (!p) return;
+  DJ_EDIT_ID = id;
+  function set(id2, v){ var e = document.getElementById(id2); if (e) e.value = v; }
+  set('np-name', p.name || ''); set('np-desc', p.description || '');
+  set('np-cat', p.category || 'Manje & Epis'); set('np-cond', p.condition || 'nef');
+  set('np-price', ((p.price_cents || 0) / 100).toFixed(2)); set('np-ship', ((p.shipping_cents || 0) / 100).toFixed(2));
+  set('np-stock', String(p.stock == null ? '' : p.stock));
+  var t = document.getElementById('np-title'); if (t) t.textContent = djT2('Modifye pwodwi a', 'Edit the product', 'Modifier le produit');
+  var s = document.getElementById('np-submit'); if (s) s.textContent = djT2('Mete ajou pwodwi a', 'Update the product', 'Mettre à jour le produit');
+  var c = document.getElementById('np-cancel'); if (c) c.style.display = '';
+  var w = document.getElementById('np-pub-wrap'); if (w) w.style.display = 'none';
+  var img = document.getElementById('np-preview');
+  if (img && p.photo_url) { img.src = DJ_API + p.photo_url; img.style.display = 'block'; }
+  var f = document.getElementById('np-name'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function djCancelEdit(){ DJ_EDIT_ID = null; djSellerLoad(); }
 function djAddProduct(){
   var err = document.getElementById('np-err');
   function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
-  var fd = new FormData();
-  fd.append('name', val('np-name'));
-  fd.append('description', val('np-desc'));
-  fd.append('price', val('np-price'));
-  fd.append('shipping', val('np-ship') || '0');
-  fd.append('stock', val('np-stock') || '0');
-  var pub = document.getElementById('np-publish');
-  if (pub && pub.checked) fd.append('publish', 'true');
-  var ph = document.getElementById('np-photo');
-  if (ph && ph.files && ph.files[0]) fd.append('photo', ph.files[0]);
+  function fail(msg){ if (err) { err.style.display = 'block'; err.textContent = msg; } djToast(msg); }
+  var name = val('np-name'), price = parseFloat(val('np-price')), stockRaw = val('np-stock'), stock = parseInt(stockRaw, 10);
+  if (!name) return fail(djT2('Non pwodwi a obligatwa.', 'The product name is required.', 'Le nom du produit est obligatoire.'));
+  if (isNaN(price) || price <= 0) return fail(djT2('Mete yon pri valab an USD (egzanp 12.99).', 'Enter a valid price in USD (example 12.99).', 'Entrez un prix valide en USD (exemple 12.99).'));
+  if (stockRaw === '' || isNaN(stock) || stock < 0) return fail(djT2('Mete konbyen pwodwi w genyen an stok (0 si w pa genyen kounye a).', 'Enter how many you have in stock (0 if none right now).', 'Entrez combien vous avez en stock (0 si aucun pour le moment).'));
   if (err) err.style.display = 'none';
+  if (DJ_EDIT_ID) {
+    djApi('/api/seller/products/' + DJ_EDIT_ID, { method: 'PATCH', timeout: 45000, body: {
+      name: name, description: val('np-desc'), category: val('np-cat'), condition: val('np-cond'),
+      stock: stock, price: price.toFixed(2), shipping: (parseFloat(val('np-ship')) || 0).toFixed(2)
+    }}).then(function(){ DJ_EDIT_ID = null; djToast(djT2('Pwodwi a mete ajou!', 'Product updated!', 'Produit mis à jour !')); djSellerLoad(); })
+      .catch(function(e){ fail(e.message); });
+    return;
+  }
+  var pub = document.getElementById('np-publish');
+  var ph = document.getElementById('np-photo');
+  var hasPhoto = !!(ph && ph.files && ph.files[0]);
+  if (pub && pub.checked && !hasPhoto && !DJ_PHOTO_WARNED) {
+    DJ_PHOTO_WARNED = true;
+    return fail(djT2('Ou poko mete foto — pwodwi ak foto vann pi byen epi achtè yo fè yo plis konfyans. Klike Ajoute ankò si w vle kontinye san foto.', 'You have not added a photo yet — products with photos sell better and buyers trust them more. Click Add again to continue without a photo.', 'Vous n’avez pas encore ajouté de photo — les produits avec photo se vendent mieux et inspirent plus confiance. Cliquez à nouveau sur Ajouter pour continuer sans photo.'));
+  }
+  var fd = new FormData();
+  fd.append('name', name);
+  fd.append('description', val('np-desc'));
+  fd.append('category', val('np-cat'));
+  fd.append('condition', val('np-cond'));
+  fd.append('price', price.toFixed(2));
+  fd.append('shipping', (parseFloat(val('np-ship')) || 0).toFixed(2));
+  fd.append('stock', String(stock));
+  if (pub && pub.checked) fd.append('publish', 'true');
+  if (hasPhoto) fd.append('photo', ph.files[0]);
   djApi('/api/seller/products', { method: 'POST', timeout: 60000, form: fd })
     .then(function(r){
       djToast(r.published ? djT2('Pwodwi a pibliye!', 'Product published!', 'Produit publié !') : djT2('Pwodwi a anrejistre kòm bouyon.', 'Product saved as a draft.', 'Produit enregistré comme brouillon.'));
       djSellerLoad();
     })
-    .catch(function(e){ if (err) { err.style.display = 'block'; err.textContent = e.message; } djToast(e.message); });
+    .catch(function(e){ fail(e.message); });
 }
 
 // ================= ACHTÈ =================

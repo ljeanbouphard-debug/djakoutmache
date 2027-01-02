@@ -524,7 +524,18 @@ function djMapApiProduct(p){
     stock: p.stock,
     name: { kr: p.name, en: p.name, fr: p.name },
     card: { kr: p.name, en: p.name, fr: p.name },
-    cat: { kr: p.category || 'Manje & Epis', en: p.category || 'Food & Pantry', fr: p.category || 'Alimentation et épices' },
+    cat: (function(){
+      var M = {
+        manba: { kr: 'Manba', en: 'Manba', fr: 'Manba' },
+        kafe: { kr: 'Kafe', en: 'Coffee', fr: 'Café' },
+        sos: { kr: 'Sòs & Pikliz', en: 'Sauces & Pikliz', fr: 'Sauces et pikliz' },
+        kasav: { kr: 'Kasav & Farin', en: 'Kasav & Flours', fr: 'Kasav et farines' },
+        chokola: { kr: 'Chokola', en: 'Chocolate', fr: 'Chocolat' },
+        atizana: { kr: 'Atizana', en: 'Art & Crafts', fr: 'Artisanat' },
+        manje: { kr: 'Manje & Epis', en: 'Food & Spices', fr: 'Alimentation et épices' }
+      };
+      return M[djCatKey(p.category)] || M.manje;
+    })(),
     cond: p.condition === 'okazyon' ? { kr: 'OKAZYON', en: 'USED', fr: 'OCCASION' } : { kr: 'NÈF', en: 'NEW', fr: 'NEUF' },
     seller: p.shop_name,
     time: tm,
