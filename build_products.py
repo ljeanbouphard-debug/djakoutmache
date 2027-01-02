@@ -195,7 +195,7 @@ def page(slug, P, dynamic=False):
 
 <div class="dj-overlay" id="dj-overlay" style="display:none" onclick="if(event.target===this)closeOverlay()"><div class="dj-panel" id="dj-panel"></div></div>
 <script src="products.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=16"></script>
 <nav class="bottomnav" aria-label="Navigasyon">
   <a href="index.html"><i class="fa-solid fa-house"></i><span data-kr="Akèy" data-en="Home" data-fr="Accueil">Akèy</span></a>
   <a href="index.html#pwodwi" class="on"><i class="fa-solid fa-bag-shopping"></i><span data-kr="Boutik" data-en="Shop" data-fr="Boutique">Boutik</span></a>
